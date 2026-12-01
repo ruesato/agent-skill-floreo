@@ -275,5 +275,8 @@ The render agent preserves the hint as `<!-- floreo:hint (rejected): Restructure
 - **Placeholder blocks are fine.** Declare intent even without complete data: a `chart:bar` with a note like "data TBD" signals the visual intent without blocking progress.
 - **Hint where you have a strong opinion.** Omit hints where you trust the render agent's judgment — the agent will make good choices for unmarked blocks.
 - **Use `status` to track hint decisions.** Mark hints `resolved` when you've handled them yourself, `approved` when you want them applied, or `rejected` when they don't apply. Leave hints without a status (or `pending`) when you haven't decided yet. This makes revision-round reviews faster — you can see at a glance what's been acted on.
+- **Open every lead with a capitalized word.** The first line under a heading, and the first line of any callout, starts with an ordinary capitalized word. Keep dates and IDs for the frontmatter, not the first sentence.
+- **Two-column tables render stacked.** A markdown table with two columns (label/value, term/definition, finding/fix) is rendered as a stacked label-over-value list, so write it however reads best in the draft. Tables with three or more columns stay tables.
+- **Put a chart above a big table.** For a table with more than 8 rows, or more than 3 comparable columns, add a `chart:` block above it (a `<hint>` can name the kind of overview). The chart gives the overview, the table keeps the detail.
 - **Frontmatter `interactive:` is a suggestion.** The render agent may add or remove features based on actual content (e.g., `toc` is always added for 4+ sections regardless of the frontmatter value).
 - **One file per document.** Don't split a single logical document across multiple draft files.

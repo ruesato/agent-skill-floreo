@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="floreo:type" content="session-close"><meta name="floreo:created" content="2026-12-01">
+<meta name="floreo:model" content="claude-sonnet-5-5"><meta name="floreo:version" content="1">
+<title>Session Close — Template Fixes from the UX Review — 2026-12-01</title>
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  color-scheme:light dark;
+  /* theme values that are not colours — resolved per theme below */
+  --cat-mix:65%;
+  --body-lh:1.7;
+  --f-h:Charter,'Bitstream Charter','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --f-b:system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-m:ui-monospace,Menlo,Consolas,'Liberation Mono','Courier New',monospace;
+  --cb:light-dark(#fafaf9,#1c1917);
+  --cs:light-dark(#fff,#292524);
+  --cs2:light-dark(#f5f5f4,#211f1e);
+  --cbr:light-dark(#e7e5e4,#44403c);
+  --ct:light-dark(#1c1917,#fafaf9);
+  --cm:light-dark(#57534e,#d6d3d1);
+  --cq:light-dark(#736c66,#a8a29e);
+  --ca:#2563eb;
+  --cat:color-mix(in srgb,var(--ca) var(--cat-mix),var(--ct));
+  --cab:light-dark(#dbeafe,#082f3e);
+  --con:#fafaf9;
+  --cw-bg:light-dark(#fef3c7,#3d1a00);
+  --cw:#d97706;
+  --cg-bg:light-dark(#dcfce7,#052e16);
+  --cg:#16a34a;
+  --cr-bg:light-dark(#ffe4e6,#3f0d12);
+  --cc:light-dark(#1c1917,#0c0a09);
+  --cct:#f5f5f4;
+  --code-edge:light-dark(transparent,#44403c);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cat-mix:45%;--body-lh:1.75}}
+:root:where([data-theme="dark"]){color-scheme:dark;--cat-mix:45%;--body-lh:1.75}
+:root:where([data-theme="light"]){color-scheme:light}
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
+:root{--t-xs:.75rem;--t-sm:.875rem;--t-md:1rem;--t-lg:1.125rem;--t-xl:1.25rem;--t-2xl:1.5rem;--t-3xl:2rem;--t-4xl:3rem}
+body{font-family:var(--f-b);background:var(--cb);color:var(--ct);line-height:var(--body-lh);padding:0 1rem}
+.pg{max-width:860px;margin:0 auto;padding:4rem 0 8rem}
+h1,h2{font-family:var(--f-h);line-height:1.2;color:var(--ct);text-wrap:balance}
+h3,h4{font-family:var(--f-b);line-height:1.3;color:var(--ct);text-wrap:balance}
+h1{font-size:clamp(2rem,1.5rem + 2vw,2.75rem);font-weight:400;letter-spacing:-.02em;margin-bottom:.5rem}
+h2{font-size:1.625rem;font-weight:400;margin-bottom:1rem;padding-bottom:.4rem;border-bottom:1px solid var(--cbr)}
+h3{font-size:1.25rem;font-weight:600;margin-bottom:.4rem}
+p{margin-bottom:1rem;color:var(--cm);text-wrap:pretty}
+p,ul,ol,.sub,dl{max-width:68ch}
+.sc{margin-bottom:clamp(3rem,2rem + 3vw,4.5rem)}
+:not(h2)+h3{margin-top:2rem}
+.hd{padding-bottom:2rem;margin-bottom:3rem;border-bottom:2px solid var(--cbr)}
+.fn{border-top:1px solid var(--cbr);padding-top:1.5rem;font-size:.8rem;color:var(--cq);font-family:var(--f-m)}
+.ey{font-family:var(--f-m);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cat);margin-bottom:.75rem}
+.sub{font-size:1.25rem;line-height:1.5;color:var(--cm)}
+.note,.warn,.tip{padding:1rem 1.25rem;border-radius:8px;margin:1.25rem 0;font-size:.95rem;color:var(--ct)}
+.note{background:var(--cab)}
+.warn{background:var(--cw-bg)}
+.tip{background:var(--cg-bg)}
+.tw{overflow-x:auto;margin:1.5rem 0;border:1px solid var(--cbr);border-radius:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--cs);font-variant-numeric:tabular-nums}
+.tbl thead{background:var(--cs2)}
+.tbl th{text-align:left;padding:.6rem 1rem;font-family:var(--f-m);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cm);border-bottom:1px solid var(--cbr)}
+.tbl td{padding:.6rem 1rem;border-bottom:1px solid var(--cs2);color:var(--cm);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:1.5rem 0}
+.card{background:var(--cs);border:1px solid var(--cbr);border-radius:8px;padding:1.25rem}
+.code{background:var(--cc);color:var(--cct);padding:1.25rem;border:1px solid var(--code-edge);border-radius:8px;font-family:var(--f-m);font-size:.85rem;line-height:1.6;font-variant-ligatures:none;overflow-x:auto;margin:1.5rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.fig{margin:2rem 0}
+.fig svg{display:block;max-width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--cq);margin-top:.75rem;max-width:68ch}
+a{color:var(--cat);text-decoration:none;transition:color .15s ease-out}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--ca);outline-offset:2px;border-radius:2px}
+ul,ol{padding-left:1.5rem;margin-bottom:1rem;color:var(--cm)}
+li{margin-bottom:.25rem}
+strong{color:var(--ct)}
+.ic{background:var(--cs2);padding:.1rem .3rem;border-radius:3px;font-family:var(--f-m);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{:root{color-scheme:light!important;--cat-mix:65%!important;--body-lh:1.7!important}.toc,.ri-toc,.ri-search,.ri-export,.ri-theme{display:none}.pg{max-width:100%}main{display:block}h2{page-break-after:avoid}.sc{page-break-inside:avoid}a[href]{color:inherit;text-decoration:none}}
+.stats{display:flex;gap:1.25rem 2.5rem;flex-wrap:wrap;margin:1.75rem 0 2rem}
+.stat{min-width:0}
+.sn{display:block;font-family:var(--f-h);font-size:2.25rem;font-weight:400;color:var(--ct);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.key .sn{color:var(--cat)}
+.sl{display:block;font-family:var(--f-m);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cq);margin-top:.4rem}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem 0;font-size:.9rem;margin:1.25rem 0;max-width:68ch}
+.kv dt{color:var(--cq);font-family:var(--f-m);font-size:.85rem}
+.kv dd{color:var(--cm);padding-bottom:.75rem}
+.kv dd:last-child{padding-bottom:0}
+.toc{margin:0 0 2.5rem}
+.toch{font-family:var(--f-m);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cq);margin-bottom:.5rem}
+.tocl{padding-left:1.25rem;margin:0}
+.tocl li{margin-bottom:.2rem}
+.tocl a{color:var(--cm);font-size:.9rem;text-decoration:none;display:block;padding:.15rem .25rem;border-radius:3px}
+.tocl a:hover,.tocl a.active{color:var(--cat);background:var(--cab)}
+@media(min-width:1100px){.pg{max-width:1080px}main{display:grid;grid-template-columns:1fr 220px;gap:0 3rem;align-items:start}.toc{grid-column:2;grid-row:1/999;position:sticky;top:2rem;margin:0;display:block}.sc{grid-column:1}}
+@media print{main{display:block}.toc{display:none}}
+</style>
+</head><body>
+<div class="pg">
+<header class="hd">
+<p class="ey">Session-Close Summary · 2026-12-01</p>
+<h1>Template Fixes from the UX Review</h1>
+<p class="sub">Four rules from a UX review of the PharmDOG home page, applied to the floreo skill and the Swiss baseline template.</p>
+</header>
+<main>
+<nav class="toc" aria-label="Contents"><p class="toch">Contents</p><ol id="toc-list" class="tocl"></ol></nav>
+
+<section class="sc" data-floreo-id="session-objective">
+<h2>Session Objective</h2>
+<p>Fix four presentation problems that showed up in a rendered UX review: a header that is indented from the page edge, lead text that starts lowercase, two-column data set side by side, and large datasets shown as a bare grid. The fixes had to land in the shared rules, not only in one template, so future documents inherit them.</p>
+</section>
+
+<section class="sc" data-floreo-id="work-completed">
+<h2>Work Completed</h2>
+<div class="stats">
+<div class="stat key"><span class="sn">4</span><span class="sl">Rules shipped</span></div>
+<div class="stat"><span class="sn">7</span><span class="sl">Files changed</span></div>
+<div class="stat"><span class="sn">3</span><span class="sl">Advisory checks</span></div>
+</div>
+<ul>
+<li><strong>Header flush left.</strong> <code class="ic">docs/baseline/swiss-baseline.html</code> no longer insets <code class="ic">.hd</code> by 40px, and <code class="ic">.hd .deck</code> no longer inherits the section deck's 40px margin. Measured at 1440px: title and rule moved from x=172 to x=132 and the deck from x=212 to x=132, level with the section numbers.</li>
+<li><strong>Capitalized leads.</strong> A Lead Capitalization Rule in <code class="ic">skills/floreo/SKILL.md</code> covers the subtitle, each section's first paragraph and the first line of callouts and pair values. It also moves dates and IDs out of the first sentence.</li>
+<li><strong>Two-column data stacks.</strong> <code class="ic">.kv</code> is now key over value in one column, in both the default design system and the Swiss template. A <code class="ic">&lt;table&gt;</code> needs three or more columns. Content Plans gain a <code class="ic">pairs</code> section type.</li>
+<li><strong>Overview, then detail.</strong> A Scale rule in the Phase 1 visual-treatment step: more than 8 rows, or more than 3 comparable columns, leads with an infographic and keeps the full grid below. A selection table maps each data shape to its figure.</li>
+<li><strong>Wired through the whole pipeline.</strong> The Content Plan format, render-time normalization, the markup subagent prompt (items 13 to 16), the Quality Checklist, <code class="ic">QUICK_REFERENCE.md</code>, the draft skill's guidelines and the changelog all carry the rules.</li>
+<li><strong>Advisory checks in <code class="ic">scripts/check-floreo.sh</code>.</strong> Three warnings, never errors: a lead that opens lowercase or with a digit, a two-column table, and a table of more than 8 rows with no <code class="ic">&lt;svg&gt;</code> in its section.</li>
+<li><strong>SkillSpector re-baselined.</strong> Fingerprints bind to file contents, so editing both <code class="ic">SKILL.md</code> files invalidated three. The flagged text is unchanged; hashes and line references are updated.</li>
+</ul>
+<h3>Verification</h3>
+<dl class="kv">
+<dt>Checker<dd>swiss-baseline.html passes with no warnings. Synthetic good and bad documents produce exactly the expected warnings.
+<dt>Browser<dd>Chromium at 1440px, dark scheme: header, rule and deck sit at the same x as the section numbers. A rendered <code class="ic">.kv</code> shows the label over a full-measure value.
+<dt>SkillSpector<dd><code class="ic">scripts/scan-skills.sh</code> passes on all four skills (draft 1 suppressed, floreo 2 suppressed).
+</dl>
+</section>
+
+<section class="sc" data-floreo-id="issues-updated">
+<h2>Issues Updated</h2>
+<p>None. The <code class="ic">bd</code> command is not installed in this cloud session, so no issue was claimed or closed and <code class="ic">bd dolt push</code> could not run. The code and docs are committed and pushed to the session branch.</p>
+</section>
+
+<section class="sc" data-floreo-id="key-decisions">
+<h2>Key Decisions</h2>
+<ul>
+<li><strong>Read "the indent in the header" as both indents.</strong> The screenshot showed the deck 40px right of the title, which comes from two stacked rules: the header's own inset and the section deck's margin. Removing both puts every header element on one left edge. Restoring the header inset alone is a one-line change.</li>
+<li><strong>Stack by authoring rule, not by rewriting tables in CSS.</strong> Reshaping a table with <code class="ic">:has()</code> would hide its header row and break semantics. Two-column data is written as <code class="ic">.kv</code> or a <code class="ic">pairs</code> section, and the render step converts a two-column markdown table.</li>
+<li><strong>No <code class="ic">::first-letter</code> safety net for capitalization.</strong> It would silently turn <code class="ic">npm</code> or <code class="ic">iOS</code> into the wrong word. The rule, the render-time fix and the advisory check do the job instead.</li>
+<li><strong>Threshold for "large" is more than 8 rows or more than 3 comparable columns.</strong> The figure sits directly above its table, and the table keeps every row, so the infographic orients and the grid stays the record.</li>
+<li><strong>Checks warn instead of failing.</strong> Existing documents predate these rules, and failing CI on them would force a re-render of the whole library.</li>
+</ul>
+</section>
+
+<section class="sc" data-floreo-id="blockers-open-questions">
+<h2>Blockers &amp; Open Questions</h2>
+<div class="warn"><strong>Warning:</strong> the rendered UX review itself was not in the repo, only two screenshots. The "FIX:" finding layout in the second screenshot has no matching component in the template, so it likely lives in that review's own markup. Re-render the review to confirm it now stacks.</div>
+<ul>
+<li><strong>"Leading paragraphs" has two readings.</strong> This session covered the subtitle, each section's first paragraph and the first line of callouts and pair values. If the intent was narrower or wider, adjust the rule text in the Typography section.</li>
+<li><strong>Older documents now warn.</strong> <code class="ic">docs/how-floreo-works-2026-09-29.html</code> has three two-column tables and one large table with no figure. <code class="ic">docs/baseline/incident-report-baseline.html</code> opens a lead with a timestamp. They still pass; re-render them when convenient.</li>
+<li><strong>Header indent applies only to <code class="ic">swiss-baseline</code>.</strong> The default design system never indented its header, so the rule there is a guard against regressions.</li>
+<li><strong>Two pre-existing checker failures remain.</strong> <code class="ic">bauhaus-legacy.html</code> and <code class="ic">bauhaus-baseline.html</code> fail on theme tokens and SVG accessibility. They were failing before this session and were not touched.</li>
+</ul>
+</section>
+
+<section class="sc" data-floreo-id="next-session-kickoff">
+<h2>Next Session Kickoff</h2>
+<p>Start by re-rendering the PharmDOG UX review against the updated template and confirming all four fixes on the page. Then run the gates:</p>
+<pre class="code"><code>git pull --rebase
+scripts/check-floreo.sh docs/baseline/swiss-baseline.html
+scripts/check-floreo.sh docs/
+scripts/scan-skills.sh</code></pre>
+<p>Optional follow-up: re-render <code class="ic">docs/how-floreo-works-2026-09-29.html</code> to clear its new warnings, and add an overview figure to a large table in a real document to see the Scale rule in use.</p>
+</section>
+
+</main>
+<footer class="fn">
+floreo · session-close · template fixes from the UX review · 2026-12-01 · branch claude/nice-bardeen-yw6zl2
+</footer>
+</div>
+<script type="application/floreo" id="content-plan">
+DOCUMENT: Session Close — Template Fixes from the UX Review — 2026-12-01
+AUDIENCE: Next agent or human resuming this work
+PURPOSE: Transfer context so work can resume without re-discovery
+ACCENT: #2563eb
+
+SECTIONS:
+1. Session Objective — prose
+2. Work Completed — list (stat block: 4 rules shipped, 7 files changed, 3 advisory checks; verification as pairs)
+3. Issues Updated — prose (bd not installed; no issues updated)
+4. Key Decisions — list
+5. Blockers & Open Questions — list
+6. Next Session Kickoff — prose + code
+
+VISUAL ELEMENTS:
+- stat block: rules shipped, files changed, advisory checks
+
+INTERACTIVE:
+- toc (6 sections)
+
+CALLOUTS:
+- WARN: the rendered UX review was not in the repo; re-render it to confirm the fixes
+</script>
+<script>
+(function(){
+  const list=document.getElementById('toc-list');
+  if(!list)return;
+  document.querySelectorAll('main h2').forEach((h,i)=>{
+    if(!h.id)h.id='s'+i;
+    const li=document.createElement('li');
+    li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';
+    list.appendChild(li);
+  });
+  const first=list.querySelector('a');if(first){first.classList.add('active');first.setAttribute('aria-current','true')}
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      const a=list.querySelector('a[href="#'+e.target.id+'"]');
+      if(!a||!e.isIntersecting)return;
+      list.querySelectorAll('a.active').forEach(x=>{x.classList.remove('active');x.removeAttribute('aria-current')});
+      a.classList.add('active');a.setAttribute('aria-current','true');
+    });
+  },{rootMargin:'-10% 0px -75% 0px'});
+  document.querySelectorAll('main h2').forEach(h=>obs.observe(h));
+})();
+</script>
+</body></html>

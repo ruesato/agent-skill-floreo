@@ -17,6 +17,12 @@
 
 Dark mode follows the OS: `:root` sets `color-scheme:light dark` and each colour token is a `light-dark(light,dark)` pair. `--cat-mix` and `--body-lh` are not colours, so a `prefers-color-scheme` block sets them. `data-theme="light|dark"` on `<html>` pins a scheme (`interactive: theme` adds the toggle). Never hard-code hex where a token exists
 
+## Content rules
+- **Lead paragraphs** (subtitle, first paragraph of each section, first line of a callout) open with a capitalized word. Dates, numbers and IDs go in the eyebrow, meta or footer, not at the start of a lead
+- **Two-column data is stacked, not tabled.** Label above value in `<dl class="kv"><dt>Key<dd>Value</dl>`. A `<table>` needs 3+ columns
+- **Large datasets (more than 8 rows, or more than 3 comparable columns): overview, then detail.** An SVG infographic first (counts, distribution, heatmap), the full `.tbl` data grid after it
+- **Header is flush left** at desktop widths. No indent on `.hd`, its subtitle or its deck
+
 ## Accent color by doc type
 `#2563eb` technical (default) · `#dc2626` warning/incident · `#16a34a` success  
 `#7c3aed` planning · `#0891b2` research · `#d97706` caution

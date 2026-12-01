@@ -6,6 +6,19 @@ All notable changes to floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Added
+
+- **Overview-then-detail rule for large datasets** — a dataset with more than 8 rows, or more than 3 columns of comparable values, now leads with an infographic (inline SVG: counts, distribution or heatmap, plus `.stats` for headline totals) and keeps the full data grid below it as the detail. A selection table maps each kind of data to its overview figure. Lives in the Phase 1 visual-treatment step, the Content Plan format, render-time normalization, the markup subagent prompt and the Quality Checklist.
+- **`pairs` Content Plan section type** — two-column data (label/value, term/definition, finding/fix) renders as a stacked `.kv` list. Replaces a two-column `table` section.
+- **Advisory checks in `scripts/check-floreo.sh`** — three warnings (never errors): a lead paragraph that opens with a lowercase letter or a digit, a two-column `<table>`, and a table of more than 8 rows with no `<svg>` figure in its section. Needs `perl`; skipped when it is missing.
+
+### Changed
+
+- **Lead Capitalization Rule** — the header subtitle or deck, the first paragraph of every section, and the first line of a callout or pair value open with a capitalized word. Dates, numbers and IDs move to the eyebrow, meta or footer. Applies to `swiss-baseline` too: its lowercase labels come from CSS, not from source text.
+- **Two-column data is stacked** — `.kv` now stacks key over value in one column (it was a side-by-side `auto 1fr` grid) with a 68ch measure, in both the default design system and `swiss-baseline`. A `<table>` needs three or more columns.
+- **`swiss-baseline` header is flush left at desktop widths** — the 40px left inset on `.hd` is gone, and `.hd .deck` no longer inherits the section deck's 40px margin. The hanging indent now applies to section headings and bodies only.
+- **Header alignment** documented as a layout rule in the design system.
+
 ---
 
 ## [1.4.0] — 2026-10-29

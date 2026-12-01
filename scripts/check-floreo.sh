@@ -11,6 +11,10 @@
 #   1 — one or more ERROR-level checks failed
 #   2 — usage error / no floreo files found
 #
+# Advisory checks (WARN, never ERROR): lead paragraphs that do not open with a
+# capitalized word, two-column <table>s (stack them as a .kv list), and tables of
+# more than 8 rows with no <svg> overview figure in the same section.
+#
 # CI integration: gate on exit 0.
 #   run: scripts/check-floreo.sh docs/ && echo "floreo docs OK"
 set -u
@@ -71,6 +75,56 @@ budget_for_type() {
 }
 
 ABSOLUTE_MAX=102400
+
+# Advisory content checks. Reads a document on stdin, prints one line per finding:
+#   lead|<count>|<first offending snippet>   lead paragraph opens lowercase or with a digit
+#   table2|<count>                           <table>s with exactly 2 columns
+#   bigtable|<count>                         tables of >8 data rows with no <svg> in their section
+# Compressed markup omits closing tags, so tags are matched by their opening form.
+read -r -d '' CONTENT_CHECKS <<'PERL'
+use utf8;
+use open qw(:std :utf8);
+local $/;
+my $h = <STDIN>;
+$h =~ s{<(script|style)\b.*?</\1>}{}gis;
+$h =~ s{<!--.*?-->}{}gs;
+
+my ($lead_n, $lead_first, $t2, $big) = (0, '', 0, 0);
+my @chunks = split /(?=<section\b)/i, $h;
+for my $i (0 .. $#chunks) {
+  my $c = $chunks[$i];
+  my $seen_plain = 0;
+  while ($c =~ m{<p\b([^>]*)>(.*?)(?=</p>|<p[\s>]|<div\b|<ul\b|<ol\b|<table\b|<h[1-6]\b|<section\b|<figure\b|<pre\b|<dl\b|<header\b|<footer\b|</div>|</section>|\z)}gis) {
+    my ($attrs, $inner) = ($1, $2);
+    my ($class) = $attrs =~ /class="([^"]*)"/;
+    my $check = 0;
+    if (defined $class) { $check = 1 if $class =~ /\b(?:deck|sub|lead)\b/; }
+    elsif ($i > 0 && !$seen_plain) { $check = 1; $seen_plain = 1; }
+    next unless $check;
+    (my $text = $inner) =~ s/<[^>]*>//g;
+    $text =~ s/^[\s"'\x{201c}\x{2018}(\[]+//;
+    next if $text eq '';
+    if ($text =~ /^[a-z0-9]/) {
+      $lead_n++;
+      $lead_first = substr($text, 0, 32) if $lead_first eq '';
+    }
+  }
+  my $has_svg = ($c =~ /<svg\b/i) ? 1 : 0;
+  while ($c =~ m{<table\b(.*?)(?=</table>|<table\b|\z)}gis) {
+    my $t = $1;
+    my ($row1) = $t =~ m{<tr\b(.*?)(?=<tr\b|</tr>|\z)}is;
+    if (defined $row1) {
+      my $cols = () = $row1 =~ /<t[hd][\s>]/gi;
+      $t2++ if $cols == 2;
+    }
+    my $rows = () = $t =~ /<tr[\s>]/gi;
+    $big++ if $i > 0 && ($rows - 1) > 8 && !$has_svg;
+  }
+}
+print "lead|$lead_n|$lead_first\n" if $lead_n;
+print "table2|$t2\n" if $t2;
+print "bigtable|$big\n" if $big;
+PERL
 ERRORS=0
 WARNINGS=0
 
@@ -200,6 +254,19 @@ check_file() {
   # --- max-width on .pg (ERROR if missing — mobile responsive) ---
   if ! grep -qE '\.pg\{[^}]*max-width' <<<"$content" 2>/dev/null; then
     echo "  ERROR  .pg missing max-width (mobile responsive)"; ferr=1
+  fi
+
+  # --- Content advisories (WARN — presentation rules from the Quality Checklist) ---
+  if command -v perl >/dev/null 2>&1; then
+    local adv kind n extra
+    adv=$(perl -e "$CONTENT_CHECKS" <<<"$content" 2>/dev/null)
+    while IFS='|' read -r kind n extra; do
+      case "$kind" in
+        lead)     echo "  WARN   $n lead paragraph(s) open with a lowercase letter or digit (start with a capitalized word; first: \"$extra\")"; fwarn=1 ;;
+        table2)   echo "  WARN   $n two-column <table>(s) — stack as a .kv list (label above value); tables need 3+ columns"; fwarn=1 ;;
+        bigtable) echo "  WARN   $n table(s) of more than 8 rows with no <svg> overview figure in the section (lead with an infographic, keep the table as detail)"; fwarn=1 ;;
+      esac
+    done <<<"$adv"
   fi
 
   # --- Tally ---

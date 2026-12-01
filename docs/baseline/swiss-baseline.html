@@ -62,13 +62,13 @@ body{
 .pg{position:relative;max-width:1240px;margin:0 auto;padding:0 var(--s6) var(--s8);display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto repeat(10,auto);gap:var(--s7) var(--gut)}
 main{display:contents}
 
-/* === COVER — spans all twelve columns, inset 40px from the left === */
-.hd{grid-column:1/-1;display:flex;flex-direction:column;gap:var(--s5);padding:var(--s8) 0 var(--s7) var(--indent)}
+/* === COVER — spans all twelve columns, flush with the grid's left edge (no hanging indent) === */
+.hd{grid-column:1/-1;display:flex;flex-direction:column;gap:var(--s5);padding:var(--s8) 0 var(--s7)}
 .hd .row{display:flex;justify-content:space-between;align-items:center}
 .hd .ey{font-size:var(--t-xs);line-height:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--ca);font-weight:700}
 .hd .bar{flex:none;width:276px;height:6px;background:var(--ca)}
 .hd h1{font-size:var(--t-4xl);font-weight:700;line-height:77px;letter-spacing:-.035em;color:var(--ct);max-width:600px}
-.hd .deck{font-size:var(--t-lg);line-height:27px;color:var(--cm);width:534px}
+.hd .deck{margin-left:0;font-size:var(--t-lg);line-height:27px;color:var(--cm);width:534px}
 .hd .meta{font-size:var(--t-xs);line-height:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--cq);width:276px;text-align:left}
 .hd .rule{height:3px;background:var(--ct)}
 
@@ -148,10 +148,12 @@ code{font-family:var(--f-m);font-size:.9em}
 .fig svg{display:block;max-width:100%;height:auto}
 figcaption{font-size:var(--t-xs);line-height:24px;letter-spacing:.12em;text-transform:uppercase;color:var(--cq);padding-top:var(--s2);border-top:1px solid var(--cbr)}
 
-/* === KEY-VALUE === */
-.kv{display:grid;grid-template-columns:auto 1fr;gap:var(--s2) var(--s5);font-size:var(--t-sm)}
-.kv dt{color:var(--cq);font-size:var(--t-xs);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.kv dd{color:var(--cm)}
+/* === KEY-VALUE — a two-column dataset stacks: the label sits over its value, never beside it.
+   a table needs three columns or more; label/value, term/definition and finding/fix pairs live here === */
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s1) 0;max-width:68ch;font-size:var(--t-sm)}
+.kv dt{color:var(--cq);font-size:var(--t-xs);line-height:24px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.kv dd{color:var(--cm);padding-bottom:var(--s3)}
+.kv dd:last-child{padding-bottom:0}
 
 /* === BADGE === */
 .bdg{display:inline-block;background:var(--ca);color:var(--con);font-size:var(--t-xs);line-height:24px;letter-spacing:.14em;text-transform:uppercase;padding:0 var(--s2);font-weight:700}
@@ -174,7 +176,7 @@ figcaption{font-size:var(--t-xs);line-height:24px;letter-spacing:.12em;text-tran
   .hd,.toc-rail,.sc,.fn{grid-column:1/-1}
   .toc-rail{grid-row:auto;padding-top:0}
   .toc{position:static}
-  .hd{padding:var(--s7) 0 var(--s6) 0}
+  .hd{padding:var(--s7) 0 var(--s6)}
   .hd h1{max-width:none}
   .hd .deck{width:auto}
   .hd .meta{width:auto;margin-top:var(--s3)}

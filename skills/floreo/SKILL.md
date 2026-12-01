@@ -116,6 +116,18 @@ The current model does the thinking work:
     | Phases or milestones with dates | Milestone chart (inline SVG) |
     | 4 or more `<h2>` sections | Table of contents (included by default) |
 
+    **Scale rule: overview first, detail second.** A dataset is large when it has more than 8 rows, or more than 3 columns of comparable values. Do not open a large dataset with its grid. Lead with an infographic that gives the high-level read (the shape, the outliers, the split), then follow it with the data grid for the detail. The figure orients; the table is the record, so every row stays in the table. Both must carry the same numbers. A small dataset (8 rows or fewer) needs only a table, or only a chart where the data has shape.
+
+    | A large set of… | Overview figure | Detail grid |
+    |---|---|---|
+    | Records with a category, severity or status (findings, tickets, test cases) | `.stats` for the headline totals + a bar or stacked bar of counts per category | Table of every record |
+    | Values on two categorical axes (service × region, screen × heuristic) | Heatmap | Table, one row per item |
+    | Many periods of one measure | Line or area chart | Table of period values |
+    | Parts of a whole across more than 3 categories | Donut, or one stacked bar | Table with the exact shares |
+    | A ranked list of 9 or more items | Horizontal bar chart of the top 8, the rest summarised in the caption | Table of the full ranking |
+
+    Where the data are records rather than numbers, derive the numbers for the figure (counts per severity, items per status) and say in the caption how they were derived. Place the figure directly above its table in the same section, with a caption that says what the table below adds.
+
 4. Write all prose, headings, and data in structured form
 5. Produce a **Content Plan** (see format below)
 
@@ -158,7 +170,7 @@ PURPOSE: [what decision or understanding this enables]
 ACCENT: [hex color matching document purpose/brand]
 
 SECTIONS:
-1. [Section name] — [content type: prose|table|list|figure|code]
+1. [Section name] — [content type: prose|table|pairs|list|figure|code]
    [content or structured data]
 
 2. [Section name] — [content type]
@@ -184,6 +196,30 @@ For **table** sections, provide data in this form so Haiku can map it directly t
    ROW: GET /health | 2ms | no | unlimited
    HIGHLIGHT_ROW: POST /events  (draw attention to this row)
 ```
+
+A table needs three or more columns. For two-column data (label/value, term/definition, finding/fix) use a **pairs** section, which Phase 2 renders as a stacked `.kv` list with the label above its value:
+
+```
+3. Recommendation — pairs
+   PAIR: Fix | Give account creation a button at least as prominent as the example report.
+   PAIR: Severity | 3
+```
+
+For a **large** table (more than 8 rows, or more than 3 comparable columns), plan the overview first: a figure section, then the table as the detail. Both sections carry the same data.
+
+```
+4. Findings by severity — figure
+   TYPE: stacked bar chart
+   DATA: severity 4=2, severity 3=5, severity 2=9, severity 1=6
+   CAPTION: Overview of 22 findings, counted from the table below
+
+5. All findings — table
+   COLUMNS: ID | Finding | Severity | Frame
+   ROW: F1 | Account creation is the quietest control in its panel | 3 | Hero
+   ...
+```
+
+Every sentence-bearing lead (the document subtitle, the first paragraph of each section, the first line of a callout or pair value) opens with a capitalized word. Put dates and IDs in the metadata, not at the start of a lead.
 
 For **figure** sections, describe the data and the chart type. Available types: `bar chart`, `grouped bar chart` (or `stacked bar chart`), `line chart`, `area chart`, `scatter plot`, `donut chart`, `heatmap`, `milestone chart`, `flow diagram`, `timeline` (uses `.tl` component).
 
@@ -952,6 +988,8 @@ Every stack is installed-fonts only, so documents stay self-contained. `--f-h` p
 
 **Serif Authority Rule:** `h1` and `h2` use `--f-h` (the serif) — section-level authority. `h3` and below use `--f-b` (system-ui) — they are within a section, not starting a new chapter. Never apply `--f-h` to `h3` or below. Use `--f-m` for code, metadata, labels, eyebrows.
 
+**Lead Capitalization Rule:** a lead paragraph opens with a capitalized word. Lead paragraphs are the header's `.sub` or deck, the first paragraph of every section, and the first line of any component that carries a sentence (callout, finding, `.kv` value). Never open one with a date, number, ID or symbol: put those in the eyebrow, `.meta` or footer, so "2026-12-01 · Sources: three Figma frames" becomes a sentence that starts with a word. Never lowercase a lead for style, `swiss-baseline` included: its lowercase labels come from CSS `text-transform` on the page, not from the source text. If the first token is a code identifier or brand that is lowercase by nature (`npm`, `iOS`), reword so an ordinary word comes first.
+
 Type scale (rem): `--t-xs:.75` `--t-sm:.875` `--t-md:1` `--t-lg:1.125` `--t-xl:1.25` `--t-2xl:1.5` `--t-3xl:2` `--t-4xl:3`
 
 ### Color tokens
@@ -1014,6 +1052,7 @@ Beyond color, vary document layout to prevent monotony at scale:
 - **Cover header** — a quiet accent-tinted band for high-stakes documents (proposals, major incident reports): `.hd{background:color-mix(in srgb,var(--ca) 8%,var(--cb));padding:2.5rem 2rem;border-radius:8px;border-bottom:none}`. The tint derives from the document's own accent and adapts to dark mode on its own. Keep heading and subtitle in their normal ink colors; never a solid accent fill with white text, which reads as a marketing hero
 - **Dense data** — reduce padding for information-heavy reference docs: `.sc{margin-bottom:1.5rem}` and `.tbl td{padding:.4rem .75rem}`
 - **Two-column body** — for comparison docs, `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">` wrapping parallel `<section>` elements
+- **Header alignment** — at desktop widths the header (eyebrow, `h1`, subtitle or deck, meta, rule) sits flush with the page's left edge. Do not indent it. A template with a hanging section indent, such as `swiss-baseline`, indents the section heading and body, never the cover, and its header deck cancels the section deck's margin
 
 ### Spacing
 
@@ -1186,6 +1225,8 @@ Run <code class="ic">/floreo install</code> to begin.
 
 Highlight a row: add `style="background:var(--cab)"` to `<tr>`.
 
+**A table needs three or more columns.** A two-column dataset (label/value, term/definition, setting/default, finding/fix) is stacked instead, with the label above its value: write it as a key-value list below, not a table. Side-by-side pairs leave a wide empty gutter between a short label and a long value and squeeze the value into half the page.
+
 ### Card grid
 
 ```html
@@ -1203,16 +1244,19 @@ Highlight a row: add `style="background:var(--cab)"` to `<tr>`.
 
 ### Key-value metadata
 
+The default home for any two-column dataset. Each pair stacks: the key sits over its value, so long values keep the full measure. Do not set the key and value side by side.
+
 ```html
-<dl class="kv"><dt>Key<dd>Value</dl>
+<dl class="kv"><dt>Fix<dd>Give account creation a button at least as prominent as the example report.<dt>Severity<dd>3</dl>
 ```
 
 Additional CSS:
 
 ```css
-.kv{display:grid;grid-template-columns:auto 1fr;gap:.25rem 1.25rem;font-size:.9rem;margin:1.25rem 0}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem 0;font-size:.9rem;margin:1.25rem 0;max-width:68ch}
 .kv dt{color:var(--cq);font-family:var(--f-m);font-size:.85rem}
-.kv dd{color:var(--cm)}
+.kv dd{color:var(--cm);padding-bottom:.75rem}
+.kv dd:last-child{padding-bottom:0}
 ```
 
 ### Status badge
@@ -2032,6 +2076,10 @@ AFTER (correct — produce this):
 10. Set --ca to the accent color specified in the content plan.
 11. Add floreo meta tags: <meta name="floreo:type">, <meta name="floreo:created">, <meta name="floreo:model">, <meta name="floreo:version" content="1">.
 12. Embed the full Content Plan verbatim in <script type="application/floreo" id="content-plan"> immediately before </body>.
+13. LEAD PARAGRAPHS: the first word of the header subtitle, of each section's first paragraph, and of any callout or <dd> sentence is capitalized. Never open one with a date, number or ID; put those in the eyebrow, meta or footer.
+14. TWO-COLUMN DATA: a dataset with exactly 2 columns is never a <table>. Render it as <dl class="kv"><dt>Key<dd>Value</dl>, label above value. Tables have 3 or more columns.
+15. LARGE DATASETS: when a table has more than 8 rows or more than 3 comparable columns, put an overview SVG figure directly above it (counts, distribution or heatmap of the same data) and keep the full table below as the detail. Never replace the table with the figure.
+16. HEADER: at desktop widths the header sits flush left. No padding-left or margin-left on .hd or its subtitle.
 
 FLOREO BASE CSS (copy verbatim from the "## Base CSS Block" section of the floreo skill you loaded):
 <insert the full contents of the ```css block from ## Base CSS Block here>
@@ -2089,6 +2137,18 @@ A floreo markdown file has YAML frontmatter with at minimum a `title:` key. Typi
 | `steps` | Numbered steps list |
 
 For any unrecognized block type, render the raw content as a fenced code block — never silently drop content.
+
+### Render-time normalization
+
+Apply these while converting, whatever the draft contains:
+
+| Draft content | Render as |
+|---|---|
+| A markdown table with 2 columns | A stacked `.kv` list: first column as the key, second as the value, label above value. Keep a column header only when it adds meaning, as a one-line lead-in |
+| A markdown table with more than 8 rows, or more than 3 comparable columns, and no chart above it | An overview figure chosen from the visual-treatment table, directly above the full table. Derive the figure's numbers from the table and say so in the caption |
+| A lead paragraph that opens lowercase, or with a date, number or ID | Capitalize the first word. If it opens with a date or ID, move that to the header meta or footer and start the lead with a word |
+
+Do not change what the draft says: capitalization, stacking and an added overview figure change presentation only. The table keeps every row.
 
 ### Applying hints
 
@@ -2148,9 +2208,12 @@ Before writing the final file:
 - [ ] `h3`/`h4` use `--f-b` (system-ui), NOT `--f-h` (serif) — Serif Authority Rule
 - [ ] No side-stripe accents anywhere (callouts, diff rows, cards) — tints and markers only
 - [ ] Every theme-aware token carries both values — `--cab`, `--cw-bg`, `--cg-bg` resolve through `light-dark()` or a dark-mode override
-- [ ] Tables used for comparative data (not prose lists)
+- [ ] Tables used for comparative data (not prose lists), and only with 3+ columns — two-column data is a stacked `.kv` list, label above value
+- [ ] Lead paragraphs (subtitle, first paragraph of each section, first line of a callout) open with a capitalized word, not a date, number or ID
+- [ ] Header is flush left at desktop widths — no indent on `.hd`, its subtitle or its deck
 - [ ] Callouts (`.note`, `.warn`, `.tip`) surface key insights
 - [ ] SVG chart present for any section with 3+ quantitative data points — a table alone is not sufficient for magnitude or trend data
+- [ ] Large datasets (more than 8 rows, or more than 3 comparable columns) lead with an overview figure, and the full data grid follows as the detail
 - [ ] Every inline SVG has `role="img"`, `<title id>`, `<desc id>`, and `aria-labelledby` pointing to both; data-bearing fills clear 3:1 against `--cb` (no opacity-based segment differentiation)
 - [ ] `INTERACTIVE` field from Content Plan implemented — ToC present if 4+ sections, collapsible/tabs/search added if declared
 - [ ] CSS variables used throughout (no hardcoded hex values)
@@ -2160,7 +2223,7 @@ Before writing the final file:
 
 ### Automated validation
 
-`scripts/check-floreo.sh` enforces the machine-checkable items above (meta tags, self-containment, embedded Content Plan, `data-floreo-id` on sections, SVG accessibility, dark-mode callout overrides, file-size budget, mobile-responsive `max-width`, hardcoded-hex warnings). Run it before writing or in CI:
+`scripts/check-floreo.sh` enforces the machine-checkable items above (meta tags, self-containment, embedded Content Plan, `data-floreo-id` on sections, SVG accessibility, dark-mode callout overrides, file-size budget, mobile-responsive `max-width`, hardcoded-hex warnings). It also warns (never fails) on a lowercase or non-word lead paragraph, a two-column `<table>`, and a table of more than 8 rows with no `<svg>` figure in the same section. Run it before writing or in CI:
 
 ```bash
 scripts/check-floreo.sh docs/              # check a directory (recursive)
@@ -2168,7 +2231,7 @@ scripts/check-floreo.sh docs/foo.html      # check one file
 scripts/check-floreo.sh --strict docs/     # treat warnings as failures too
 ```
 
-Exit `0` = pass, `1` = error(s) found, `2` = usage / no files. Gate CI on exit `0`. Items not machine-checkable (visual hierarchy, accent fit, table-vs-chart fit) still require human or Phase 1 review.
+Exit `0` = pass, `1` = error(s) found, `2` = usage / no files. Gate CI on exit `0`. Items not machine-checkable (visual hierarchy, accent fit, whether an overview figure suits the data, header indent) still require human or Phase 1 review.
 
 ---
 
