@@ -6,6 +6,10 @@ All notable changes to floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+---
+
+## [1.5.0] — 2026-12-01
+
 ### Added
 
 - **Overview-then-detail rule for large datasets** — a dataset with more than 8 rows, or more than 3 columns of comparable values, now leads with an infographic (inline SVG: counts, distribution or heatmap, plus `.stats` for headline totals) and keeps the full data grid below it as the detail. A selection table maps each kind of data to its overview figure. Lives in the Phase 1 visual-treatment step, the Content Plan format, render-time normalization, the markup subagent prompt and the Quality Checklist.
