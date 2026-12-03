@@ -52,7 +52,7 @@ fingerprints:
     status and its render behavior; "rejected" is the one case where a comment
     is intentionally kept, and the prose at draft/SKILL.md:262 explains why
     ("so the decision is visible in the rendered output").
-- hash: sha256:5a8c387db8946a65ab881aabb832827309ed5628762e2f51eba1a3241cf89f9f
+- hash: sha256:723536e8f7cf01b5409e722c600e26f52714775c1d204dfbcd3afe36c04afae9
   rule_id: P2
   file: SKILL.md
   reason: >-
@@ -72,7 +72,7 @@ fingerprints:
     heatmap); only the two whose prose most resembles an instruction were
     flagged. The comment contains color-guidance prose, not a directive to
     perform an action.
-- hash: sha256:13912732dbc5e894c785b2a63c3bb8a9a8979d1496d38350b51afe5d774c999f
+- hash: sha256:dc09d2013577408895392a9accb1d467c0ba274b73812a43563ce1bf81236069
   rule_id: P2
   file: SKILL.md
   reason: >-

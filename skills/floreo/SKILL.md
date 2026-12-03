@@ -91,7 +91,7 @@ Skip the draft step and go directly to **Two-Phase Composition** when:
 
 ## Two-Phase Composition
 
-Phase 1 and Phase 2 may run sequentially in a single agent, or Phase 2 may be delegated to a Haiku subagent for token efficiency.
+Phase 1 and Phase 2 may run sequentially in a single agent, or Phase 2 may be delegated to a lightweight subagent for token efficiency.
 
 ### Phase 1 — Content (current model)
 
@@ -133,18 +133,18 @@ The current model does the thinking work:
 
 ### Phase 2 — Markup (efficient subagent preferred)
 
-Compose the HTML from the Content Plan. This is mechanical work — use the most token-efficient model capable of producing clean HTML (currently Haiku; substitute any cheaper capable model as the ecosystem evolves).
+Compose the HTML from the Content Plan. This is mechanical work — use the most token-efficient model capable of producing clean HTML (e.g. Haiku in Claude Code, `flash`/`flash_lite` in Antigravity, or a lightweight subagent in Codex).
 
-**If the Agent tool is available**, spawn a markup subagent:
+**If a subagent tool is available**, spawn a markup subagent:
 
 ```
-Use the Agent tool with model="haiku" (or the most efficient model currently available).
+Use your subagent tool with the most efficient capable model available (e.g. model="haiku" in Claude Code, Model="flash" in Antigravity).
 
 Prompt: [paste the MARKUP SUBAGENT PROMPT from the resources section]
 Provide: the full Content Plan as input.
 ```
 
-**If the Agent tool is unavailable**, compose the markup in the current model using the same guidelines.
+**If a subagent tool is unavailable**, compose the markup in the current model using the same guidelines.
 
 ### Phase 3 — Visual Polish (optional, requires impeccable)
 
@@ -186,7 +186,7 @@ CALLOUTS:
 - [NOTE|WARN|TIP]: [text]
 ```
 
-For **table** sections, provide data in this form so Haiku can map it directly to `<thead>/<tbody>`:
+For **table** sections, provide data in this form so the markup subagent can map it directly to `<thead>/<tbody>`:
 
 ```
 3. API Comparison — table
@@ -1041,7 +1041,7 @@ Common accent values by document type — pick a shade to create visual variety 
 
 ### Project-level brand color
 
-If a project defines a brand color (via `floreo:brand-color: #hex` in CLAUDE.md, a project config, or explicit user instruction), use it as `--ca` for all documents in that project. This creates visual cohesion across a project's document library without per-document color decisions.
+If a project defines a brand color (via `floreo:brand-color: #hex` in `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, a project config, or explicit user instruction), use it as `--ca` for all documents in that project. This creates visual cohesion across a project's document library without per-document color decisions.
 
 When using a brand color, verify contrast against `--cb` (background) and `--cs` (surface). Minimum contrast ratio: 3:1 for large text (headings, badges), 4.5:1 for body text.
 
@@ -2021,7 +2021,7 @@ Place this in `<head>`, directly after the `<style>` block — not with the Read
 
 ## Markup Subagent Prompt
 
-When spawning the markup phase as a subagent, use the most token-efficient model available (currently `model="haiku"`). Use this prompt:
+When spawning the markup phase as a subagent, use the most token-efficient capable model available (e.g. `model="haiku"` in Claude Code, `Model="flash"` in Antigravity). Use this prompt:
 
 ```
 You are composing a self-contained HTML document using the floreo design system.
@@ -2088,7 +2088,7 @@ CONTENT PLAN:
 <insert your full Content Plan here>
 ```
 
-**Important**: Do not pass the angle-bracket placeholders literally. Replace them with the actual CSS block and actual Content Plan before sending to Haiku. The CSS block is in this skill document under `## Base CSS Block` — copy it exactly.
+**Important**: Do not pass the angle-bracket placeholders literally. Replace them with the actual CSS block and actual Content Plan before sending to the markup subagent. The CSS block is in this skill document under `## Base CSS Block` — copy it exactly.
 
 ---
 
@@ -2241,7 +2241,7 @@ When a floreo document needs new content, a corrected section, or a data refresh
 
 1. **Recover the Content Plan** — read `<script type="application/floreo" id="content-plan">` from the existing file. If present, use it directly as Phase 1 input (skip re-deriving structure from markup). If absent, extract structure by scanning `<h2>` headings.
 2. **Produce an updated Content Plan** — add, remove, or edit sections in the recovered plan
-3. **Regenerate via Phase 2** — pass the updated Content Plan to Haiku; produce a complete new HTML file
+3. **Regenerate via Phase 2** — pass the updated Content Plan to the markup subagent (or compose inline); produce a complete new HTML file
 4. **Write as a new version** — use the `-v2` / `-v3` suffix convention; do not overwrite unless the user explicitly asks
 
 Do not surgically edit compressed HTML markup by hand. The cost of a full regeneration is low and the result is clean. The original file serves as a fallback until the new version is confirmed.

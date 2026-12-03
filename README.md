@@ -2,7 +2,7 @@
 
 *floreo* — Latin: I flower. I bloom. I flourish.
 
-A Claude Code skill that turns agent-created content into polished, self-contained HTML documents. Agents write the markup; you see the rendered page.
+A cross-client agent skill plugin (Claude Code, Google Antigravity, and OpenAI Codex) that turns agent-created content into polished, self-contained HTML documents. Agents write the markup; you see the rendered page.
 
 ---
 
@@ -36,18 +36,23 @@ Any document type an agent generates:
 
 ## Install
 
+### Claude Code
+
 Claude Code plugins require a two-step install: register the marketplace, then install the plugin.
 
-```
+```text
 /plugin marketplace add ruesato/plugins
 /plugin install floreo@ruesato-plugins
 ```
 
-This installs floreo at user scope (available in every project). To limit to a single project, add `--scope project` to the install command.
+If GitHub SSH keys are not configured on your machine, add the marketplace over HTTPS instead:
 
-Both `/floreo` and `/floreo:draft` are available immediately in any Claude Code session.
+```text
+/plugin marketplace add https://github.com/ruesato/plugins.git
+/plugin install floreo@ruesato-plugins
+```
 
-### Local development
+This installs floreo at user scope (available in every project). To limit to a single project, add `--scope project` to the install command. Both `/floreo` and `/floreo:draft` are available immediately in any Claude Code session.
 
 To test from a local clone without publishing:
 
@@ -56,6 +61,41 @@ claude --plugin-dir /path/to/agent-skill-floreo
 ```
 
 Use `/reload-plugins` after editing skill files to pick up changes without restarting.
+
+### Google Antigravity
+
+Install as a native Antigravity plugin with the Antigravity CLI:
+
+```bash
+agy plugin install https://github.com/ruesato/agent-skill-floreo.git
+```
+
+Or clone it directly into your global Antigravity plugins folder (works in the Antigravity app and IDE without the CLI):
+
+```bash
+git clone https://github.com/ruesato/agent-skill-floreo.git ~/.gemini/config/plugins/floreo
+```
+
+### OpenAI Codex
+
+Add the repository as a Codex plugin marketplace, then install the plugin:
+
+```bash
+codex plugin marketplace add ruesato/agent-skill-floreo
+codex plugin add floreo@agent-skill-floreo
+```
+
+Or install the skill bundle with `skills.sh` (add `-g` to install globally):
+
+```bash
+npx skills add ruesato/agent-skill-floreo --agent codex
+```
+
+### Other Agent Skills clients
+
+```bash
+npx skills add ruesato/agent-skill-floreo
+```
 
 ---
 
@@ -93,7 +133,7 @@ When the content is close to final, pass the draft file to `/floreo`. The render
 
 ### Automatic — set-and-forget per project
 
-Run once in any project to embed an auto-invoke rule in `CLAUDE.md`:
+Run once in any project to embed an auto-invoke rule in the project's instructions file (`AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`):
 
 ```
 /floreo:setup
@@ -101,7 +141,7 @@ Run once in any project to embed an auto-invoke rule in `CLAUDE.md`:
 
 After that, the agent uses floreo automatically for any human-readable output in that project — no explicit invocation needed.
 
-To reverse it, run `/floreo:unsetup` — removes the auto-invoke rule from `CLAUDE.md`. Explicit `/floreo` invocation works as usual afterward.
+To reverse it, run `/floreo:unsetup` (or invoke `unsetup` in Codex/Antigravity) — removes the auto-invoke rule. Explicit invocation works as usual afterward.
 
 ---
 
@@ -194,7 +234,7 @@ Legacy `applied="false"` is still supported as an alias for `status="rejected"` 
 
 **Phase 1 — Content** (current model): Understand audience and purpose. Determine information hierarchy. Choose visual treatment for each data-heavy section. Write a structured Content Plan.
 
-**Phase 2 — Markup** (efficient subagent, currently Haiku): Compose the HTML from the Content Plan. Mechanical work delegated to the cheapest capable model.
+**Phase 2 — Markup** (efficient subagent, e.g. Haiku / Flash): Compose the HTML from the Content Plan. Mechanical work delegated to the cheapest capable model.
 
 ### Two-phase path
 

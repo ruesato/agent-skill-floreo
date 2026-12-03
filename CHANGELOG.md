@@ -8,6 +8,21 @@ All notable changes to floreo are documented here. Follows [Keep a Changelog](ht
 
 ---
 
+## [1.6.0] — 2026-12-02
+
+### Added
+
+- **Google Antigravity plugin manifest** — root `plugin.json` with `displayName`, `suggestedPrompts`, and repository metadata so floreo installs directly via `agy plugin install` or by cloning into `~/.gemini/config/plugins/floreo`.
+- **OpenAI Codex plugin & marketplace manifests** — `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json` so floreo installs via `codex plugin marketplace add` / `codex plugin add` or `npx skills add`.
+- **Cross-client install docs** — `README.md` now covers Claude Code (including HTTPS fallback), Google Antigravity, OpenAI Codex, and generic Agent Skills clients.
+
+### Changed
+
+- **Cross-client `setup` / `unsetup` skills** — `skills/setup/SKILL.md` and `skills/unsetup/SKILL.md` now detect and update `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` instead of hardcoding `CLAUDE.md`.
+- **Client-agnostic markup subagent guidance** — `skills/floreo/SKILL.md` and `skills/floreo/resources/QUICK_REFERENCE.md` generalize Phase 2 delegation beyond Claude Code's `Agent` tool / Haiku to any client's lightweight subagent model (or inline composition), and check `AGENTS.md` / `GEMINI.md` alongside `CLAUDE.md` for `floreo:brand-color`.
+
+---
+
 ## [1.5.0] — 2026-12-01
 
 ### Added

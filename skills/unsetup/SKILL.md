@@ -1,40 +1,40 @@
 ---
 name: unsetup
 description: >
-  Remove the floreo auto-invoke rule from the current project's CLAUDE.md.
-  Reverses /floreo:setup. Use when the user says "remove floreo", "undo
-  floreo setup", "disable floreo auto-invoke", "unsetup floreo", or "remove
-  floreo from CLAUDE.md".
+  Remove the floreo auto-invoke rule from the current project's agent
+  instructions file (CLAUDE.md, AGENTS.md, or GEMINI.md). Reverses setup. Use
+  when the user says "remove floreo", "undo floreo setup", "disable floreo
+  auto-invoke", "unsetup floreo", or "remove floreo from CLAUDE.md / AGENTS.md".
 ---
 
 # floreo:unsetup
 
-Remove the floreo auto-invoke rule that `/floreo:setup` embedded in the
-current project's CLAUDE.md. After unsetup, agents in this project will no
-longer use floreo automatically — explicit `/floreo` invocation is required
-to produce floreo documents.
+Remove the floreo auto-invoke rule that `setup` embedded in the current
+project's instructions file (`AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`). After
+unsetup, agents in this project will no longer use floreo automatically —
+explicit invocation is required to produce floreo documents.
 
-This is the inverse of `/floreo:setup`. It targets only the `## floreo`
-section that setup adds; any other floreo references in CLAUDE.md (in a
-beads integration block, a `floreo:brand-color` line, project notes, etc.)
-are left untouched.
+This is the inverse of `setup`. It targets only the `## floreo` section that
+setup adds; any other floreo references in the file (in a beads integration
+block, a `floreo:brand-color` line, project notes, etc.) are left untouched.
 
 ## Steps
 
-1. Check whether `CLAUDE.md` exists in the project root. If it doesn't,
-   tell the user there is nothing to remove and stop.
+1. Check whether `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` exist in the project
+   root (or use the specific file the user named). If none exist, tell the user
+   there is nothing to remove and stop.
 
-2. Read `CLAUDE.md` and locate the `## floreo` section — the heading line
+2. Read each existing file and locate any `## floreo` section — the heading line
    `## floreo` plus every line after it up to (but not including) the next
    `## ` heading, or to the end of the file if it is the last section.
 
-   If no `## floreo` heading is present, tell the user there is no floreo
-   auto-invoke rule to remove and stop.
+   If no `## floreo` heading is present in any checked file, tell the user there
+   is no floreo auto-invoke rule to remove and stop.
 
-3. Remove that section. Use the Edit tool with `oldString` = the full block
-   (the `## floreo` heading line and all following lines through the end of
-   the section, including any trailing blank lines that belong to it) and
-   `newString` = empty.
+3. Remove that section from each matching file using your file-edit tool
+   (replacing the `## floreo` heading line and all following lines through the
+   end of the section, including any trailing blank lines that belong to it,
+   with an empty string).
 
    Clean up spacing after removal:
    - If the section was the last content in the file, remove any trailing
@@ -44,9 +44,8 @@ are left untouched.
    - Preserve one blank line between the preceding and following sections
      if both exist.
 
-4. Tell the user what was removed and from which file. The change takes
-   effect immediately — CLAUDE.md is read at the start of each message,
-   so the next message in this session will not auto-invoke floreo.
+4. Tell the user what was removed and from which file(s). The change takes
+   effect immediately or on the next session, depending on the client.
 
 ## Notes
 
