@@ -6,6 +6,10 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+---
+
+## [1.6.1] — 2026-12-04
+
 ### Changed
 
 - **"Floreo" is capitalized as a product name** — in prose, headings, the README and `DESIGN.md` / `PRODUCT.md`, `SKILL.md` prose and descriptions, the plugin manifest descriptions and starter prompts, script comments and messages, and the text the baseline templates print into documents (the cover meta and footer lines in `docs/baseline/*.html`). The format is named "Floreo Markdown" throughout. Matches the ruesato-plugins marketing site.

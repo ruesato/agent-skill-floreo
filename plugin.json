@@ -1,7 +1,7 @@
 {
   "name": "floreo",
   "displayName": "Floreo",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Turn agent-created content into polished, self-contained HTML documents optimized for human reading. Drafts in lightweight Floreo Markdown first, then renders reports, plans, analyses, research briefs, and session summaries into single-file HTML with inline SVG charts and dark mode.",
   "author": {
     "name": "Ryan Uesato",
