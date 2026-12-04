@@ -1,10 +1,16 @@
 # Changelog
 
-All notable changes to floreo are documented here. Follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format and [Semantic Versioning](https://semver.org/).
+All notable changes to Floreo are documented here. Follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format and [Semantic Versioning](https://semver.org/).
 
 ---
 
 ## [Unreleased]
+
+### Changed
+
+- **"Floreo" is capitalized as a product name** — in prose, headings, the README and `DESIGN.md` / `PRODUCT.md`, `SKILL.md` prose and descriptions, the plugin manifest descriptions and starter prompts, script comments and messages, and the text the baseline templates print into documents (the cover meta and footer lines in `docs/baseline/*.html`). The format is named "Floreo Markdown" throughout. Matches the ruesato-plugins marketing site.
+- **Lowercase is kept wherever something is typed or matched** — the `/floreo` commands, `name` fields, install strings and ids (`floreo@ruesato-plugins`, `agent-skill-floreo`), the markup contracts (`floreo:*` meta tags, `application/floreo`, `data-floreo-id`, the `floreo-theme` key), file and script names, and the `## floreo` heading that `setup` writes and `unsetup` matches on. Past changelog entries and dated `session-close-*` records are unchanged.
+- **SkillSpector fingerprints re-baselined** — they hash file contents and both `SKILL.md` files changed. The flagged text is unchanged.
 
 ---
 

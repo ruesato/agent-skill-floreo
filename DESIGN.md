@@ -162,7 +162,7 @@ The three-step stack: page (`{colors.parchment-warm}`) → surface (`{colors.sur
 Dark mode inverts the stack cleanly: `{colors.dark-base}` → `{colors.dark-surface}` → `{colors.dark-surface-muted}`. Borders shift from `{colors.stone-border}` to `{colors.dark-border}`. Same relative tonal relationships, same flat philosophy.
 
 ### Named Rules
-**The No-Shadow Rule.** No `box-shadow` on any document element except interactive focus rings. Shadows signal interactivity; floreo documents are read, not clicked. A shadow on a card implies it can be dragged, expanded, or dismissed. None of those are true.
+**The No-Shadow Rule.** No `box-shadow` on any document element except interactive focus rings. Shadows signal interactivity; Floreo documents are read, not clicked. A shadow on a card implies it can be dragged, expanded, or dismissed. None of those are true.
 
 ## 5. Components
 
@@ -202,7 +202,7 @@ Vertical sequence with a 1px `{colors.stone-border}` line drawn through 15px acc
 - **Do** use the three-step tonal stack (parchment → surface → muted) as the only depth mechanism.
 - **Do** max body line length at 65–75ch. Prose on an uncontrolled 860px container is unreadable.
 - **Do** use mono uppercase labels for eyebrows, table headers, timestamps, and metadata. These are the document's navigational signposts.
-- **Do** embed the floreo Content Plan in `<script type="application/floreo">` before `</body>`. Future agents must be able to update the document without reverse-engineering markup.
+- **Do** embed the Floreo Content Plan in `<script type="application/floreo">` before `</body>`. Future agents must be able to update the document without reverse-engineering markup.
 - **Do** respect `prefers-color-scheme: dark` and `prefers-reduced-motion`. Both are non-negotiable baseline accessibility.
 
 ### Don't:

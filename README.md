@@ -1,6 +1,6 @@
-# floreo
+# Floreo
 
-*floreo* — Latin: I flower. I bloom. I flourish.
+*Floreo* — Latin: I flower. I bloom. I flourish.
 
 A cross-client agent skill plugin (Claude Code, Google Antigravity, and OpenAI Codex) that turns agent-created content into polished, self-contained HTML documents. Agents write the markup; you see the rendered page.
 
@@ -52,7 +52,7 @@ If GitHub SSH keys are not configured on your machine, add the marketplace over 
 /plugin install floreo@ruesato-plugins
 ```
 
-This installs floreo at user scope (available in every project). To limit to a single project, add `--scope project` to the install command. Both `/floreo` and `/floreo:draft` are available immediately in any Claude Code session.
+This installs Floreo at user scope (available in every project). To limit to a single project, add `--scope project` to the install command. Both `/floreo` and `/floreo:draft` are available immediately in any Claude Code session.
 
 To test from a local clone without publishing:
 
@@ -121,7 +121,7 @@ For documents that need iteration — multiple revision rounds, human edits betw
 /floreo:draft
 ```
 
-The agent produces a floreo markdown file (`docs/[slug].md`) — clean prose, intent blocks for rich elements, no HTML boilerplate. Edit it freely by hand or ask the agent to revise sections. Token-efficient: no template overhead during iteration.
+The agent produces a Floreo Markdown file (`docs/[slug].md`) — clean prose, intent blocks for rich elements, no HTML boilerplate. Edit it freely by hand or ask the agent to revise sections. Token-efficient: no template overhead during iteration.
 
 **Step 2: Render**
 
@@ -139,7 +139,7 @@ Run once in any project to embed an auto-invoke rule in the project's instructio
 /floreo:setup
 ```
 
-After that, the agent uses floreo automatically for any human-readable output in that project — no explicit invocation needed.
+After that, the agent uses Floreo automatically for any human-readable output in that project — no explicit invocation needed.
 
 To reverse it, run `/floreo:unsetup` (or invoke `unsetup` in Codex/Antigravity) — removes the auto-invoke rule. Explicit invocation works as usual afterward.
 
@@ -147,7 +147,7 @@ To reverse it, run `/floreo:unsetup` (or invoke `unsetup` in Codex/Antigravity) 
 
 ## Floreo Markdown Format
 
-Floreo markdown is the source format for the draft workflow. It is plain markdown with three additions:
+Floreo Markdown is the source format for the draft workflow. It is plain markdown with three additions:
 
 ### Frontmatter
 
@@ -238,9 +238,9 @@ Legacy `applied="false"` is still supported as an alias for `status="rejected"` 
 
 ### Two-phase path
 
-**Draft phase** (`/floreo:draft`): Produce a floreo markdown file. Pure content — no template overhead. Edit in any text editor or iterate with the agent. `<hint>` tags capture implementation intent inline.
+**Draft phase** (`/floreo:draft`): Produce a Floreo Markdown file. Pure content — no template overhead. Edit in any text editor or iterate with the agent. `<hint>` tags capture implementation intent inline.
 
-**Render phase** (`/floreo [file.md]`): Read the draft, process intent blocks into HTML components, apply hints, compose the full floreo template. Hints marked `rejected` (or legacy `applied="false"`) are preserved as HTML comments; `resolved` hints are stripped without applying.
+**Render phase** (`/floreo [file.md]`): Read the draft, process intent blocks into HTML components, apply hints, compose the full Floreo template. Hints marked `rejected` (or legacy `applied="false"`) are preserved as HTML comments; `resolved` hints are stripped without applying.
 
 Output (both paths): a single `.html` file with all CSS and JS inline. No CDN. No external fonts. Opens offline.
 
@@ -259,7 +259,7 @@ Output (both paths): a single `.html` file with all CSS and JS inline. No CDN. N
 
 ## Document anatomy
 
-Every floreo document includes:
+Every Floreo document includes:
 
 - `<meta name="floreo:type|created|model|version">` — machine-readable metadata for cataloging and discovery
 - `data-floreo-id` on every `<section>` — stable IDs for diffs and deep-links across versions

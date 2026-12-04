@@ -34,12 +34,12 @@ version: 2
 scanner_version: 2.9.6
 rules: []
 fingerprints:
-- hash: sha256:ad079247c67101de4fc418ef63ab6effd1887f315520f4c6ccc3338273504d5c
+- hash: sha256:d37413274fdea57982f6b77d32f2a1f6ffddf8be8fe90a3998513fd790d2e3df
   rule_id: P2
   file: SKILL.md
   reason: >-
     False positive in skills/draft/SKILL.md line 199. P2 "Hidden Instructions"
-    matched the table cell documenting floreo's rejected-hint behavior: when a
+    matched the table cell documenting Floreo's rejected-hint behavior: when a
     hint carries status="rejected", the render agent preserves it as an
     `<!-- floreo:hint (rejected): ... -->` HTML comment so the author's decision
     stays visible to human reviewers of the rendered document. The static
@@ -52,7 +52,7 @@ fingerprints:
     status and its render behavior; "rejected" is the one case where a comment
     is intentionally kept, and the prose at draft/SKILL.md:262 explains why
     ("so the decision is visible in the rendered output").
-- hash: sha256:723536e8f7cf01b5409e722c600e26f52714775c1d204dfbcd3afe36c04afae9
+- hash: sha256:6e0b65707304e3cbda2b4e008e4ad0ce0359ce794c7aa3784803af1294c13507
   rule_id: P2
   file: SKILL.md
   reason: >-
@@ -72,7 +72,7 @@ fingerprints:
     heatmap); only the two whose prose most resembles an instruction were
     flagged. The comment contains color-guidance prose, not a directive to
     perform an action.
-- hash: sha256:dc09d2013577408895392a9accb1d467c0ba274b73812a43563ce1bf81236069
+- hash: sha256:67970c6b5906f5ddf2fe6cd10fca666169a5ca0408e016a47bca0aeb48fbc0e9
   rule_id: P2
   file: SKILL.md
   reason: >-

@@ -10,7 +10,7 @@ date: 2026-10-14
 
 A working reference to the Bauhaus school's graphic design and motion work, condensed for designers who want to translate its principles into modern digital artifacts. Typography, page layout, color theory, and the abstract films of the early 1920s — each treated as a system you can borrow from rather than a museum piece to admire.
 
-<hint status="approved">Render in the new bauhaus floreo template — primary colors, geometric primitives, lowercase geometric type, asymmetric grid, animated geometric elements referencing the school's abstract films.</hint>
+<hint status="approved">Render in the new bauhaus Floreo template — primary colors, geometric primitives, lowercase geometric type, asymmetric grid, animated geometric elements referencing the school's abstract films.</hint>
 
 ## origins
 

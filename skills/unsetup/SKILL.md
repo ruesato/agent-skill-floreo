@@ -1,21 +1,21 @@
 ---
 name: unsetup
 description: >
-  Remove the floreo auto-invoke rule from the current project's agent
+  Remove the Floreo auto-invoke rule from the current project's agent
   instructions file (CLAUDE.md, AGENTS.md, or GEMINI.md). Reverses setup. Use
-  when the user says "remove floreo", "undo floreo setup", "disable floreo
-  auto-invoke", "unsetup floreo", or "remove floreo from CLAUDE.md / AGENTS.md".
+  when the user says "remove Floreo", "undo Floreo setup", "disable Floreo
+  auto-invoke", "unsetup Floreo", or "remove Floreo from CLAUDE.md / AGENTS.md".
 ---
 
 # floreo:unsetup
 
-Remove the floreo auto-invoke rule that `setup` embedded in the current
+Remove the Floreo auto-invoke rule that `setup` embedded in the current
 project's instructions file (`AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`). After
-unsetup, agents in this project will no longer use floreo automatically —
-explicit invocation is required to produce floreo documents.
+unsetup, agents in this project will no longer use Floreo automatically —
+explicit invocation is required to produce Floreo documents.
 
 This is the inverse of `setup`. It targets only the `## floreo` section that
-setup adds; any other floreo references in the file (in a beads integration
+setup adds; any other Floreo references in the file (in a beads integration
 block, a `floreo:brand-color` line, project notes, etc.) are left untouched.
 
 ## Steps
@@ -29,7 +29,7 @@ block, a `floreo:brand-color` line, project notes, etc.) are left untouched.
    `## ` heading, or to the end of the file if it is the last section.
 
    If no `## floreo` heading is present in any checked file, tell the user there
-   is no floreo auto-invoke rule to remove and stop.
+   is no Floreo auto-invoke rule to remove and stop.
 
 3. Remove that section from each matching file using your file-edit tool
    (replacing the `## floreo` heading line and all following lines through the
@@ -53,9 +53,9 @@ block, a `floreo:brand-color` line, project notes, etc.) are left untouched.
   removed. If the heading was renamed or the rule was merged into another
   section, unsetup will not find it — restore the `## floreo` heading first,
   or remove the rule manually.
-- **Other floreo mentions**: a `floreo:brand-color` line, a reference inside
-  a beads integration block, or any floreo mention outside the `## floreo`
-  section is preserved. Unsetup targets the auto-invoke rule, not floreo
+- **Other Floreo mentions**: a `floreo:brand-color` line, a reference inside
+  a beads integration block, or any Floreo mention outside the `## floreo`
+  section is preserved. Unsetup targets the auto-invoke rule, not Floreo
   itself.
 - **Re-run setup any time**: `/floreo:setup` can be invoked again to
   re-add the auto-invoke rule. Setup and unsetup are idempotent inverses.

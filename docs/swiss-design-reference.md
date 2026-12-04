@@ -10,7 +10,7 @@ date: 2026-10-27
 
 The Swiss Style — the International Typographic Style that came out of Zürich and Basel in the 1950s and 1960s — is usually described as a look: Helvetica, red, white space. It is not a look. It is a method, and the method is the grid.
 
-<hint status="approved">Render in the swiss-baseline floreo template — a twelve-column page grid on a 24px baseline: the cover and footer span all twelve columns, the content runs in columns 1–8, and the contents sit in a rail in columns 10–12, level with the first section heading. Section numbers hang in a 40px slot beside the heading, and the deck and body share that same 40px indent. Black and white with one red, hairline rules instead of boxes, and a sans hierarchy carried by size and weight rather than ornament.</hint>
+<hint status="approved">Render in the swiss-baseline Floreo template — a twelve-column page grid on a 24px baseline: the cover and footer span all twelve columns, the content runs in columns 1–8, and the contents sit in a rail in columns 10–12, level with the first section heading. Section numbers hang in a 40px slot beside the heading, and the deck and body share that same 40px indent. Black and white with one red, hairline rules instead of boxes, and a sans hierarchy carried by size and weight rather than ornament.</hint>
 
 ## Origins — two schools
 

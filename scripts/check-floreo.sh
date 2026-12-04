@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check-floreo.sh — validate a generated floreo .html against the Quality Checklist.
+# check-floreo.sh — validate a generated Floreo .html against the Quality Checklist.
 #
 # Usage:
 #   scripts/check-floreo.sh <file.html>            # check one file
@@ -9,14 +9,14 @@
 # Exit codes:
 #   0 — all checks passed (warnings allowed unless --strict)
 #   1 — one or more ERROR-level checks failed
-#   2 — usage error / no floreo files found
+#   2 — usage error / no Floreo files found
 #
 # Advisory checks (WARN, never ERROR): lead paragraphs that do not open with a
 # capitalized word, two-column <table>s (stack them as a .kv list), and tables of
 # more than 8 rows with no <svg> overview figure in the same section.
 #
 # CI integration: gate on exit 0.
-#   run: scripts/check-floreo.sh docs/ && echo "floreo docs OK"
+#   run: scripts/check-floreo.sh docs/ && echo "Floreo docs OK"
 set -u
 
 STRICT=0

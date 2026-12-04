@@ -2,9 +2,9 @@
 name: floreo
 description: >
   Produce polished reading artifacts from agent-created content. Default path:
-  draft a floreo markdown file first, then prompt the user to iterate or render
+  draft a Floreo Markdown file first, then prompt the user to iterate or render
   to HTML. Also invoked when the user says "render", "render now", "looks good",
-  or similar after reviewing a draft — or provides a path to a floreo markdown
+  or similar after reviewing a draft — or provides a path to a Floreo Markdown
   file. INVOKE for: reports, summaries, analyses, research briefs, plans,
   proposals, retrospectives, incident reports, session-close summaries, and
   agent briefs (when the receiver is human). Do NOT invoke for: README.md,
@@ -14,13 +14,13 @@ description: >
 
 # Floreo
 
-*floreo* — Latin: I flower. I bloom. I flourish.
+*Floreo* — Latin: I flower. I bloom. I flourish.
 
 Turn raw content into polished, self-contained HTML. Agents write the markup; humans see the rendered page. The same information, arranged so its meaning can finally be seen.
 
 ## When to Invoke
 
-Use floreo for **documents that exist to be read** — reports, analyses, and any multi-section content a human will read for understanding, not to configure a tool:
+Use Floreo for **documents that exist to be read** — reports, analyses, and any multi-section content a human will read for understanding, not to configure a tool:
 
 - Reports · summaries · analyses
 - Plans · proposals · design decisions
@@ -30,15 +30,15 @@ Use floreo for **documents that exist to be read** — reports, analyses, and an
 - Session-close summaries (see **Session-Close Protocol** section below)
 - Agent briefs (when the receiver is a human, not another agent parsing text)
 
-**Default**: use floreo for reading artifacts — don't default to plain Markdown just because that's the familiar format. Floreo's default path drafts first, then prompts you to iterate or render to HTML (see **Default Workflow** below).
+**Default**: use Floreo for reading artifacts — don't default to plain Markdown just because that's the familiar format. Floreo's default path drafts first, then prompts you to iterate or render to HTML (see **Default Workflow** below).
 
-**Minimum threshold** — use floreo when the content has at least two of:
+**Minimum threshold** — use Floreo when the content has at least two of:
 - Multiple sections (three or more headings)
 - A table, chart, or diagram
 - Content that must persist beyond the current conversation
 - An audience beyond the immediate user (shared docs, stakeholder reports)
 
-**Do NOT floreo any of these:**
+**Do NOT Floreo any of these:**
 - `.md` files the project expects: `README.md`, `CLAUDE.md`, `AGENTS.md`, `ONBOARDING.md`, `CONTRIBUTING.md`, ADRs saved as Markdown, or any file whose format is dictated by the project or a tool
 - Skill and command definition files (`SKILL.md`, files in `skills/`, `commands/`, `agents/`)
 - Steering and config files for agents or tools (`.cursor/rules`, `.github/copilot-instructions.md`, `system-prompt.txt`, etc.)
@@ -54,7 +54,7 @@ Floreo **drafts first by default**, then prompts the user to iterate or render. 
 
 Use this path when invoked with a description, topic, or request to write a document.
 
-1. **Produce the floreo markdown draft** — follow the format in `/floreo:draft`. Write to `docs/[slug].md`. Apply the same content-thinking work as Phase 1 of Two-Phase Composition: audience, hierarchy, visual treatment decisions.
+1. **Produce the Floreo Markdown draft** — follow the format in `/floreo:draft`. Write to `docs/[slug].md`. Apply the same content-thinking work as Phase 1 of Two-Phase Composition: audience, hierarchy, visual treatment decisions.
 2. **Count the document's structure**: total `##` sections and total intent blocks (any fenced block with a `:` in the language tag).
 3. **Output the decision prompt** — exactly this format, substituting real values:
 
@@ -84,7 +84,7 @@ If the user returns with revision feedback instead ("add a section on X", "the t
 Skip the draft step and go directly to **Two-Phase Composition** when:
 
 - The user explicitly asks: "just give me the HTML", "skip the draft", "render directly", "no draft"
-- The user provides a file path to an existing floreo markdown file → render it immediately
+- The user provides a file path to an existing Floreo Markdown file → render it immediately
 - The content is a **session-close summary** or **agent brief** — these are time-sensitive, single-pass documents where draft iteration adds no value
 
 ---
@@ -151,7 +151,7 @@ Provide: the full Content Plan as input.
 After Phase 2 writes the `.html` file to disk:
 
 1. **Check availability**: Scan the available skills list for `impeccable`. If it is not present, skip this phase silently.
-2. **Check project context**: Look for `PRODUCT.md` in the project root (or wherever impeccable resolves it — `.agents/context/`, `docs/`). If impeccable is available but `PRODUCT.md` is missing, skip Phase 3 and tell the user: *"Run `/impeccable teach` to enable automatic visual polish on future floreo documents."*
+2. **Check project context**: Look for `PRODUCT.md` in the project root (or wherever impeccable resolves it — `.agents/context/`, `docs/`). If impeccable is available but `PRODUCT.md` is missing, skip Phase 3 and tell the user: *"Run `/impeccable teach` to enable automatic visual polish on future Floreo documents."*
 3. **Invoke impeccable**: With both conditions met, run:
    ```
    /impeccable polish [path-to-generated-html-file]
@@ -159,7 +159,7 @@ After Phase 2 writes the `.html` file to disk:
    Impeccable will load its project context, apply its design system, and perform a full visual quality pass — typography hierarchy, spacing rhythm, color contrast, and document-appropriate polish.
 4. **Verify self-containment**: After impeccable finishes, confirm the file still has no external dependencies (no `<link rel="stylesheet">`, no CDN `<script src=...>`, no remote `@import`). If impeccable introduced any, remove them and inline the styles.
 
-**What impeccable improves over floreo's base output**: typography scale and weight contrast, spacing rhythm (impeccable enforces deliberate variation vs. uniform padding), color strategy (OKLCH tinted neutrals, chroma-aware palette), and any design drift from floreo's component patterns. Floreo provides structure; impeccable provides craft.
+**What impeccable improves over Floreo's base output**: typography scale and weight contrast, spacing rhythm (impeccable enforces deliberate variation vs. uniform padding), color strategy (OKLCH tinted neutrals, chroma-aware palette), and any design drift from Floreo's component patterns. Floreo provides structure; impeccable provides craft.
 
 ### Content Plan format
 
@@ -853,7 +853,7 @@ CALLOUTS:
 
 ## Session-Close Protocol
 
-At the end of any work session involving meaningful decisions, code changes, or multi-step tasks, write a floreo session-close summary using the **Agent Session-Close Summary** Content Plan template.
+At the end of any work session involving meaningful decisions, code changes, or multi-step tasks, write a Floreo session-close summary using the **Agent Session-Close Summary** Content Plan template.
 
 **When a session-close summary is warranted** (≥2 of the following apply):
 - Code was written, modified, or debugged
@@ -864,7 +864,7 @@ At the end of any work session involving meaningful decisions, code changes, or 
 
 **Output**: use the Agent Session-Close Summary template, write to `docs/session-close-<task-slug>-<YYYY-MM-DD>.html`.
 
-This replaces the plain-text "hand off" step in agent session-close protocols. The floreo document is grep-able, scannable, and permanently structured — it carries the same context a markdown paragraph would, with reliable section boundaries a future agent can extract programmatically.
+This replaces the plain-text "hand off" step in agent session-close protocols. The Floreo document is grep-able, scannable, and permanently structured — it carries the same context a markdown paragraph would, with reliable section boundaries a future agent can extract programmatically.
 
 ---
 
@@ -919,7 +919,7 @@ Check size before writing: `wc -c <file>.html`. The base CSS alone is ~3.5 KB �
 **When approaching 100 KB**, reduce before breaking self-containment:
 - Replace base64 images with `<figure>` + caption text
 - Simplify SVG paths (fewer points, combine shapes)
-- Split into multiple linked floreo files with a floreo index page
+- Split into multiple linked Floreo files with a Floreo index page
 
 **If self-containment must be broken** (e.g., a genuinely required binary asset):
 1. Extract resources to `docs/assets/<document-slug>/`
@@ -1062,7 +1062,7 @@ Beyond color, vary document layout to prevent monotony at scale:
 
 ## Base CSS Block
 
-Include this compressed block in every floreo document. Extend as needed:
+Include this compressed block in every Floreo document. Extend as needed:
 
 ```css
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -1186,7 +1186,7 @@ Every `<section>` element must carry a `data-floreo-id` attribute with a stable 
 
 Rules: lowercase, hyphens only (no underscores or spaces), no punctuation, match the `<h2>` text.
 
-**Why this matters**: section IDs enable section-level diffs (`floreo-aware diff: "key-findings changed"` instead of raw line noise), stable deep-links across document versions (`#key-findings` survives a full regeneration), and programmatic extraction by downstream agents (`document.querySelector('[data-floreo-id="constraints"]').textContent`).
+**Why this matters**: section IDs enable section-level diffs (`Floreo-aware diff: "key-findings changed"` instead of raw line noise), stable deep-links across document versions (`#key-findings` survives a full regeneration), and programmatic extraction by downstream agents (`document.querySelector('[data-floreo-id="constraints"]').textContent`).
 
 The attribute is zero-cost in source and invisible to readers. Add it to every `<section class="sc">` — no exceptions.
 
@@ -1386,7 +1386,7 @@ Native `<details>`/`<summary>` — no JS needed. Use for supplementary details, 
 <details class="clp">
   <summary class="clph">Section title (click to expand)</summary>
   <div class="clpb">
-    <p>Content revealed on expand. Can contain any floreo components.</p>
+    <p>Content revealed on expand. Can contain any Floreo components.</p>
   </div>
 </details>
 ```
@@ -1805,7 +1805,7 @@ document.querySelectorAll('[data-tab]').forEach(btn=>{
 
 ## Reading Interface (Optional)
 
-An opt-in ~100-line CSS + JS block that turns a floreo document into a light reading app. **Do not include in the base CSS block** — add only when explicitly useful (long reference docs, stakeholder reports, onboarding guides).
+An opt-in ~100-line CSS + JS block that turns a Floreo document into a light reading app. **Do not include in the base CSS block** — add only when explicitly useful (long reference docs, stakeholder reports, onboarding guides).
 
 ### HTML additions
 
@@ -2024,15 +2024,15 @@ Place this in `<head>`, directly after the `<style>` block — not with the Read
 When spawning the markup phase as a subagent, use the most token-efficient capable model available (e.g. `model="haiku"` in Claude Code, `Model="flash"` in Antigravity). Use this prompt:
 
 ```
-You are composing a self-contained HTML document using the floreo design system.
+You are composing a self-contained HTML document using the Floreo design system.
 
 INPUT: The structured content plan below.
 
 REQUIREMENTS:
 1. Output a COMPLETE, VALID HTML file — nothing else. No explanation, no markdown fences.
 2. Single file: all CSS inline in <style>, all JS inline in <script>, no external resources.
-3. Use floreo class names: .pg .hd .fn .sc .card .tbl .tw .note .warn .tip .fig .code .grid
-4. Use the floreo base CSS block exactly as provided. Add document-specific rules after it.
+3. Use Floreo class names: .pg .hd .fn .sc .card .tbl .tw .note .warn .tip .fig .code .grid
+4. Use the Floreo base CSS block exactly as provided. Add document-specific rules after it.
 5. Use CSS variables (--ca, --cb, --cs, --cbr, --ct, --cm, --cq, --cab) — never hardcode colors.
 6. COMPRESSION — source is read by agents and LLMs, never by humans. Humans see only the rendered page. Apply ALL rules with no exceptions:
    - No indentation. Zero leading spaces or tabs before any element.
@@ -2074,14 +2074,14 @@ AFTER (correct — produce this):
 8. Semantic HTML5 elements (header, main, section, footer, figure) to reduce class overhead.
 9. <meta viewport> present. max-width on .pg for readability.
 10. Set --ca to the accent color specified in the content plan.
-11. Add floreo meta tags: <meta name="floreo:type">, <meta name="floreo:created">, <meta name="floreo:model">, <meta name="floreo:version" content="1">.
+11. Add Floreo meta tags: <meta name="floreo:type">, <meta name="floreo:created">, <meta name="floreo:model">, <meta name="floreo:version" content="1">.
 12. Embed the full Content Plan verbatim in <script type="application/floreo" id="content-plan"> immediately before </body>.
 13. LEAD PARAGRAPHS: the first word of the header subtitle, of each section's first paragraph, and of any callout or <dd> sentence is capitalized. Never open one with a date, number or ID; put those in the eyebrow, meta or footer.
 14. TWO-COLUMN DATA: a dataset with exactly 2 columns is never a <table>. Render it as <dl class="kv"><dt>Key<dd>Value</dl>, label above value. Tables have 3 or more columns.
 15. LARGE DATASETS: when a table has more than 8 rows or more than 3 comparable columns, put an overview SVG figure directly above it (counts, distribution or heatmap of the same data) and keep the full table below as the detail. Never replace the table with the figure.
 16. HEADER: at desktop widths the header sits flush left. No padding-left or margin-left on .hd or its subtitle.
 
-FLOREO BASE CSS (copy verbatim from the "## Base CSS Block" section of the floreo skill you loaded):
+FLOREO BASE CSS (copy verbatim from the "## Base CSS Block" section of the Floreo skill you loaded):
 <insert the full contents of the ```css block from ## Base CSS Block here>
 
 CONTENT PLAN:
@@ -2094,14 +2094,14 @@ CONTENT PLAN:
 
 ## Rendering from Floreo Markdown
 
-When the user provides a floreo markdown file (produced by `/floreo:draft`) instead of a free-form description, use this render path. The markdown is already the content plan — skip Phase 1 (audience analysis, hierarchy decisions, prose drafting) and go directly to HTML composition.
+When the user provides a Floreo Markdown file (produced by `/floreo:draft`) instead of a free-form description, use this render path. The markdown is already the content plan — skip Phase 1 (audience analysis, hierarchy decisions, prose drafting) and go directly to HTML composition.
 
-### Detecting floreo markdown input
+### Detecting Floreo Markdown input
 
-A floreo markdown file has YAML frontmatter with at minimum a `title:` key. Typical triggers:
+A Floreo Markdown file has YAML frontmatter with at minimum a `title:` key. Typical triggers:
 - User says "render my draft" or "render [filename].md"
 - User provides a file path ending in `.md`
-- The file in `docs/` has floreo frontmatter (`title:`, `type:`, `accent:`)
+- The file in `docs/` has Floreo frontmatter (`title:`, `type:`, `accent:`)
 
 ### Render pipeline
 
@@ -2111,7 +2111,7 @@ A floreo markdown file has YAML frontmatter with at minimum a `title:` key. Typi
 4. **Convert intent blocks to HTML components** — see mapping table below
 5. **Apply hints** — for each hint, check its status: `pending`, `approved`, or no status → apply the directive to the generated component; `resolved` → strip without applying (author already handled it); `rejected` or legacy `applied="false"` → skip and preserve as a comment
 6. **Handle non-applied hints** — for `rejected` hints (and legacy `applied="false"`), emit `<!-- floreo:hint (rejected): [hint text] — [reason] -->` (or `<!-- floreo:hint (unapplied): [hint text] -->` for legacy) as an HTML comment at the same position in the output. For `resolved` hints, simply strip them — no comment needed since the author has already addressed the underlying issue
-7. **Compose the full document** — wrap converted content in the standard floreo template with the appropriate accent color and interactive features from frontmatter
+7. **Compose the full document** — wrap converted content in the standard Floreo template with the appropriate accent color and interactive features from frontmatter
 8. **Write output** — use the same base filename with `.html` extension (e.g., `docs/q1-review.md` → `docs/q1-review.html`)
 
 ### Intent block → HTML component mapping
@@ -2237,7 +2237,7 @@ Exit `0` = pass, `1` = error(s) found, `2` = usage / no files. Gate CI on exit `
 
 ## Updating an Existing Floreo Document
 
-When a floreo document needs new content, a corrected section, or a data refresh:
+When a Floreo document needs new content, a corrected section, or a data refresh:
 
 1. **Recover the Content Plan** — read `<script type="application/floreo" id="content-plan">` from the existing file. If present, use it directly as Phase 1 input (skip re-deriving structure from markup). If absent, extract structure by scanning `<h2>` headings.
 2. **Produce an updated Content Plan** — add, remove, or edit sections in the recovered plan
@@ -2248,10 +2248,10 @@ Do not surgically edit compressed HTML markup by hand. The cost of a full regene
 
 ## Bulk Migration
 
-When the base CSS or component patterns change (e.g. a token rename, a new dark-mode override, a print-rule addition), a whole `docs/` directory of floreo documents drifts out of sync. `scripts/migrate-floreo.sh` scales the single-doc update story above to an entire directory.
+When the base CSS or component patterns change (e.g. a token rename, a new dark-mode override, a print-rule addition), a whole `docs/` directory of Floreo documents drifts out of sync. `scripts/migrate-floreo.sh` scales the single-doc update story above to an entire directory.
 
 ```bash
-scripts/migrate-floreo.sh report docs/              # inventory every floreo doc
+scripts/migrate-floreo.sh report docs/              # inventory every Floreo doc
 scripts/migrate-floreo.sh extract docs/             # pull Content Plans → .md for re-render
 scripts/migrate-floreo.sh refresh-css docs/          # mechanically patch the base CSS block
 scripts/migrate-floreo.sh refresh-css docs/ --dry-run   # preview without writing
@@ -2279,8 +2279,8 @@ scripts/migrate-floreo.sh refresh-css docs/ --dry-run   # preview without writin
 
 ## Reference Example
 
-`reference/agent-skill-floreo-name.html` in this repository is an example of floreo-quality output: a naming research document with candidate cards, comparison table, etymology section, and decision banner — all self-contained, visually refined, and fully readable.
+`reference/agent-skill-floreo-name.html` in this repository is an example of Floreo-quality output: a naming research document with candidate cards, comparison table, etymology section, and decision banner — all self-contained, visually refined, and fully readable.
 
 ## Integration
 
-**With `frontend-design`**: For presentations and stakeholder documents where aesthetic quality is the primary concern, load `frontend-design` first. It provides creative aesthetic direction; floreo provides document structure and agent-optimized markup conventions. They are complementary.
+**With `frontend-design`**: For presentations and stakeholder documents where aesthetic quality is the primary concern, load `frontend-design` first. It provides creative aesthetic direction; Floreo provides document structure and agent-optimized markup conventions. They are complementary.
