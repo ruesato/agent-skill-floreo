@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # Keeps the commit-pinned actions current. Dependabot rewrites the
+  # same-line "# vX.Y.Z" comment along with the SHA.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
