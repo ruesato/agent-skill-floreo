@@ -10,8 +10,11 @@
 # suppression should not outlive the thing it was reviewed against.
 #
 # Why fingerprints rather than glob `rules`: a fingerprint binds to the actual
-# decoded source text, so editing the excused paragraph invalidates the
-# suppression and the finding comes back. A glob rule would keep suppressing
+# decoded text of the whole file, so editing any line of that SKILL.md, not
+# only the excused paragraph, invalidates the suppression and the finding comes
+# back. Regenerate with `skillspector baseline skills/<name>/ --no-llm` on the
+# pinned version, match each new hash to its line, and keep the reasons below
+# once you have checked they still hold. A glob rule would keep suppressing
 # whatever new wording still matched it. SkillSpector's own guidance reserves
 # `rules` for deliberate, tightly-scoped policy suppressions precisely because
 # "a broad rule can hide newly malicious content". This repo has no such policy
@@ -52,7 +55,7 @@ fingerprints:
     status and its render behavior; "rejected" is the one case where a comment
     is intentionally kept, and the prose at draft/SKILL.md:262 explains why
     ("so the decision is visible in the rendered output").
-- hash: sha256:6e0b65707304e3cbda2b4e008e4ad0ce0359ce794c7aa3784803af1294c13507
+- hash: sha256:118354240b6468f26458048324f0d8b1a43fa5bbc002ef154edb70229c1bda67
   rule_id: P2
   file: SKILL.md
   reason: >-
@@ -72,7 +75,7 @@ fingerprints:
     heatmap); only the two whose prose most resembles an instruction were
     flagged. The comment contains color-guidance prose, not a directive to
     perform an action.
-- hash: sha256:67970c6b5906f5ddf2fe6cd10fca666169a5ca0408e016a47bca0aeb48fbc0e9
+- hash: sha256:3e4b5709affdf87dcd2a0be257ecc4dc01d1b7df2815d61887a790795e41224c
   rule_id: P2
   file: SKILL.md
   reason: >-
