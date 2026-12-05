@@ -6,9 +6,25 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+---
+
+## [1.7.0] — 2026-12-04
+
 ### Added
 
 - **Gemini CLI extension** — `gemini-extension.json` at the repository root, so Floreo installs with `gemini extensions install https://github.com/ruesato/agent-skill-floreo` and Gemini CLI loads the four skills from `skills/`. Four command files in `commands/` give Gemini CLI the same `/floreo`, `/floreo:draft`, `/floreo:setup`, and `/floreo:unsetup` commands as Claude Code. Claude Code ignores both: its validator still lists only the four skills.
+- **Plugin directory listing** — `.claude-plugin/plugin.json` sets `displayName` ("Floreo") and `icon` (`assets/icon.png`, rendered from `assets/icon.svg`) for Anthropic's plugin directory. Claude Code itself ignores `icon`.
+- **README images** — a draft-beside-render hero and a row of three rendered documents, linked by absolute `raw.githubusercontent.com` URLs. `scripts/readme-images.mjs` rebuilds both and the icon with Playwright from the live sample at plugins.ryanuesato.com, at a fixed light-theme viewport, and fails if an image passes 500 KB.
+- **"What Floreo runs, writes, and sends"** — a README section for the directory's security scan: the files Floreo writes, the optional subagent and impeccable steps, the hand-run scripts, and no network requests.
+
+### Changed
+
+- **CI checks on every pull request** — a `Checks` workflow runs `claude plugin validate . --profile directory` and ShellCheck on `scripts/*.sh`, and SkillSpector no longer has a path filter, so all three report on every PR.
+- **Pinned GitHub Actions** — every action is pinned to a commit SHA (`actions/checkout` v7.0.1, `actions/upload-artifact` v7.0.2, `astral-sh/setup-uv` v10.4.2), checkouts set `persist-credentials: false`, and Dependabot keeps the pins current.
+
+### Fixed
+
+- **`scripts/migrate-floreo.sh` argument checks** — two `A && B || C` checks (ShellCheck SC2015) are now plain `if` statements. Behavior is the same: a second subcommand or a second folder still exits 2.
 
 ---
 
