@@ -2223,7 +2223,7 @@ Before writing the final file:
 
 ### Automated validation
 
-`scripts/check-floreo.sh` enforces the machine-checkable items above (meta tags, self-containment, embedded Content Plan, `data-floreo-id` on sections, SVG accessibility, dark-mode callout overrides, file-size budget, mobile-responsive `max-width`, hardcoded-hex warnings). It also warns (never fails) on a lowercase or non-word lead paragraph, a two-column `<table>`, and a table of more than 8 rows with no `<svg>` figure in the same section. Run it before writing or in CI:
+`scripts/check-floreo.sh` lives in the [Floreo repository](https://github.com/ruesato/agent-skill-floreo), and copies of Floreo from Anthropic's plugin directory leave `scripts/` out. When the script isn't available, check the items above by reading the file. From a clone of the repository, the script enforces the machine-checkable items above (meta tags, self-containment, embedded Content Plan, `data-floreo-id` on sections, SVG accessibility, dark-mode callout overrides, file-size budget, mobile-responsive `max-width`, hardcoded-hex warnings). It also warns (never fails) on a lowercase or non-word lead paragraph, a two-column `<table>`, and a table of more than 8 rows with no `<svg>` figure in the same section. Run it before writing or in CI:
 
 ```bash
 scripts/check-floreo.sh docs/              # check a directory (recursive)
@@ -2248,7 +2248,7 @@ Do not surgically edit compressed HTML markup by hand. The cost of a full regene
 
 ## Bulk Migration
 
-When the base CSS or component patterns change (e.g. a token rename, a new dark-mode override, a print-rule addition), a whole `docs/` directory of Floreo documents drifts out of sync. `scripts/migrate-floreo.sh` scales the single-doc update story above to an entire directory.
+When the base CSS or component patterns change (e.g. a token rename, a new dark-mode override, a print-rule addition), a whole `docs/` directory of Floreo documents drifts out of sync. `scripts/migrate-floreo.sh` scales the single-doc update story above to an entire directory. Like `check-floreo.sh`, it comes from a clone of the [Floreo repository](https://github.com/ruesato/agent-skill-floreo). When it isn't available, update each document with the single-doc steps above.
 
 ```bash
 scripts/migrate-floreo.sh report docs/              # inventory every Floreo doc
