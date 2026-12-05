@@ -6,8 +6,18 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+---
+
+## [1.7.1] — 2026-12-04
+
+### Added
+
+- **`directory` branch for Anthropic's plugin directory** — the directory accepts only Markdown, JSON, YAML, plain text and images from an organization that isn't Verified, so it can't take the repository root, which holds scripts, HTML examples and agent notes. `scripts/build-directory.sh --commit <tag>` builds a `directory` branch holding only `.claude-plugin/plugin.json`, `skills/`, the README, the license and the icon, and fails on any file the directory would refuse. The directory follows that branch. Every other client still installs from `main`.
+- **Directory copy check in CI** — the plugin directory validation job builds that copy from the pull request and runs `claude plugin validate --profile directory` on it.
+
 ### Changed
 
+- **Where the scripts come from** — the skill now says `scripts/check-floreo.sh` and `scripts/migrate-floreo.sh` come from a clone of this repository, because the directory copy leaves `scripts/` out. When a script isn't available, the agent checks the quality items by reading the file, or updates documents one at a time. The README says what the directory copy holds.
 - **Manifest and command checks in CI** — the plugin directory validation job also fails when the four manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `gemini-extension.json`) carry different versions, or when a command file under `commands/` does not parse as TOML.
 
 ---
