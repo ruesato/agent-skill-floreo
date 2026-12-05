@@ -41,10 +41,13 @@ for arg in "$@"; do
       exit 0
       ;;
     report|extract|refresh-css)
-      [ -z "$SUBCOMMAND" ] && SUBCOMMAND="$arg" || { echo "multiple subcommands" >&2; exit 2; }
+      if [ -n "$SUBCOMMAND" ]; then echo "multiple subcommands" >&2; exit 2; fi
+      SUBCOMMAND="$arg"
       ;;
     -*) echo "unknown flag: $arg" >&2; exit 2 ;;
-    *) [ -z "$DIR" ] && DIR="$arg" || { echo "unexpected argument: $arg" >&2; exit 2; }
+    *)
+      if [ -n "$DIR" ]; then echo "unexpected argument: $arg" >&2; exit 2; fi
+      DIR="$arg"
       ;;
   esac
 done
