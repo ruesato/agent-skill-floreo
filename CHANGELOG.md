@@ -6,6 +6,10 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Changed
+
+- **Manifest and command checks in CI** — the plugin directory validation job also fails when the four manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `gemini-extension.json`) carry different versions, or when a command file under `commands/` does not parse as TOML.
+
 ---
 
 ## [1.7.0] — 2026-12-04
