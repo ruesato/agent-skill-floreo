@@ -31,7 +31,7 @@ jobs:
           # Bump the pinned commit SHA deliberately, and re-run the baseline
           # review in .skillspector-baseline.yaml when findings shift — the
           # baseline is only valid for the scanner version that produced it.
-          uv tool install git+https://github.com/NVIDIA/skillspector.git@29b0dc8c39424e8e31ca055fa027adf8ba8f9650 # v2.9.6
+          uv tool install git+https://github.com/NVIDIA/skillspector.git@9af01233e8f77a83c230829787e243e56d5c24e7 # v2.13.9
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Scan skills (fail on non-suppressed findings)
