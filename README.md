@@ -293,7 +293,7 @@ Floreo is four skills, which are written instructions the agent follows. The plu
 - **Runs.** The render step can hand the HTML markup to a subagent on a smaller model, such as Haiku in Claude Code. If the separate `impeccable` skill is installed and the project has a `PRODUCT.md`, Floreo runs `/impeccable polish` on the finished page. Floreo does not run shell commands on its own. The skill mentions two scripts in this repository that you or your agent can run by hand: `scripts/check-floreo.sh` only reads `.html` files and reports problems, and `scripts/migrate-floreo.sh` updates `.html` files in a folder you name, keeping a `.bak` copy of each, or writes `.md` files beside them.
 - **Sends and fetches.** Nothing. Floreo makes no network requests, and the pages it writes load no fonts, stylesheets, scripts, or images from the web. A page stores one value in the browser, the reader's light or dark choice (`localStorage` key `floreo-theme`), and its copy buttons write to the clipboard only when clicked.
 
-The maintainer scripts `scripts/scan-skills.sh` (the security scan below) and `scripts/readme-images.mjs` (rebuilds the README images from the live site) are for working on this repository and are not used by the plugin.
+The maintainer scripts `scripts/scan-skills.sh` (the security scan below), `scripts/readme-images.mjs` (rebuilds the README images from the live site), and `scripts/build-directory.sh` (builds the `directory` branch that Anthropic's plugin directory follows) are for working on this repository and are not used by the plugin.
 
 ---
 

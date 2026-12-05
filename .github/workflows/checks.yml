@@ -31,6 +31,13 @@ jobs:
           [ "$(wc -l < "$RUNNER_TEMP/versions")" -eq 1 ] || { echo "Manifest versions differ." >&2; exit 1; }
           python3 -c 'import pathlib, tomllib; files = sorted(pathlib.Path("commands").rglob("*.toml")); [tomllib.loads(f.read_text()) for f in files]; print(len(files), "command files parse")'
 
+      # The directory tracks the generated `directory` branch, which holds only
+      # the files it accepts from an organization that isn't Verified.
+      - name: Validate the directory copy
+        run: |
+          bash scripts/build-directory.sh HEAD "$RUNNER_TEMP/directory"
+          npx --yes @anthropic-ai/claude-code@2.1.337 plugin validate "$RUNNER_TEMP/directory" --profile directory
+
   shellcheck:
     name: ShellCheck
     runs-on: ubuntu-latest
