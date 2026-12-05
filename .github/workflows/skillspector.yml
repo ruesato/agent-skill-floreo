@@ -2,20 +2,12 @@
 # via ruesato/agent-skills-lastcall.
 name: SkillSpector
 
+# No path filter, so the check reports on every pull request and can be
+# required by a ruleset on main.
 on:
   push:
     branches: [main]
-    paths:
-      - "skills/**"
-      - ".skillspector-baseline.yaml"
-      - "scripts/scan-skills.sh"
-      - ".github/workflows/skillspector.yml"
   pull_request:
-    paths:
-      - "skills/**"
-      - ".skillspector-baseline.yaml"
-      - "scripts/scan-skills.sh"
-      - ".github/workflows/skillspector.yml"
   workflow_dispatch:
 
 permissions:
@@ -26,9 +18,11 @@ jobs:
     name: Scan skills
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Install SkillSpector
         run: |
@@ -56,7 +50,7 @@ jobs:
 
       - name: Upload reports
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: skillspector-reports
           path: skillspector-reports/
