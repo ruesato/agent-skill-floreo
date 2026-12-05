@@ -2,7 +2,7 @@
 
 *Floreo* — Latin: I flower. I bloom. I flourish.
 
-A cross-client agent skill plugin (Claude Code, Google Antigravity, and OpenAI Codex) that turns agent-created content into polished, self-contained HTML documents. Agents write the markup; you see the rendered page.
+A cross-client agent skill plugin (Claude Code, Google Antigravity, Gemini CLI, and OpenAI Codex) that turns agent-created content into polished, self-contained HTML documents. Agents write the markup; you see the rendered page.
 
 ![Side by side. Left: a Floreo Markdown draft of the Harbor Mobile Receipts launch retrospective, with YAML frontmatter, a stat-block, a chart:line intent block, and orange hint tags. Right: the same retrospective rendered as an HTML page with a large title, a numbered Summary section, three headline stats, a line chart of weekly mobile share, and a contents sidebar.](https://raw.githubusercontent.com/ruesato/agent-skill-floreo/main/assets/readme/draft-to-render.webp)
 
@@ -83,6 +83,16 @@ Or clone it directly into your global Antigravity plugins folder (works in the A
 ```bash
 git clone https://github.com/ruesato/agent-skill-floreo.git ~/.gemini/config/plugins/floreo
 ```
+
+### Gemini CLI
+
+Install Floreo as a Gemini CLI extension, then restart Gemini CLI:
+
+```bash
+gemini extensions install https://github.com/ruesato/agent-skill-floreo
+```
+
+Floreo needs a Gemini CLI release that supports Agent Skills. After the restart, `/skills list` shows Floreo's four skills, and Gemini uses them when a request matches, such as "draft a Floreo report on this week's incidents". The `/floreo`, `/floreo:draft`, `/floreo:setup`, and `/floreo:unsetup` commands work as they do in Claude Code. Run `gemini extensions update floreo` to pick up new versions.
 
 ### OpenAI Codex
 
@@ -277,7 +287,7 @@ Every Floreo document includes:
 
 ## What Floreo runs, writes, and sends
 
-Floreo is four skills, which are written instructions the agent follows. The plugin has no hooks, no MCP servers, and no programs that run when it loads.
+Floreo is four skills, which are written instructions the agent follows. The plugin has no hooks, no MCP servers, and no programs that run when it loads. The `commands/` folder holds four Gemini CLI command files, and each one is a short prompt that tells Gemini to use one of the skills.
 
 - **Writes.** Drafts (`.md`) and rendered pages (`.html`) go in the project's `docs/` folder, or the folder the project already uses for documents. Floreo adds a `-v2` suffix instead of overwriting an existing file. `/floreo:setup` appends a `## floreo` section to the project's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`, and creates `CLAUDE.md` or `AGENTS.md` if none exists. `/floreo:unsetup` removes that section and nothing else.
 - **Runs.** The render step can hand the HTML markup to a subagent on a smaller model, such as Haiku in Claude Code. If the separate `impeccable` skill is installed and the project has a `PRODUCT.md`, Floreo runs `/impeccable polish` on the finished page. Floreo does not run shell commands on its own. The skill mentions two scripts in this repository that you or your agent can run by hand: `scripts/check-floreo.sh` only reads `.html` files and reports problems, and `scripts/migrate-floreo.sh` updates `.html` files in a folder you name, keeping a `.bak` copy of each, or writes `.md` files beside them.

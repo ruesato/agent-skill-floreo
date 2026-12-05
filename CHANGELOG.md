@@ -6,6 +6,10 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Added
+
+- **Gemini CLI extension** — `gemini-extension.json` at the repository root, so Floreo installs with `gemini extensions install https://github.com/ruesato/agent-skill-floreo` and Gemini CLI loads the four skills from `skills/`. Four command files in `commands/` give Gemini CLI the same `/floreo`, `/floreo:draft`, `/floreo:setup`, and `/floreo:unsetup` commands as Claude Code. Claude Code ignores both: its validator still lists only the four skills.
+
 ---
 
 ## [1.6.1] — 2026-12-04

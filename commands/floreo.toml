@@ -1,0 +1,6 @@
+description = "Draft or render a Floreo reading document (report, plan, analysis, summary)."
+prompt = """
+Activate the `floreo` skill and follow its instructions for this request:
+
+{{args}}
+"""
