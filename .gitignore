@@ -1,5 +1,8 @@
 
-# Beads / Dolt files (added by bd init)
+# Beads / Dolt files. bd keeps issues in Dolt and syncs them through
+# refs/dolt/data, so nothing under .beads/ belongs in git.
+.beads/
+.beads.gate.lock
 .dolt/
 *.db
 .beads-credential-key
