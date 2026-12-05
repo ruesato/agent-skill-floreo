@@ -4,6 +4,10 @@
 
 A cross-client agent skill plugin (Claude Code, Google Antigravity, and OpenAI Codex) that turns agent-created content into polished, self-contained HTML documents. Agents write the markup; you see the rendered page.
 
+![Side by side. Left: a Floreo Markdown draft of the Harbor Mobile Receipts launch retrospective, with YAML frontmatter, a stat-block, a chart:line intent block, and orange hint tags. Right: the same retrospective rendered as an HTML page with a large title, a numbered Summary section, three headline stats, a line chart of weekly mobile share, and a contents sidebar.](https://raw.githubusercontent.com/ruesato/agent-skill-floreo/main/assets/readme/draft-to-render.webp)
+
+*Left: the Floreo Markdown draft. Right: the HTML page Floreo rendered from it. Both are the sample on [plugins.ryanuesato.com/floreo](https://plugins.ryanuesato.com/floreo).*
+
 ---
 
 ## Why
@@ -31,6 +35,10 @@ Any document type an agent generates:
 | Project Proposal | Problem, solution, metrics, timeline, risks |
 | Agent Brief | Multi-agent context handoff |
 | Session-Close Summary | End-of-session context for the next agent |
+
+![Three rendered Floreo documents in a row. A user experience review of the Harbor expense submission flow with a large title and a contents sidebar. A session-close summary for cross-client plugin packaging with headline stats and a table of changes. A report explaining how Floreo works, with stats and a numbered contents list.](https://raw.githubusercontent.com/ruesato/agent-skill-floreo/main/assets/readme/templates.webp)
+
+*Left to right: a review report, a session-close summary, and an explainer report, each a single HTML file.*
 
 ---
 
@@ -264,6 +272,18 @@ Every Floreo document includes:
 - `<meta name="floreo:type|created|model|version">` — machine-readable metadata for cataloging and discovery
 - `data-floreo-id` on every `<section>` — stable IDs for diffs and deep-links across versions
 - `<script type="application/floreo" id="content-plan">` — the original Content Plan, embedded for future agent updates
+
+---
+
+## What Floreo runs, writes, and sends
+
+Floreo is four skills, which are written instructions the agent follows. The plugin has no hooks, no MCP servers, and no programs that run when it loads.
+
+- **Writes.** Drafts (`.md`) and rendered pages (`.html`) go in the project's `docs/` folder, or the folder the project already uses for documents. Floreo adds a `-v2` suffix instead of overwriting an existing file. `/floreo:setup` appends a `## floreo` section to the project's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`, and creates `CLAUDE.md` or `AGENTS.md` if none exists. `/floreo:unsetup` removes that section and nothing else.
+- **Runs.** The render step can hand the HTML markup to a subagent on a smaller model, such as Haiku in Claude Code. If the separate `impeccable` skill is installed and the project has a `PRODUCT.md`, Floreo runs `/impeccable polish` on the finished page. Floreo does not run shell commands on its own. The skill mentions two scripts in this repository that you or your agent can run by hand: `scripts/check-floreo.sh` only reads `.html` files and reports problems, and `scripts/migrate-floreo.sh` updates `.html` files in a folder you name, keeping a `.bak` copy of each, or writes `.md` files beside them.
+- **Sends and fetches.** Nothing. Floreo makes no network requests, and the pages it writes load no fonts, stylesheets, scripts, or images from the web. A page stores one value in the browser, the reader's light or dark choice (`localStorage` key `floreo-theme`), and its copy buttons write to the clipboard only when clicked.
+
+The maintainer scripts `scripts/scan-skills.sh` (the security scan below) and `scripts/readme-images.mjs` (rebuilds the README images from the live site) are for working on this repository and are not used by the plugin.
 
 ---
 
