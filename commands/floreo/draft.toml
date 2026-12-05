@@ -1,0 +1,6 @@
+description = "Write a Floreo Markdown draft to iterate on before rendering to HTML."
+prompt = """
+Activate the `draft` skill from the Floreo extension and follow its instructions for this request:
+
+{{args}}
+"""

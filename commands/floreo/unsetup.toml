@@ -1,0 +1,6 @@
+description = "Remove the Floreo auto-invoke rule from this project's instructions file."
+prompt = """
+Activate the `unsetup` skill from the Floreo extension and follow its instructions.
+
+{{args}}
+"""

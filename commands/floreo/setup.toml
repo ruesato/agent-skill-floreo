@@ -1,0 +1,6 @@
+description = "Add the Floreo auto-invoke rule to this project's GEMINI.md or AGENTS.md."
+prompt = """
+Activate the `setup` skill from the Floreo extension and follow its instructions.
+
+{{args}}
+"""
