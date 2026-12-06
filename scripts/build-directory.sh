@@ -14,7 +14,7 @@
 
 set -euo pipefail
 
-INCLUDE=(.claude-plugin/plugin.json skills README.md LICENSE assets/icon.png)
+INCLUDE=(.claude-plugin/plugin.json .claude-plugin/icon.png skills README.md LICENSE)
 MAX_TEXT_BYTES=$((500 * 1024))
 BRANCH=directory
 

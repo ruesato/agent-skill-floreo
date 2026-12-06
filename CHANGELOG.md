@@ -8,6 +8,18 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ---
 
+## [1.7.2] — 2026-12-05
+
+### Added
+
+- **Directory listing links** — `.claude-plugin/plugin.json` sets `documentationUrl` (https://plugins.ryanuesato.com/floreo) and `supportUrl` (this repository's issues). Anthropic's plugin directory shows them on the listing. Claude Code ignores both.
+
+### Changed
+
+- **Icon location** — the listing icon moved from `assets/icon.png` to `.claude-plugin/icon.png`, where the plugin directory's validator looks for it, and `icon` in `.claude-plugin/plugin.json` points there. `scripts/build-directory.sh` copies it from the new path, and `scripts/readme-images.mjs` renders it there from `assets/icon.svg`.
+
+---
+
 ## [1.7.1] — 2026-12-04
 
 ### Added
