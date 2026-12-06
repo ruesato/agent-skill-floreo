@@ -155,7 +155,7 @@ try {
   await icon.setContent(
     `<style>*{margin:0}body{background:transparent}svg{display:block;width:512px;height:512px}</style>${svg}`,
   );
-  await save("assets/icon.png", await icon.locator("svg").screenshot({ type: "png", omitBackground: true }));
+  await save(".claude-plugin/icon.png", await icon.locator("svg").screenshot({ type: "png", omitBackground: true }));
 } finally {
   await browser.close();
 }
