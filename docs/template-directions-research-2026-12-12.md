@@ -166,10 +166,11 @@ These come from the product owner after reading the custom-template assessment, 
 - **Rename.** Cloud Dancer is now "cool white". Done on the board and in this document.
 - **Naming (assessment Q1).** The visual layer is called a style, and "template" stays for document types.
 - **Design rules (Q2).** Accessibility, self-containment, dark mode, print and reduced motion are hard rules. The default style's taste rules (no shadows, no gradients, one accent) only warn for user styles.
-- **Accent (Q3).** The brand color wins. The assessment's default also allows a style to opt out with `accent-policy: fixed`; whether to keep that exception has not been confirmed.
-- **Location (Q4).** Read as accepting the default: project-only, in `.floreo/styles/`. Confirm if a user-level folder was meant.
+- **Accent (Q3).** The brand color wins, confirmed twice. The assessment's default also lets a style opt out with `accent-policy: fixed`; that exception is assumed to stay unless the product owner says otherwise.
+- **Hand-run validator (Q5).** Yes. A hand-run style checker script is acceptable, like `check-floreo.sh`, and the README should name it.
+- **Location (Q4).** Not answered. It does not block Step 0, and the default stands: project-only, in `.floreo/styles/`. An earlier version of this log misread a "yes" as an answer to it.
 - **First styles.** Risograph and Whimsy are the Step 0 test styles, in place of Minimalism. Minimalism moves to later. Both chosen styles are ornamental, so the test corpus has no token-only case.
-- **Still open.** Q5 (a hand-run validator script) and Q8 (whether Phase 3 polish may run on styled documents). Both block Step 0.
+- **Still open.** Q8, whether Phase 3 polish may run on styled documents. It blocks Step 0. The assessment's default is to skip it.
 
 ## Open questions
 
