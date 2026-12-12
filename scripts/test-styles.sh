@@ -3,7 +3,7 @@
 # Expects good fixtures to pass and bad fixtures to fail, so a checker that
 # silently stops catching things shows up here.
 set -u
-cd "$(dirname "${BASH_SOURCE[0]}")/.."
+cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 fail=0
 expect() { # expect <pass|fail> <description> <command...>
   local want="$1" desc="$2"; shift 2
@@ -32,6 +32,7 @@ for f in .floreo/styles/*.md; do
   render "$f" "$tmp/$n.html"
   expect pass "styled sample passes: $n" bash scripts/check-floreo.sh "$tmp/$n.html"
   expect pass "styled sample passes with a brand accent: $n" bash -c "python3 -I scripts/render-style-sample.py $f $tmp/$n-brand.html --accent '#0f766e' >/dev/null && bash scripts/check-floreo.sh $tmp/$n-brand.html"
+  expect pass "failing brand accent falls back to the style's accent: $n" bash -c "python3 -I scripts/render-style-sample.py $f $tmp/$n-fallback.html --accent '#7c2d12' | grep -q 'using the style' && bash scripts/check-floreo.sh $tmp/$n-fallback.html"
   last="$n"
 done
 if [ -n "${last:-}" ]; then

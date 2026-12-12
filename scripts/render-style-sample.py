@@ -50,7 +50,18 @@ def main(argv):
         plan = f"STYLE: {name}"
         policy = fm.get("accent-policy", "brand")
         style_ca = re.search(r"--ca:\s*(#[0-9a-fA-F]{3,8})", tok)
-        final = accent if (accent and policy == "brand") else (style_ca.group(1) if style_ca else accent)
+        own = style_ca.group(1) if style_ca else None
+        final = accent if (accent and policy == "brand") else (own or accent)
+        if final == accent and accent and own:
+            # same fallback rule as the loader: a brand accent that breaks
+            # contrast is replaced by the style's own accent
+            css = cfs.base_css() + "\n" + tok
+            bad = set(cfs.contrast_report(css, [accent])[0]) - set(cfs.contrast_report(css)[0])
+            if bad:
+                print(f"brand accent {accent} fails contrast, using the style's {own}:")
+                for b in sorted(bad):
+                    print("  " + b)
+                final = own
         if final:
             acc = f":root{{--ca:{final}}}"
     out = (tpl.replace("<!--STYLE_META-->", meta).replace("/*BASE_CSS*/", base)

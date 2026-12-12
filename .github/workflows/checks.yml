@@ -50,3 +50,18 @@ jobs:
         run: |
           shellcheck --version
           shellcheck scripts/*.sh
+
+  styles:
+    name: Styles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Style files, the good and bad fixtures, and rendered samples of every
+      # style in .floreo/styles/ run through check-floreo.sh. Broken copies of
+      # a styled document must fail, so a checker that stops catching things
+      # fails here too.
+      - name: Test styles
+        run: bash scripts/test-styles.sh

@@ -272,7 +272,7 @@ Output (both paths): a single `.html` file with all CSS and JS inline. No CDN. N
 - **Component library** — tables, cards, callouts, code blocks, stat blocks, timelines, numbered steps, before/after splits, collapsible sections, diff tables, table of contents
 - **SVG charts** — inline bar charts, line charts, donut charts, flow diagrams, milestone charts; no raster images
 - **Optional reading interface** — sticky ToC, in-doc search with match navigation, copy-as-Markdown export
-- **Optional styles (experimental)** — a style is one Markdown file at `.floreo/styles/<name>.md` that re-skins the colors, type and shape of a document without changing its content or structure. Floreo applies one only when you name it, a draft sets `style: <name>`, or `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` sets `floreo:style: <name>`. Styles are CSS only, and the repository's `.floreo/styles/` holds two examples, `riso` (risograph print) and `whimsy` (pen and ink). The format may still change
+- **Optional styles (experimental)** — a style is one Markdown file at `.floreo/styles/<name>.md` that re-skins the colors, type and shape of a document without changing its content or structure. Floreo applies one only when you name it, a draft sets `style: <name>`, or `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` sets `floreo:style: <name>`. Styles are CSS only, and the repository's `.floreo/styles/` holds examples: `riso` (risograph print), `whimsy` (pen and ink) and `minimal-oat` and `minimal-cool` (minimalism, tokens only). The format may still change
 
 ---
 
