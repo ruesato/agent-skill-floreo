@@ -41,8 +41,8 @@ Dark mode follows the OS: `:root` sets `color-scheme:light dark` and each colour
 
 ## Markup subagent invocation
 ```
-Agent tool, model="haiku" (or most efficient available)
-Provide: Content Plan + floreo base CSS + requirements from SKILL.md
+Subagent tool, cheapest capable model (e.g. Haiku in Claude Code, flash/flash_lite in Antigravity, or lightweight subagent in Codex)
+Provide: Content Plan + Floreo base CSS + requirements from SKILL.md
 Receive: complete HTML file
 ```
 

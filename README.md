@@ -1,8 +1,12 @@
-# floreo
+# Floreo
 
-*floreo* — Latin: I flower. I bloom. I flourish.
+*Floreo* — Latin: I flower. I bloom. I flourish.
 
-A Claude Code skill that turns agent-created content into polished, self-contained HTML documents. Agents write the markup; you see the rendered page.
+A cross-client agent skill plugin (Claude Code, Google Antigravity, Gemini CLI, and OpenAI Codex) that turns agent-created content into polished, self-contained HTML documents. Agents write the markup; you see the rendered page.
+
+![Side by side. Left: a Floreo Markdown draft of the Harbor Mobile Receipts launch retrospective, with YAML frontmatter, a stat-block, a chart:line intent block, and orange hint tags. Right: the same retrospective rendered as an HTML page with a large title, a numbered Summary section, three headline stats, a line chart of weekly mobile share, and a contents sidebar.](https://raw.githubusercontent.com/ruesato/agent-skill-floreo/main/assets/readme/draft-to-render.webp)
+
+*Left: the Floreo Markdown draft. Right: the HTML page Floreo rendered from it. Both are the sample on [plugins.ryanuesato.com/floreo](https://plugins.ryanuesato.com/floreo).*
 
 ---
 
@@ -32,22 +36,31 @@ Any document type an agent generates:
 | Agent Brief | Multi-agent context handoff |
 | Session-Close Summary | End-of-session context for the next agent |
 
+![Three rendered Floreo documents in a row. A user experience review of the Harbor expense submission flow with a large title and a contents sidebar. A session-close summary for cross-client plugin packaging with headline stats and a table of changes. A report explaining how Floreo works, with stats and a numbered contents list.](https://raw.githubusercontent.com/ruesato/agent-skill-floreo/main/assets/readme/templates.webp)
+
+*Left to right: a review report, a session-close summary, and an explainer report, each a single HTML file.*
+
 ---
 
 ## Install
 
+### Claude Code
+
 Claude Code plugins require a two-step install: register the marketplace, then install the plugin.
 
-```
+```text
 /plugin marketplace add ruesato/plugins
 /plugin install floreo@ruesato-plugins
 ```
 
-This installs floreo at user scope (available in every project). To limit to a single project, add `--scope project` to the install command.
+If GitHub SSH keys are not configured on your machine, add the marketplace over HTTPS instead:
 
-Both `/floreo` and `/floreo:draft` are available immediately in any Claude Code session.
+```text
+/plugin marketplace add https://github.com/ruesato/plugins.git
+/plugin install floreo@ruesato-plugins
+```
 
-### Local development
+This installs Floreo at user scope (available in every project). To limit to a single project, add `--scope project` to the install command. Both `/floreo` and `/floreo:draft` are available immediately in any Claude Code session.
 
 To test from a local clone without publishing:
 
@@ -56,6 +69,51 @@ claude --plugin-dir /path/to/agent-skill-floreo
 ```
 
 Use `/reload-plugins` after editing skill files to pick up changes without restarting.
+
+### Google Antigravity
+
+Install as a native Antigravity plugin with the Antigravity CLI:
+
+```bash
+agy plugin install https://github.com/ruesato/agent-skill-floreo.git
+```
+
+Or clone it directly into your global Antigravity plugins folder (works in the Antigravity app and IDE without the CLI):
+
+```bash
+git clone https://github.com/ruesato/agent-skill-floreo.git ~/.gemini/config/plugins/floreo
+```
+
+### Gemini CLI
+
+Install Floreo as a Gemini CLI extension, then restart Gemini CLI:
+
+```bash
+gemini extensions install https://github.com/ruesato/agent-skill-floreo
+```
+
+Floreo needs a Gemini CLI release that supports Agent Skills. After the restart, `/skills list` shows Floreo's four skills, and Gemini uses them when a request matches, such as "draft a Floreo report on this week's incidents". The `/floreo`, `/floreo:draft`, `/floreo:setup`, and `/floreo:unsetup` commands work as they do in Claude Code. Run `gemini extensions update floreo` to pick up new versions.
+
+### OpenAI Codex
+
+Add the repository as a Codex plugin marketplace, then install the plugin:
+
+```bash
+codex plugin marketplace add ruesato/agent-skill-floreo
+codex plugin add floreo@agent-skill-floreo
+```
+
+Or install the skill bundle with `skills.sh` (add `-g` to install globally):
+
+```bash
+npx skills add ruesato/agent-skill-floreo --agent codex
+```
+
+### Other Agent Skills clients
+
+```bash
+npx skills add ruesato/agent-skill-floreo
+```
 
 ---
 
@@ -81,7 +139,7 @@ For documents that need iteration — multiple revision rounds, human edits betw
 /floreo:draft
 ```
 
-The agent produces a floreo markdown file (`docs/[slug].md`) — clean prose, intent blocks for rich elements, no HTML boilerplate. Edit it freely by hand or ask the agent to revise sections. Token-efficient: no template overhead during iteration.
+The agent produces a Floreo Markdown file (`docs/[slug].md`) — clean prose, intent blocks for rich elements, no HTML boilerplate. Edit it freely by hand or ask the agent to revise sections. Token-efficient: no template overhead during iteration.
 
 **Step 2: Render**
 
@@ -93,21 +151,21 @@ When the content is close to final, pass the draft file to `/floreo`. The render
 
 ### Automatic — set-and-forget per project
 
-Run once in any project to embed an auto-invoke rule in `CLAUDE.md`:
+Run once in any project to embed an auto-invoke rule in the project's instructions file (`AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`):
 
 ```
 /floreo:setup
 ```
 
-After that, the agent uses floreo automatically for any human-readable output in that project — no explicit invocation needed.
+After that, the agent uses Floreo automatically for any human-readable output in that project — no explicit invocation needed.
 
-To reverse it, run `/floreo:unsetup` — removes the auto-invoke rule from `CLAUDE.md`. Explicit `/floreo` invocation works as usual afterward.
+To reverse it, run `/floreo:unsetup` (or invoke `unsetup` in Codex/Antigravity) — removes the auto-invoke rule. Explicit invocation works as usual afterward.
 
 ---
 
 ## Floreo Markdown Format
 
-Floreo markdown is the source format for the draft workflow. It is plain markdown with three additions:
+Floreo Markdown is the source format for the draft workflow. It is plain markdown with three additions:
 
 ### Frontmatter
 
@@ -194,13 +252,13 @@ Legacy `applied="false"` is still supported as an alias for `status="rejected"` 
 
 **Phase 1 — Content** (current model): Understand audience and purpose. Determine information hierarchy. Choose visual treatment for each data-heavy section. Write a structured Content Plan.
 
-**Phase 2 — Markup** (efficient subagent, currently Haiku): Compose the HTML from the Content Plan. Mechanical work delegated to the cheapest capable model.
+**Phase 2 — Markup** (efficient subagent, e.g. Haiku / Flash): Compose the HTML from the Content Plan. Mechanical work delegated to the cheapest capable model.
 
 ### Two-phase path
 
-**Draft phase** (`/floreo:draft`): Produce a floreo markdown file. Pure content — no template overhead. Edit in any text editor or iterate with the agent. `<hint>` tags capture implementation intent inline.
+**Draft phase** (`/floreo:draft`): Produce a Floreo Markdown file. Pure content — no template overhead. Edit in any text editor or iterate with the agent. `<hint>` tags capture implementation intent inline.
 
-**Render phase** (`/floreo [file.md]`): Read the draft, process intent blocks into HTML components, apply hints, compose the full floreo template. Hints marked `rejected` (or legacy `applied="false"`) are preserved as HTML comments; `resolved` hints are stripped without applying.
+**Render phase** (`/floreo [file.md]`): Read the draft, process intent blocks into HTML components, apply hints, compose the full Floreo template. Hints marked `rejected` (or legacy `applied="false"`) are preserved as HTML comments; `resolved` hints are stripped without applying.
 
 Output (both paths): a single `.html` file with all CSS and JS inline. No CDN. No external fonts. Opens offline.
 
@@ -219,11 +277,23 @@ Output (both paths): a single `.html` file with all CSS and JS inline. No CDN. N
 
 ## Document anatomy
 
-Every floreo document includes:
+Every Floreo document includes:
 
 - `<meta name="floreo:type|created|model|version">` — machine-readable metadata for cataloging and discovery
 - `data-floreo-id` on every `<section>` — stable IDs for diffs and deep-links across versions
 - `<script type="application/floreo" id="content-plan">` — the original Content Plan, embedded for future agent updates
+
+---
+
+## What Floreo runs, writes, and sends
+
+Floreo is four skills, which are written instructions the agent follows. The plugin has no hooks, no MCP servers, and no programs that run when it loads. The `commands/` folder holds four Gemini CLI command files, and each one is a short prompt that tells Gemini to use one of the skills. The copy in Anthropic's plugin directory holds only the skills, this README, the license, and the icon, so it has no `commands/` or `scripts/` folder.
+
+- **Writes.** Drafts (`.md`) and rendered pages (`.html`) go in the project's `docs/` folder, or the folder the project already uses for documents. Floreo adds a `-v2` suffix instead of overwriting an existing file. `/floreo:setup` appends a `## floreo` section to the project's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`, and creates `CLAUDE.md` or `AGENTS.md` if none exists. `/floreo:unsetup` removes that section and nothing else.
+- **Runs.** The render step can hand the HTML markup to a subagent on a smaller model, such as Haiku in Claude Code. If the separate `impeccable` skill is installed and the project has a `PRODUCT.md`, Floreo runs `/impeccable polish` on the finished page. Floreo does not run shell commands on its own. The skill mentions two scripts in this repository that you or your agent can run by hand: `scripts/check-floreo.sh` only reads `.html` files and reports problems, and `scripts/migrate-floreo.sh` updates `.html` files in a folder you name, keeping a `.bak` copy of each, or writes `.md` files beside them.
+- **Sends and fetches.** Nothing. Floreo makes no network requests, and the pages it writes load no fonts, stylesheets, scripts, or images from the web. A page stores one value in the browser, the reader's light or dark choice (`localStorage` key `floreo-theme`), and its copy buttons write to the clipboard only when clicked.
+
+The maintainer scripts `scripts/scan-skills.sh` (the security scan below), `scripts/readme-images.mjs` (rebuilds the README images from the live site), and `scripts/build-directory.sh` (builds the `directory` branch that Anthropic's plugin directory follows) are for working on this repository and are not used by the plugin.
 
 ---
 

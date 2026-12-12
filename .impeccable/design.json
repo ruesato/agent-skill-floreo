@@ -105,7 +105,7 @@
       { "name": "The Warm Neutral Rule",  "body": "All neutrals tint toward warm stone, never toward cool gray. The chroma is low (0.005–0.01 OKLCH) but measurable; the warmth is felt before it is noticed.", "section": "colors" },
       { "name": "The Three-Voice Rule",   "body": "Georgia for headings. System-ui for body. Courier New for metadata and code. Never mix them within a role.", "section": "typography" },
       { "name": "The Serif Authority Rule","body": "h1 and h2 are always Georgia. h3 and below switch to system-ui to signal 'within a section,' not 'a new chapter.'", "section": "typography" },
-      { "name": "The No-Shadow Rule",     "body": "No box-shadow on any document element except interactive focus rings. Shadows signal interactivity; floreo documents are read, not clicked.", "section": "elevation" }
+      { "name": "The No-Shadow Rule",     "body": "No box-shadow on any document element except interactive focus rings. Shadows signal interactivity; Floreo documents are read, not clicked.", "section": "elevation" }
     ],
     "dos": [
       "Do use Georgia at 2.5rem weight 400 for the document title.",
@@ -115,7 +115,7 @@
       "Do use the three-step tonal stack for the only depth mechanism.",
       "Do max body line length at 65–75ch.",
       "Do use Courier New uppercase for eyebrows, table headers, timestamps, and metadata.",
-      "Do embed the floreo Content Plan in <script type=\"application/floreo\"> before </body>.",
+      "Do embed the Floreo Content Plan in <script type=\"application/floreo\"> before </body>.",
       "Do respect prefers-color-scheme: dark and prefers-reduced-motion."
     ],
     "donts": [

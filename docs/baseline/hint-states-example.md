@@ -7,7 +7,7 @@ interactive: none
 
 # Hint States Reference
 
-A minimal floreo markdown fixture exercising every hint `status` state. Use this as a reference when testing the render pipeline's hint-handling behavior.
+A minimal Floreo Markdown fixture exercising every hint `status` state. Use this as a reference when testing the render pipeline's hint-handling behavior.
 
 ## Revenue Overview
 

@@ -1,18 +1,21 @@
 
-# Beads / Dolt files (added by bd init)
+# Beads / Dolt files. bd keeps issues in Dolt and syncs them through
+# refs/dolt/data, so nothing under .beads/ belongs in git.
+.beads/
+.beads.gate.lock
 .dolt/
 *.db
 .beads-credential-key
 # Added by code-review-graph
 .code-review-graph/
 
-# Personal dev configs (not published with the floreo plugin)
+# Personal dev configs (not published with the Floreo plugin)
 .claude/skills/
 .claude/settings.json
 .mcp.json
 .opencode.json
 
-# Build / planning artifacts (not published with the floreo plugin)
+# Build / planning artifacts (not published with the Floreo plugin)
 docs/baseline/project-proposal-baseline.html
 docs/baseline/retro-baseline.html
 docs/floreo-build-summary-*.html

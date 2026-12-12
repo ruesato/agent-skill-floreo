@@ -1,10 +1,89 @@
 # Changelog
 
-All notable changes to floreo are documented here. Follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format and [Semantic Versioning](https://semver.org/).
+All notable changes to Floreo are documented here. Follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format and [Semantic Versioning](https://semver.org/).
 
 ---
 
 ## [Unreleased]
+
+---
+
+## [1.7.2] — 2026-12-05
+
+### Added
+
+- **Directory listing links** — `.claude-plugin/plugin.json` sets `documentationUrl` (https://plugins.ryanuesato.com/floreo) and `supportUrl` (this repository's issues). Anthropic's plugin directory shows them on the listing. Claude Code ignores both.
+
+### Changed
+
+- **Icon location** — the listing icon moved from `assets/icon.png` to `.claude-plugin/icon.png`, where the plugin directory's validator looks for it, and `icon` in `.claude-plugin/plugin.json` points there. `scripts/build-directory.sh` copies it from the new path, and `scripts/readme-images.mjs` renders it there from `assets/icon.svg`.
+
+---
+
+## [1.7.1] — 2026-12-04
+
+### Added
+
+- **`directory` branch for Anthropic's plugin directory** — the directory accepts only Markdown, JSON, YAML, plain text and images from an organization that isn't Verified, so it can't take the repository root, which holds scripts, HTML examples and agent notes. `scripts/build-directory.sh --commit <tag>` builds a `directory` branch holding only `.claude-plugin/plugin.json`, `skills/`, the README, the license and the icon, and fails on any file the directory would refuse. The directory follows that branch. Every other client still installs from `main`.
+- **Directory copy check in CI** — the plugin directory validation job builds that copy from the pull request and runs `claude plugin validate --profile directory` on it.
+
+### Changed
+
+- **Where the scripts come from** — the skill now says `scripts/check-floreo.sh` and `scripts/migrate-floreo.sh` come from a clone of this repository, because the directory copy leaves `scripts/` out. When a script isn't available, the agent checks the quality items by reading the file, or updates documents one at a time. The README says what the directory copy holds.
+- **Manifest and command checks in CI** — the plugin directory validation job also fails when the four manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `gemini-extension.json`) carry different versions, or when a command file under `commands/` does not parse as TOML.
+
+### Removed
+
+- **Beads files** — `.beads/` was committed by mistake in the first commit and is no longer tracked. It held a stale issue export, local hook shims and tracker config; the tracker keeps its issues in Dolt and syncs them outside the working tree. `.beads/` and `.beads.gate.lock` are now ignored.
+
+---
+
+## [1.7.0] — 2026-12-04
+
+### Added
+
+- **Gemini CLI extension** — `gemini-extension.json` at the repository root, so Floreo installs with `gemini extensions install https://github.com/ruesato/agent-skill-floreo` and Gemini CLI loads the four skills from `skills/`. Four command files in `commands/` give Gemini CLI the same `/floreo`, `/floreo:draft`, `/floreo:setup`, and `/floreo:unsetup` commands as Claude Code. Claude Code ignores both: its validator still lists only the four skills.
+- **Plugin directory listing** — `.claude-plugin/plugin.json` sets `displayName` ("Floreo") and `icon` (`assets/icon.png`, rendered from `assets/icon.svg`) for Anthropic's plugin directory. Claude Code itself ignores `icon`.
+- **README images** — a draft-beside-render hero and a row of three rendered documents, linked by absolute `raw.githubusercontent.com` URLs. `scripts/readme-images.mjs` rebuilds both and the icon with Playwright from the live sample at plugins.ryanuesato.com, at a fixed light-theme viewport, and fails if an image passes 500 KB.
+- **"What Floreo runs, writes, and sends"** — a README section for the directory's security scan: the files Floreo writes, the optional subagent and impeccable steps, the hand-run scripts, and no network requests.
+
+### Changed
+
+- **CI checks on every pull request** — a `Checks` workflow runs `claude plugin validate . --profile directory` and ShellCheck on `scripts/*.sh`, and SkillSpector no longer has a path filter, so all three report on every PR.
+- **Pinned GitHub Actions** — every action is pinned to a commit SHA (`actions/checkout` v7.0.1, `actions/upload-artifact` v7.0.2, `astral-sh/setup-uv` v10.4.2), checkouts set `persist-credentials: false`, and Dependabot keeps the pins current.
+
+### Fixed
+
+- **`scripts/migrate-floreo.sh` argument checks** — two `A && B || C` checks (ShellCheck SC2015) are now plain `if` statements. Behavior is the same: a second subcommand or a second folder still exits 2.
+
+---
+
+## [1.6.1] — 2026-12-04
+
+### Changed
+
+- **"Floreo" is capitalized as a product name** — in prose, headings, the README and `DESIGN.md` / `PRODUCT.md`, `SKILL.md` prose and descriptions, the plugin manifest descriptions and starter prompts, script comments and messages, and the text the baseline templates print into documents (the cover meta and footer lines in `docs/baseline/*.html`). The format is named "Floreo Markdown" throughout. Matches the ruesato-plugins marketing site.
+- **Lowercase is kept wherever something is typed or matched** — the `/floreo` commands, `name` fields, install strings and ids (`floreo@ruesato-plugins`, `agent-skill-floreo`), the markup contracts (`floreo:*` meta tags, `application/floreo`, `data-floreo-id`, the `floreo-theme` key), file and script names, and the `## floreo` heading that `setup` writes and `unsetup` matches on. Past changelog entries and dated `session-close-*` records are unchanged.
+- **SkillSpector fingerprints re-baselined** — they hash file contents and both `SKILL.md` files changed. The flagged text is unchanged.
+
+---
+
+## [1.6.0] — 2026-12-02
+
+### Added
+
+- **Google Antigravity plugin manifest** — root `plugin.json` with `displayName`, `suggestedPrompts`, and repository metadata so floreo installs directly via `agy plugin install` or by cloning into `~/.gemini/config/plugins/floreo`.
+- **OpenAI Codex plugin & marketplace manifests** — `.codex-plugin/plugin.json` and `.agents/plugins/marketplace.json` so floreo installs via `codex plugin marketplace add` / `codex plugin add` or `npx skills add`.
+- **Cross-client install docs** — `README.md` now covers Claude Code (including HTTPS fallback), Google Antigravity, OpenAI Codex, and generic Agent Skills clients.
+
+### Changed
+
+- **Cross-client `setup` / `unsetup` skills** — `skills/setup/SKILL.md` and `skills/unsetup/SKILL.md` now detect and update `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md` instead of hardcoding `CLAUDE.md`.
+- **Client-agnostic markup subagent guidance** — `skills/floreo/SKILL.md` and `skills/floreo/resources/QUICK_REFERENCE.md` generalize Phase 2 delegation beyond Claude Code's `Agent` tool / Haiku to any client's lightweight subagent model (or inline composition), and check `AGENTS.md` / `GEMINI.md` alongside `CLAUDE.md` for `floreo:brand-color`.
+
+---
+
+## [1.5.0] — 2026-12-01
 
 ### Added
 

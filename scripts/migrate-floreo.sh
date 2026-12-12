@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# migrate-floreo.sh — bulk migration tooling for a docs/ directory of floreo documents.
+# migrate-floreo.sh — bulk migration tooling for a docs/ directory of Floreo documents.
 #
-# When the base CSS or component patterns change, existing floreo docs do not update.
+# When the base CSS or component patterns change, existing Floreo docs do not update.
 # The "Updating an Existing Floreo Document" section covers one doc at a time via
 # Content Plan recovery. This tool scales that to a whole directory.
 #
 # Subcommands:
-#   report [dir]        — inventory every floreo .html: type, version, content-plan
+#   report [dir]        — inventory every Floreo .html: type, version, content-plan
 #                         presence, size, and whether the base CSS block is current.
 #   extract [dir]       — pull each doc's embedded Content Plan to a .md file (same
-#                         basename) so the floreo skill can re-render it via Phase 2.
+#                         basename) so the Floreo skill can re-render it via Phase 2.
 #   refresh-css [dir]   — mechanically replace each doc's base CSS block with the
 #                         current version extracted from SKILL.md. Safe, deterministic
 #                         patch — no re-render needed. Reports docs that need manual
@@ -41,10 +41,13 @@ for arg in "$@"; do
       exit 0
       ;;
     report|extract|refresh-css)
-      [ -z "$SUBCOMMAND" ] && SUBCOMMAND="$arg" || { echo "multiple subcommands" >&2; exit 2; }
+      if [ -n "$SUBCOMMAND" ]; then echo "multiple subcommands" >&2; exit 2; fi
+      SUBCOMMAND="$arg"
       ;;
     -*) echo "unknown flag: $arg" >&2; exit 2 ;;
-    *) [ -z "$DIR" ] && DIR="$arg" || { echo "unexpected argument: $arg" >&2; exit 2; }
+    *)
+      if [ -n "$DIR" ]; then echo "unexpected argument: $arg" >&2; exit 2; fi
+      DIR="$arg"
       ;;
   esac
 done
@@ -66,12 +69,12 @@ if [ ! -f "$SKILL_MD" ]; then
   exit 2
 fi
 
-# Collect floreo .html files (those carrying a floreo meta tag).
+# Collect Floreo .html files (those carrying a Floreo meta tag).
 FILES=()
 while IFS= read -r line; do FILES+=("$line"); done < <(grep -rlE 'name="floreo:type"' "$DIR" --include='*.html' 2>/dev/null || true)
 
 if [ ${#FILES[@]} -eq 0 ]; then
-  echo "no floreo .html files found in $DIR"
+  echo "no Floreo .html files found in $DIR"
   exit 0
 fi
 
@@ -123,7 +126,7 @@ cmd_report() {
     printf '%-60s %-16s %-10s %-12s %sB\n' "$f" "$t" "$v" "$has_cp" "$size"
   done
   echo ""
-  echo "${#FILES[@]} floreo document(s) in $DIR"
+  echo "${#FILES[@]} Floreo document(s) in $DIR"
   if [ "$needs_review" -gt 0 ]; then
     echo "note: some docs lack an embedded Content Plan — re-render is not available for those (manual update only)"
   fi
@@ -161,7 +164,7 @@ cmd_extract() {
   done
   if [ "$DRY_RUN" -eq 0 ]; then
     echo ""
-    echo "Content Plans extracted. Re-render each with the floreo skill:"
+    echo "Content Plans extracted. Re-render each with the Floreo skill:"
     echo "  /floreo render docs/<slug>.md   (or say \"render docs/<slug>.md\" to the skill)"
     echo "Re-rendering regenerates each doc against the current skill version."
   fi
@@ -181,7 +184,7 @@ cmd_refresh_css() {
   current_norm=$(printf '%s' "$current" | normalize_css)
   current_hash=$(printf '%s' "$current_norm" | shasum -a 256 | cut -d' ' -f1)
   # The replacement string inserted into docs is the compressed (whitespace-stripped)
-  # form, matching floreo's markup-compression convention.
+  # form, matching Floreo's markup-compression convention.
   local patched=0 needs_review=0
   for f in "${FILES[@]}"; do
     local doc_block doc_norm doc_hash

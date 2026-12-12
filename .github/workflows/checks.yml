@@ -1,0 +1,52 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  directory:
+    name: Plugin directory validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # --profile directory exits 1 on anything the plugin directory would
+      # refuse. --strict is left off because it also fails on the root
+      # CLAUDE.md warning, which is this repo's own agent notes.
+      - name: Validate plugin
+        run: npx --yes @anthropic-ai/claude-code@2.1.337 plugin validate . --profile directory
+
+      - name: Check manifests agree
+        run: |
+          jq -r .version plugin.json .claude-plugin/plugin.json .codex-plugin/plugin.json gemini-extension.json | sort -u > "$RUNNER_TEMP/versions"
+          cat "$RUNNER_TEMP/versions"
+          [ "$(wc -l < "$RUNNER_TEMP/versions")" -eq 1 ] || { echo "Manifest versions differ." >&2; exit 1; }
+          python3 -c 'import pathlib, tomllib; files = sorted(pathlib.Path("commands").rglob("*.toml")); [tomllib.loads(f.read_text()) for f in files]; print(len(files), "command files parse")'
+
+      # The directory tracks the generated `directory` branch, which holds only
+      # the files it accepts from an organization that isn't Verified.
+      - name: Validate the directory copy
+        run: |
+          bash scripts/build-directory.sh HEAD "$RUNNER_TEMP/directory"
+          npx --yes @anthropic-ai/claude-code@2.1.337 plugin validate "$RUNNER_TEMP/directory" --profile directory
+
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check scripts
+        run: |
+          shellcheck --version
+          shellcheck scripts/*.sh

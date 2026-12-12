@@ -1,7 +1,7 @@
 ---
 name: draft
 description: >
-  Produce a floreo markdown draft file — the lightweight source format for
+  Produce a Floreo Markdown draft file — the lightweight source format for
   iterating on content before final HTML rendering. Use when content is still
   being shaped or will go through multiple revision rounds. Humans and agents
   can edit the .md file freely; render to polished HTML any time with /floreo.
@@ -11,7 +11,7 @@ description: >
 
 # Floreo Draft
 
-Produce a floreo markdown file — the source format for iterating on content before rendering. Write prose in clean markdown, declare rich elements as intent blocks, annotate anything with `<hint>` tags. Render to polished HTML via `/floreo` when the content is ready.
+Produce a Floreo Markdown file — the source format for iterating on content before rendering. Write prose in clean markdown, declare rich elements as intent blocks, annotate anything with `<hint>` tags. Render to polished HTML via `/floreo` when the content is ready.
 
 ## When to invoke
 
@@ -23,7 +23,7 @@ Use `/floreo:draft` when content needs iteration:
 
 Use `/floreo` (render) when:
 - The draft is close to final and you want the polished HTML artifact
-- You are rendering an existing floreo markdown file
+- You are rendering an existing Floreo Markdown file
 
 ## Output
 
@@ -35,7 +35,7 @@ Write to `docs/[kebab-case-slug].md`. Derive the slug from the document title. T
 
 ### Frontmatter
 
-Every floreo markdown file begins with YAML frontmatter:
+Every Floreo Markdown file begins with YAML frontmatter:
 
 ```yaml
 ---

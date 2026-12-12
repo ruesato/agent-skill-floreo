@@ -40,7 +40,7 @@ bd close <id>         # Complete work
    ```
 5. **Clean up** - Clear stashes, prune remote branches
 6. **Verify** - All changes committed AND pushed
-7. **Hand off** - Write a floreo session-close summary (Agent Session-Close Summary template, floreo skill). Output to `docs/session-close-<task>-<date>.html`.
+7. **Hand off** - Write a Floreo session-close summary (Agent Session-Close Summary template, Floreo skill). Output to `docs/session-close-<task>-<date>.html`.
 
 **CRITICAL RULES:**
 - Work is NOT complete until `git push` succeeds

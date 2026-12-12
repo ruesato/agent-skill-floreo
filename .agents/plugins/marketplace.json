@@ -1,0 +1,20 @@
+{
+  "name": "agent-skill-floreo",
+  "interface": {
+    "displayName": "Floreo"
+  },
+  "plugins": [
+    {
+      "name": "floreo",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Documentation"
+    }
+  ]
+}

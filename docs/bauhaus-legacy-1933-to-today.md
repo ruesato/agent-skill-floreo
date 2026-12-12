@@ -10,7 +10,7 @@ date: 2026-10-14
 
 The story doesn't end in 1933. The school's masters scattered across three continents, the building in Dessau became a Cold War battleground, and the ideas kept mutating long after the last teacher closed the door. This document traces where the Bauhaus went after it closed — through the American diaspora, the German successor at Ulm, the Swiss style that formalized it, and the centenary revival.
 
-<hint status="approved">Render in the bauhaus-baseline floreo template — primary colors, geometric primitives, lowercase geometric type, asymmetric grid, animated geometric background.</hint>
+<hint status="approved">Render in the bauhaus-baseline Floreo template — primary colors, geometric primitives, lowercase geometric type, asymmetric grid, animated geometric background.</hint>
 
 ## what happened in 1933
 

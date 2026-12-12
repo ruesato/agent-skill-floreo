@@ -10,7 +10,7 @@ Mixed audience: engineers and technical leads reading ADRs, incident reports, an
 
 ## Product Purpose
 
-Floreo turns AI-generated content into standalone HTML reading artifacts that are worth reading. Where agents default to Markdown, floreo produces structured HTML with a built-in design system: typography, color tokens, components, dark mode, and responsive layout. Every document is a single .html file — no external dependencies, opens offline.
+Floreo turns AI-generated content into standalone HTML reading artifacts that are worth reading. Where agents default to Markdown, Floreo produces structured HTML with a built-in design system: typography, color tokens, components, dark mode, and responsive layout. Every document is a single .html file — no external dependencies, opens offline.
 
 The core promise: the same information, arranged so its meaning can finally be seen. Documents exist to be read, not to drive a workflow.
 
@@ -39,4 +39,4 @@ Voice: precise but not cold. No filler. Every element earns its presence.
 
 ## Accessibility & Inclusion
 
-WCAG AA as baseline. Dark mode supported via `prefers-color-scheme` in the floreo CSS base block. `prefers-reduced-motion` should be respected — no animations that can't be disabled. Minimum contrast ratios: 4.5:1 for body text, 3:1 for large text and UI components.
+WCAG AA as baseline. Dark mode supported via `prefers-color-scheme` in the Floreo CSS base block. `prefers-reduced-motion` should be respected — no animations that can't be disabled. Minimum contrast ratios: 4.5:1 for body text, 3:1 for large text and UI components.
