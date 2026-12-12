@@ -71,7 +71,7 @@ Thumbnail guidance converges on high contrast, two or three colors, one focal po
 ### Replaced, merged or dropped
 
 - **Whimsigoth was replaced by Whimsy.** The dark mystical look was too far from a readable document. The brief became "Shel Silverstein, not Llama Llama: professional and classic, but whimsical".
-- **Cloud Dancer was merged into Minimalism** as its cool white variant. The two were nearly the same quiet-neutral idea. Because Pantone moved on to Aqua Splash, the variant should be named **cool white**, not Cloud Dancer (the board still carries the old label; the rename is pending).
+- **Cloud Dancer was merged into Minimalism** as its cool white variant. The two were nearly the same quiet-neutral idea. Because Pantone moved on to Aqua Splash, the variant is named **cool white**, not Cloud Dancer. The rename was approved and applied to the board on 2026-12-12.
 - **Technical Mono was replaced by Spec sheet,** which covers the same ground (monospace, structure, authority) with a stronger late-2026 angle.
 - **Bento** was dropped because it collides with the anti-references (identical card grids, SaaS dashboards).
 - **Y2K and retro OS** was dropped because the glossy gradients clash with the no-gradient principle.
@@ -159,9 +159,20 @@ Acceptance checklist for each template:
 - Lead capitalization rule, header alignment rule and the overview-then-detail rule still hold.
 - Output passes `scripts/check-floreo.sh` and the SkillSpector scan.
 
+## Decisions made
+
+These come from the product owner after reading the custom-template assessment, on 2026-12-12.
+
+- **Rename.** Cloud Dancer is now "cool white". Done on the board and in this document.
+- **Naming (assessment Q1).** The visual layer is called a style, and "template" stays for document types.
+- **Design rules (Q2).** Accessibility, self-containment, dark mode, print and reduced motion are hard rules. The default style's taste rules (no shadows, no gradients, one accent) only warn for user styles.
+- **Accent (Q3).** The brand color wins. The assessment's default also allows a style to opt out with `accent-policy: fixed`; whether to keep that exception has not been confirmed.
+- **Location (Q4).** Read as accepting the default: project-only, in `.floreo/styles/`. Confirm if a user-level folder was meant.
+- **First styles.** Risograph and Whimsy are the Step 0 test styles, in place of Minimalism. Minimalism moves to later. Both chosen styles are ornamental, so the test corpus has no token-only case.
+- **Still open.** Q5 (a hand-run validator script) and Q8 (whether Phase 3 polish may run on styled documents). Both block Step 0.
+
 ## Open questions
 
-- Should the cool white variant be renamed now, since Pantone has moved on? (Recommended: yes.)
 - Should the provenance strip become a component in every template?
 - Whimsy needs a doodle library. How many doodles, and which document types get which?
 - Risograph and dark mode: dark stock with the same inks, or paper-only?
