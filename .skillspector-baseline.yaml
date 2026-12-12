@@ -45,7 +45,7 @@ version: 2
 scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:884347ddde54026914aad355d8e60de8942fdeaa58951bac9b343038f93868ec
+- hash: sha256:2da47496445e6624a4b28c985789cf5e174cdf9501cab44e642bc4a2578879fd
   rule_id: AE1
   file: SKILL.md
   reason: >-
@@ -77,7 +77,7 @@ fingerprints:
     prompt, a `style: <name>` row in the frontmatter table and one checklist
     item), with no shell syntax, network call or instruction aimed at an
     agent beyond what the skill documents.
-- hash: sha256:1a2084a6379444537226e5d1acc4a83eff387207f61dc5414d61cc612f14c9e6
+- hash: sha256:882537d6f0ea44cec79fed2461529f67440e7c6b4b753c519bf141be52f27153
   rule_id: AE1
   file: SKILL.md
   reason: >-

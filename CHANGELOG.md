@@ -17,6 +17,8 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ### Fixed
 
+- **Style overrides in OS dark mode** — the base dark-mode rule (`:root:not([data-theme="light"])`) was more specific than a style's `:root`, so a style's `--body-lh` and `--cat-mix` applied in light mode but were silently ignored when the OS was dark. The rule now uses `:where()`, so a later style region wins in both themes. Unstyled documents render the same. Run `refresh-css` to update older documents.
+- **`check-floreo.sh` section count** — `<section` also matched `i<sections.length` in compressed inline JavaScript and reported a section missing `data-floreo-id`. It now matches only the tag.
 - **`whimsy` numbered lists** — its dash marker applied to `ol` as well and removed the numbers. It now applies to `ul` only. Found by rendering a real draft from `SKILL.md` alone.
 - **`refresh-css` on styled documents** — the base block match ran from the reset selector to the last end marker and would have overwritten a style region. It now lifts the region out, patches the base block and restores the region, and flags a styled document with missing markers for manual review.
 

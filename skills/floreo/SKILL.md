@@ -1097,7 +1097,7 @@ Include this compressed block in every Floreo document. Extend as needed:
   --cct:#f5f5f4;
   --code-edge:light-dark(transparent,#44403c);
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cat-mix:45%;--body-lh:1.75}}
+@media(prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--cat-mix:45%;--body-lh:1.75}}
 :root:where([data-theme="dark"]){color-scheme:dark;--cat-mix:45%;--body-lh:1.75}
 :root:where([data-theme="light"]){color-scheme:light}
 :root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}

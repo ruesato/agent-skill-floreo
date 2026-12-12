@@ -186,8 +186,8 @@ check_file() {
 
   # --- data-floreo-id on <section> elements (ERROR if any section lacks it) ---
   local sec_total sec_with_id
-  sec_total=$(count_matches '<section' "$content")
-  sec_with_id=$(count_matches '<section[^>]*data-floreo-id=' "$content")
+  sec_total=$(count_matches '<section[[:space:]>]' "$content")
+  sec_with_id=$(count_matches '<section[[:space:]][^>]*data-floreo-id=' "$content")
   if [ "$sec_total" -gt 0 ] && [ "$sec_with_id" -ne "$sec_total" ]; then
     echo "  ERROR  $((sec_total - sec_with_id))/$sec_total <section> missing data-floreo-id"; ferr=1
   fi
