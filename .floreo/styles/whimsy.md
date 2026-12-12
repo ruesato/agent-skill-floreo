@@ -40,7 +40,7 @@ h2::after{content:"";position:absolute;left:0;bottom:0;width:min(100%,16rem);hei
 .ey{font-style:italic;text-transform:none;letter-spacing:.04em;font-size:.9rem}
 .sub{font-style:italic}
 strong{text-decoration:underline;text-decoration-color:var(--wh-hi);text-decoration-thickness:.5em;text-underline-offset:-.3em;text-decoration-skip-ink:none}
-li::marker{content:"– ";color:var(--ct)}
+ul li::marker{content:"– ";color:var(--ct)}
 .note,.warn,.tip,.card,.tw{border:1.5px solid var(--ct)}
 .tbl th{font-family:var(--f-b);font-style:italic;text-transform:none;letter-spacing:0;font-size:.9rem}
 @media(max-width:640px){.hd{padding-right:0;padding-top:6rem}.hd::after{left:0;right:auto;top:0}}

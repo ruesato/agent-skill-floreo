@@ -17,6 +17,7 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ### Fixed
 
+- **`whimsy` numbered lists** — its dash marker applied to `ol` as well and removed the numbers. It now applies to `ul` only. Found by rendering a real draft from `SKILL.md` alone.
 - **`refresh-css` on styled documents** — the base block match ran from the reset selector to the last end marker and would have overwritten a style region. It now lifts the region out, patches the base block and restores the region, and flags a styled document with missing markers for manual review.
 
 ---
