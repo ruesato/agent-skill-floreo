@@ -39,9 +39,9 @@ Treat Step 0 as the commitment point. It ships three things that are hard to rec
 - Provenance. Rendered documents carry `<meta name="floreo:style" content="name">`, and the embedded Content Plan gets a `STYLE:` line so a re-render is reproducible.
 - Checks on the output, not only the input. Add a contrast pass to `scripts/check-floreo.sh` (perl or a python3 helper) that resolves the rendered document's `light-dark()` pairs and accent and tests both themes. It covers user styles, brand colors and impeccable rewrites in one place, and catches defects that pass today (see Pre-existing defects). Also add print-block, reduced-motion and `url()` checks.
 - Ship `scripts/check-floreo-style.py` (stdlib Python, hand-run like `check-floreo.sh`) for token completeness in both themes, contrast against each accent the style allows, no `url()`, `@import` or `</style`, and a size cap.
-- Test corpus. A kitchen-sink sample Content Plan, good and bad fixture styles, and two of your own planned styles: Cloud Dancer (token only) and one ornamental style such as whimsigoth (needs the experimental block). A small Playwright script, modeled on `scripts/readme-images.mjs`, screenshots the kitchen sink in light, dark and print.
+- Test corpus. A kitchen-sink sample Content Plan, good and bad fixture styles, and two of your own planned styles: Minimalism, the successor to Cloud Dancer (expected to be token only) and one ornamental style such as whimsigoth (needs the experimental block). A small Playwright script, modeled on `scripts/readme-images.mjs`, screenshots the kitchen sink in light, dark and print.
 
-Exit test: if Cloud Dancer and the ornamental style cannot be built cleanly, the format is wrong, and you learn it before Step 1 freezes it.
+Exit test: if Minimalism and the ornamental style cannot be built cleanly, the format is wrong, and you learn it before Step 1 freezes it.
 
 ### Sequencing after Step 0
 
@@ -139,7 +139,7 @@ Nine to twelve: `SKILL.md` selection and palette prose, `QUICK_REFERENCE.md`, `s
 
 - One format that serves A now and B later: Markdown with frontmatter and a fenced CSS block. The repo already extracts the base CSS from a fenced block with awk (`scripts/migrate-floreo.sh:81-90`), Markdown is allowed in the directory copy, and agents and humans can both read it.
 - Starting with tokens keeps the validator tractable and the trust surface small. The extra-rules block is the pressure valve and stays experimental until Step 1.
-- Reach, my judgement from reading the specs, not measured: tokens alone cover Cloud Dancer and probably technical mono. With the Step 0 tokenization, oversized type becomes token-only too. Whimsigoth and risograph still need extra CSS (ornament, grain, blend modes) and will trip the shadow and gradient taste rules. Poster one-pager and zine are layouts, not styles.
+- Reach, my judgement from reading the specs, not measured: tokens alone probably cover Minimalism, the successor to Cloud Dancer, and technical mono. Minimalism has no spec in the repo yet, so treat that as an assumption to confirm when it is drafted. With the Step 0 tokenization, oversized type becomes token-only too. Whimsigoth and risograph still need extra CSS (ornament, grain, blend modes) and will trip the shadow and gradient taste rules. Poster one-pager and zine are layouts, not styles.
 - Validation reach. A style validator alone checks mostly the token block, which is the part of a style that matters least for ornamental styles. The contrast pass on rendered output closes that gap, because it checks whatever the experimental block actually produced.
 
 ### Where files live, per client
