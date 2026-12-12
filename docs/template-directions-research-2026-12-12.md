@@ -170,7 +170,8 @@ These come from the product owner after reading the custom-template assessment, 
 - **Hand-run validator (Q5).** Yes. A hand-run style checker script is acceptable, like `check-floreo.sh`, and the README should name it.
 - **Location (Q4).** Not answered. It does not block Step 0, and the default stands: project-only, in `.floreo/styles/`. An earlier version of this log misread a "yes" as an answer to it.
 - **First styles.** Risograph and Whimsy are the Step 0 test styles, in place of Minimalism. Minimalism moves to later. Both chosen styles are ornamental, so the test corpus has no token-only case.
-- **Still open.** Q8, whether Phase 3 polish may run on styled documents. It blocks Step 0. The assessment's default is to skip it.
+- **Polish pass (Q8).** Skip Phase 3 (`/impeccable polish`) for styled documents. Documents without a style are polished as before. A per-style `polish: true` opt-in can be added later without breaking anything.
+- **Still open.** Nothing blocks Step 0 now. Q4 (user-level folder) can wait for Step 1.
 
 ## Open questions
 
