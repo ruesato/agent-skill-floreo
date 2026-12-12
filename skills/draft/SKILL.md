@@ -43,6 +43,7 @@ title: Document Title
 type: report            # report | analysis | plan | proposal | incident | retrospective | brief | tutorial
 accent: technical       # technical | warning | success | planning | research
 interactive: toc        # toc | search | collapsible | tabs | theme | none  (comma-separated)
+style: riso             # optional: a style in .floreo/styles/ (see the floreo skill, Styles)
 author: Name            # optional
 date: YYYY-MM-DD        # optional, ISO 8601
 ---

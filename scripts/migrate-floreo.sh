@@ -104,9 +104,24 @@ normalize_css() { perl -0777 -pe 's/[ \t]*\n[ \t]*//g'; }
 # (transition:none!important}}). Greedy .* captures the full current block when
 # both media queries are present; falls back to the reduced-motion end otherwise.
 # Prints the block to stdout; empty if boundaries can't be located.
+#
+# A styled document carries its style between /* floreo:style */ and
+# /* /floreo:style */ markers (see "Styles" in SKILL.md). The region is cut out
+# before matching, so a style's own print or reduced-motion block can never be
+# mistaken for the end of the base block.
 extract_doc_base_css() {
   local file="$1"
-  perl -0777 -ne 'print $1 if /(\*,\*::before,\*::after\{box-sizing:border-box.*(?:a\[href\]\{color:inherit;text-decoration:none\}\}|transition:none!important\}\}))/s' "$file" 2>/dev/null
+  perl -0777 -pe 's{/\* floreo:style \*/.*?/\* /floreo:style \*/}{}s' "$file" 2>/dev/null \
+    | perl -0777 -ne 'print $1 if /(\*,\*::before,\*::after\{box-sizing:border-box.*(?:a\[href\]\{color:inherit;text-decoration:none\}\}|transition:none!important\}\}))/s' 2>/dev/null
+}
+
+# A document that declares a style (floreo:style meta) must carry both region
+# markers. Without them the style cannot be told apart from the base block.
+styled_without_region() {
+  local file="$1"
+  grep -q 'name="floreo:style"' "$file" || return 1
+  grep -q '/\* floreo:style \*/' "$file" && grep -q '/\* /floreo:style \*/' "$file" && return 1
+  return 0
 }
 
 # --- report ---
@@ -188,6 +203,11 @@ cmd_refresh_css() {
   local patched=0 needs_review=0
   for f in "${FILES[@]}"; do
     local doc_block doc_norm doc_hash
+    if styled_without_region "$f"; then
+      echo "manual review: $f (styled document without floreo:style region markers)"
+      needs_review=1
+      continue
+    fi
     doc_block=$(extract_doc_base_css "$f")
     if [ -z "$doc_block" ]; then
       echo "manual review: $f (base CSS block boundaries not found)"
@@ -211,9 +231,16 @@ cmd_refresh_css() {
     # avoid shell-quoting issues with CSS braces/semicolons. A .bak backup is kept.
     local tmp
     tmp=$(mktemp)
-    REPLACEMENT="$current_norm" perl -0777 -pe \
-      's/\*,\*::before,\*::after\{box-sizing:border-box.*(?:a\[href\]\{color:inherit;text-decoration:none\}\}|transition:none!important\}\})/$ENV{REPLACEMENT}/s' \
-      "$f" >"$tmp"
+    # A style region (if any) is lifted out first and put back afterwards, so
+    # only the base block changes.
+    REPLACEMENT="$current_norm" perl -0777 -e '
+      my $f = do { local $/; <STDIN> };
+      my $region = "";
+      $region = $1 if $f =~ s{(/\* floreo:style \*/.*?/\* /floreo:style \*/)}{__FLOREO_STYLE_REGION__}s;
+      $f =~ s/\*,\*::before,\*::after\{box-sizing:border-box.*(?:a\[href\]\{color:inherit;text-decoration:none\}\}|transition:none!important\}\})/$ENV{REPLACEMENT}/s;
+      $f =~ s/__FLOREO_STYLE_REGION__/$region/ if $region ne "";
+      print $f;
+    ' <"$f" >"$tmp"
     if [ ! -s "$tmp" ]; then
       echo "manual review: $f (replacement produced empty output — not written)"
       needs_review=1
