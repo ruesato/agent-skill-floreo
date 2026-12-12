@@ -173,11 +173,22 @@ These come from the product owner after reading the custom-template assessment, 
 - **Polish pass (Q8).** Skip Phase 3 (`/impeccable polish`) for styled documents. Documents without a style are polished as before. A per-style `polish: true` opt-in can be added later without breaking anything.
 - **Still open.** Nothing blocks Step 0 now. Q4 (user-level folder) can wait for Step 1.
 
+## Build status (Step 0)
+
+Built on 2026-12-12 on branch `claude/nice-bardeen-yw6zl2`, in four stages, none released (no version bump).
+
+- **Mechanism.** Base CSS tokens `--r`, `--w-pg`, `--t-h1`, `--t-h2`, `--w-h` (defaults equal the old values), a `## Styles (Optional)` section in `skills/floreo/SKILL.md`, a `floreo:style` meta and `STYLE:` Content Plan line, a marked style region in the document CSS, and Phase 3 skipped for styled documents. `refresh-css` in `scripts/migrate-floreo.sh` now preserves the region.
+- **Tooling.** `scripts/check-floreo-style.py` (style files and `--doc`), styled-document checks in `scripts/check-floreo.sh`, `scripts/test-styles.sh`, `scripts/render-style-sample.py` with a kitchen-sink template, and `scripts/style-screenshots.mjs`.
+- **Styles.** `.floreo/styles/riso.md` and `.floreo/styles/whimsy.md`, both passing the checker with no warnings, and reviewed in light, dark, print and phone widths.
+- **Answers to the open design questions.** Riso in dark mode uses a dark stock with lightened inks, and the grain is dropped in print. Whimsy ships two fixed drawings, a sun doodle in the header and a squiggle under each `h2`, both as CSS masks so they follow the ink color. The wobble filter from the sketch was dropped: it needs an SVG `<filter>` element in the page, which a CSS-only style cannot add, and a filter referenced from a `data:` URI was not tested for portability. The drawings are wobbly paths instead.
+- **Findings.** A brand accent must clear 4.5:1 for text on the accent fill and 3:1 against the page in both themes, which is a narrow band (for example `#7c2d12` fails on a dark page at 1.90:1, `#0d8a7e` fails text-on-fill at 4.06:1, `#0f766e` passes). The checker reproduces the known 2.41:1 footer defect in the doc-type baselines.
+- **Not done.** Poster, Oversized type, Minimalism and Spec sheet are not built. Step 1 (freeze the format, port the built-ins) and Step 2 (authoring skill) are not started. Safari and Firefox are untested. A style-level `polish: true` opt-in and a user-level styles folder (Q4) are deferred.
+
 ## Open questions
 
 - Should the provenance strip become a component in every template?
-- Whimsy needs a doodle library. How many doodles, and which document types get which?
-- Risograph and dark mode: dark stock with the same inks, or paper-only?
+- Whimsy ships two doodles for now. Does it need a larger library, and should document types get their own?
+- Risograph dark mode uses a dark stock (decided in the build). Is that the right call, or paper-only?
 - The name: "Whimsy" is the working name. The boards call it "Pen and ink whimsy".
 
 ## Technical notes from the sketches

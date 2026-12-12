@@ -6,6 +6,18 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Added
+
+- **Styles (experimental)** — a style is a Markdown file at `.floreo/styles/<name>.md` with four frontmatter keys and one or two CSS fences. It overrides the base tokens and can add ornament, and Floreo applies it only when asked (a named style, `style:` in a draft, or `floreo:style:` in an instruction file). A styled document carries a `floreo:style` meta, a `STYLE:` line in its Content Plan and a marked style region in its CSS. Styled documents skip Phase 3 polish. Accent follows the project's brand color unless the style sets `accent-policy: fixed`. Two examples ship in the repository, `riso` and `whimsy`.
+- **Style tokens** — the base CSS gains `--r`, `--w-pg`, `--t-h1`, `--t-h2` and `--w-h`. Their defaults equal the old values, so unstyled documents render the same.
+- **`scripts/check-floreo-style.py`** — a hand-run checker for a style file (allowed keys, safe CSS, 12 KB cap, contrast of the resolved tokens in both themes) and, with `--doc`, for a styled document. Hard rules (contrast, self-containment, light-dark pairs, print, reduced motion) are errors. Taste rules (shadows, gradients, side stripes) only warn.
+- **Styled-document checks in `scripts/check-floreo.sh`** — marker and meta consistency, no `@import` or non-`data:` `url()` in the region, a print block, reduced motion and the contrast pass. Documents without a `floreo:style` meta are checked as before.
+- **Style test tooling** — `scripts/test-styles.sh` (good and bad fixtures plus broken copies of a rendered sample), `scripts/render-style-sample.py` and `scripts/style-screenshots.mjs`.
+
+### Fixed
+
+- **`refresh-css` on styled documents** — the base block match ran from the reset selector to the last end marker and would have overwritten a style region. It now lifts the region out, patches the base block and restores the region, and flags a styled document with missing markers for manual review.
+
 ---
 
 ## [1.7.2] — 2026-12-05
