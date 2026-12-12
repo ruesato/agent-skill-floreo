@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floreo style references</title>
+<style>
+:root{--bg:#e9e6e1;--ink:#1c1917;--quiet:#57534e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;padding:32px 16px 48px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:400 1.9rem/1.2 Charter,Georgia,serif;letter-spacing:-.02em}
+.lede{color:var(--quiet);max-width:62ch;margin:.5rem 0 2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+figure{display:flex;flex-direction:column;gap:12px}
+figcaption{font-size:.85rem;color:var(--quiet);max-width:46ch}
+figcaption b{display:block;color:var(--ink);font:600 .95rem system-ui;margin-bottom:.15rem}
+.card{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.12);container-type:inline-size}
+
+/* 1. RISOGRAPH */
+.riso{background:#f3eee3;isolation:isolate;color:#0b4f8a}
+.riso .layer{position:absolute;mix-blend-mode:multiply}
+.riso .pink{width:62%;aspect-ratio:1;border-radius:50%;background:#ff4fa3;left:-8%;top:30%}
+.riso .blue{width:58%;aspect-ratio:1;border-radius:50%;background:#1f6fc6;right:-10%;top:22%}
+.riso .dots{inset:auto 0 0 0;height:34%;background:radial-gradient(circle,#1f6fc6 38%,transparent 41%) 0 0/9px 9px;-webkit-mask:linear-gradient(to top,#000 20%,transparent);mask:linear-gradient(to top,#000 20%,transparent);opacity:.85}
+.riso .grain{inset:0;mix-blend-mode:multiply;opacity:.35;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 1.6 -.55'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.riso h2{position:absolute;left:7%;top:6%;font:900 clamp(2.6rem,17cqw,5.2rem)/.9 "Arial Black",Impact,system-ui,sans-serif;letter-spacing:-.04em;color:#1f6fc6;mix-blend-mode:multiply;text-transform:uppercase}
+.riso h2::after{content:attr(data-t);position:absolute;left:1.6cqw;top:1cqw;color:#ff4fa3;mix-blend-mode:multiply;z-index:-1}
+.riso p.meta{position:absolute;left:7%;bottom:6%;right:7%;font:600 .72rem/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#0b3a66;background:#f3eee3;padding:.55rem .6rem}
+
+/* 2. POSTER */
+.poster{background:#0c0c0c;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:8%}
+.poster .kick{font:700 .75rem ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#ffe500}
+.poster .big{font:900 clamp(7rem,58cqw,15rem)/.8 "Arial Black",Impact,system-ui,sans-serif;color:#ffe500;letter-spacing:-.06em;margin-left:-.04em}
+.poster .big small{display:block;font:800 clamp(1.4rem,8.5cqw,2.6rem)/1.05 system-ui,sans-serif;color:#fff;letter-spacing:-.02em;margin-top:5cqw;text-transform:none}
+.poster .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:4cqw;border-top:3px solid #ffe500;padding-top:4cqw;font-size:.78rem;line-height:1.35;color:#e8e8e8}
+.poster .rail b{display:block;color:#ffe500;font:700 .66rem ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.25rem}
+
+/* 3. OVERSIZED TYPE */
+.over{background:#ff4b1f;color:#1c0a05}
+.over .word{position:absolute;left:-3cqw;top:2cqw;font:900 44cqw/.8 "Arial Black",Impact,system-ui,sans-serif;letter-spacing:-.06em;color:#1c0a05;white-space:nowrap;text-transform:uppercase}
+.over .word.two{top:auto;bottom:-3cqw;color:#fff2e6;left:-2cqw}
+.over .col{position:absolute;right:7cqw;top:41%;width:46%;font-size:.82rem;line-height:1.45;font-weight:500;z-index:2}
+.over .col b{display:block;font:700 .68rem ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.4rem}
+
+/* 5. PEN AND INK */
+.ink{background:#fbf8f0;color:#1b1b1b;display:flex;flex-direction:column;align-items:center;text-align:center;padding:9% 9% 7%}
+.ink .top{font:400 .66rem ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:#5a554d}
+.ink h2{font:italic 700 clamp(1.7rem,9.6cqw,2.7rem)/1.08 Georgia,"Palatino Linotype",serif;margin-top:5cqw;filter:url(#wobble);letter-spacing:-.01em}
+.ink h2 mark{background:linear-gradient(transparent 55%,#ffe27a 55% 92%,transparent 92%);color:inherit;padding:0 .08em}
+.ink svg.art{width:92%;margin:auto 0;filter:url(#wobble)}
+.ink .verse{font:italic .92rem/1.55 Georgia,serif;color:#2b2926;max-width:30ch}
+.ink .foot{font:400 .62rem ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:#5a554d;margin-top:4cqw}
+/* 6. MINIMALISM (one template, two variants set by tokens) */
+.mini{--paper:#ece7de;--ink:#2b2a27;--label:#5d5850;--hair:#b9b2a5;--dot:#c8552b;background:var(--paper);color:var(--ink);padding:8% 8% 7% 12%;display:flex;flex-direction:column}
+.mini::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.2%;background:#cbb99c}
+.mini.cool{--paper:#f0eee9;--ink:#33363a;--label:#5b5f63;--hair:#d6d8da}
+.mini.cool::before{left:7%;width:1px;background:var(--hair)}
+.mini .top{display:flex;justify-content:space-between;font:500 .64rem system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--label);padding-bottom:3.5cqw;border-bottom:1px solid var(--hair)}
+.mini svg.dial{width:56%;margin:9cqw 0 0 auto;display:block}
+.mini h2{font:300 clamp(1.6rem,8.6cqw,2.4rem)/1.15 system-ui,-apple-system,"Helvetica Neue",sans-serif;letter-spacing:-.015em;margin-top:auto;max-width:12ch}
+.mini dl{display:grid;grid-template-columns:auto 1fr;margin-top:6cqw;font-size:.74rem;line-height:1.3}
+.mini dt,.mini dd{padding:2.2cqw 0;border-top:1px solid var(--hair)}
+.mini dt{font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:.62rem;color:var(--label);padding-right:6cqw;display:flex;align-items:center}
+.mini dd{text-align:right}
+.mini dd i{display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--dot);margin-right:.45em}
+figure.pair{grid-column:span 2}
+.pair .variants{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pair .variant{display:flex;flex-direction:column;gap:8px}
+.pair .vlabel{font:600 .7rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--quiet)}
+.pair figcaption{max-width:78ch;margin-top:8px}
+@media (max-width:700px){figure.pair{grid-column:auto}.pair .variants{grid-template-columns:1fr}}
+.note{margin-top:2.5rem;font-size:.8rem;color:var(--quiet);max-width:80ch;border-top:1px solid #cfcac2;padding-top:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Style references for Floreo templates</h1>
+<p class="lede">Original sketches, not third-party images. Each panel is a quick interpretation of the style as a Floreo-sized document cover, so it shows the mood and not a finished template.</p>
+
+<div class="grid">
+
+<figure>
+<div class="card riso">
+  <div class="layer pink"></div><div class="layer blue"></div><div class="layer dots"></div>
+  <h2 data-t="Q4 Findings">Q4 Findings</h2>
+  <p class="meta">Research brief · 2 inks · pink + blue<br>Overlap reads as a third color</p>
+  <div class="grain"></div>
+</div>
+<figcaption><b>Risograph</b>Two spot inks multiplied, a misregistered headline, halftone dots and grain. Grain is one tiny inline SVG filter, so the file stays small. Keep body text in one dark ink so contrast holds.</figcaption>
+</figure>
+
+<figure>
+<div class="card poster">
+  <div class="kick">Decision needed · by Friday</div>
+  <div class="big">3<small>Options. One recommendation. Read this, then decide.</small></div>
+  <div class="rail">
+    <div><b>Cost</b>$42k, one quarter</div>
+    <div><b>Risk</b>Low, reversible</div>
+    <div><b>Owner</b>Platform team</div>
+  </div>
+</div>
+<figcaption><b>Poster one-pager</b>Black, yellow, white. One focal element, one tidy info rail, readable at phone size. Yellow on black is about 16:1, so this is the safest of the five for contrast.</figcaption>
+</figure>
+
+<figure>
+<div class="card over">
+  <div class="word">Ship</div>
+  <div class="col"><b>Sprint 41 retro</b>What shipped, what slipped, and the one thing we change next sprint.</div>
+  <div class="word two">It.</div>
+</div>
+<figcaption><b>Oversized type</b>Cropped, bleeding display type is the hero and body copy is a small column that sits on top. The risk is overlap with Swiss and Bauhaus, so the angle here is scale and cropping rather than grids.</figcaption>
+</figure>
+
+<figure>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wobble"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="2.6"/></filter></svg>
+<div class="card ink">
+  <div class="top">Report no. 7</div>
+  <h2>A Report With <mark>Opinions</mark></h2>
+  <svg class="art" viewBox="0 0 200 145" fill="none" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 132 Q44 127 86 132 T194 129" /><path d="M18 134 l-5 6" stroke-width="1.2"/><path d="M31 134 l-5 6" stroke-width="1.2"/><path d="M44 134 l-5 6" stroke-width="1.2"/><path d="M57 134 l-5 6" stroke-width="1.2"/><path d="M70 134 l-5 6" stroke-width="1.2"/><path d="M83 134 l-5 6" stroke-width="1.2"/><path d="M96 134 l-5 6" stroke-width="1.2"/><path d="M109 134 l-5 6" stroke-width="1.2"/><path d="M122 134 l-5 6" stroke-width="1.2"/><path d="M135 134 l-5 6" stroke-width="1.2"/><path d="M148 134 l-5 6" stroke-width="1.2"/><path d="M161 134 l-5 6" stroke-width="1.2"/><path d="M174 134 l-5 6" stroke-width="1.2"/><path d="M187 134 l-5 6" stroke-width="1.2"/><path fill="#fbf8f0" d="M117.94897539460553 116.31402485437141 L161.25811139582657 115.68384882511197 L161.04609543204694 127.62129671539702 L117.16984923713741 127.31202602854107 Z"/><path stroke-width="1" d="M122.81019008709403 120.5 h23.424864165265916"/><path stroke-width="1" d="M122.81019008709403 124.5 h14.906731741532854"/><path fill="#fbf8f0" d="M117.424502723394 105.56902744641606 L162.40201870819243 105.14688029459244 L163.22675546839648 116.27031557690631 L117.85517547828772 115.71302015495198 Z"/><path stroke-width="1" d="M122.76923544001052 109.0 h24.86411168137536"/><path stroke-width="1" d="M122.76923544001052 113.0 h15.82261652451159"/><path fill="#fbf8f0" d="M121.39554910889024 92.97072568307479 L166.80004298913175 93.36966615020492 L166.14078794408277 105.15401135431375 L122.10399888041842 104.63958059435463 Z"/><path stroke-width="1" d="M127.18826700295102 97.5 h24.357880818949436"/><path stroke-width="1" d="M127.18826700295102 101.5 h15.500469612058728"/><path fill="#fbf8f0" d="M125.31911186501353 82.35818998071323 L164.79259391577057 82.13396267846561 L165.29857390333132 94.17524749203217 L125.20223031926363 93.11828797680234 Z"/><path stroke-width="1" d="M129.78922879827303 86.0 h22.255195269008713"/><path stroke-width="1" d="M129.78922879827303 90.0 h14.162396989369178"/><path fill="#fbf8f0" d="M125.66806292943528 69.81251840085893 L164.95633455069793 70.96285367321745 L164.47728563387344 81.98013358085645 L123.97432126663402 82.30278854176191 Z"/><path stroke-width="1" d="M129.80374820394863 74.5 h22.164980897144737"/><path stroke-width="1" d="M129.80374820394863 78.5 h14.104987843637558"/><path fill="#fbf8f0" d="M122.06478371930945 59.13144669249929 L162.82325961001894 58.66474552312658 L162.49893120801593 70.66986577878903 L121.73236752783487 70.42116959634254 Z"/><path stroke-width="1" d="M126.58855616012639 63.0 h22.307363863728327"/><path stroke-width="1" d="M126.58855616012639 67.0 h14.195595186008934"/><path fill="#fbf8f0" d="M131.93416750098703 48.30042597119429 L174.67175601655993 47.79547396985441 L173.92758397887957 59.36268563834796 L131.58705743421424 59.88757269103994 Z"/><path stroke-width="1" d="M136.32222549606445 51.5 h23.867884432227065"/><path stroke-width="1" d="M136.32222549606445 55.5 h15.18865372959904"/><path fill="#fbf8f0" d="M125.55833219118166 35.612271957769465 L165.7637078608854 36.30357488859154 L165.1098965349814 47.431051515339576 L124.38135465731595 46.81077243006712 Z"/><path stroke-width="1" d="M129.97886757528417 40.0 h22.544728629058444"/><path stroke-width="1" d="M129.97886757528417 44.0 h14.346645491219006"/><path fill="#fbf8f0" d="M133.7786252642804 24.982819379250536 L178.9247854883624 24.045706700654446 L179.39568255436856 36.668559553427336 L133.8175536516443 35.9085373217088 Z"/><path stroke-width="1" d="M139.57250730948405 28.5 h24.760706178584595"/><path stroke-width="1" d="M139.57250730948405 32.5 h15.756813022735647"/><g transform="translate(15 0)"><path d="M157.08224019910642 24.5 V7.5"/><path fill="#ffe27a" d="M157.08224019910642 7.5 l13 4 l-13 5"/></g><path fill="#fbf8f0" d="M142.57250730948405 23.5 q-1 -9 8 -10 q9 0 9 8 q0 4 -4 5 z"/><path d="M159.57250730948405 17.5 l6 2 l-6 2"/><circle cx="155.57250730948405" cy="15.5" r=".9" fill="#1b1b1b"/><path d="M144.57250730948405 23.5 l-1 4 M150.57250730948405 23.5 l0 4"/><path fill="#fbf8f0" d="M40 36 L40 14 L66 14 L66 36 Z"/><path d="M33 37 Q53 41 73 37"/><path d="M40 29 h26" stroke-width="3"/><circle cx="53" cy="50" r="10" fill="#fbf8f0"/><circle cx="49.5" cy="48" r="1.2" fill="#1b1b1b"/><circle cx="57.5" cy="48" r="1.2" fill="#1b1b1b"/><path d="M48 54 Q53 58 58 53"/><path d="M53 60 L53 100"/><path d="M53 68 Q75 62 106 48"/><path d="M53 70 Q44 84 46 98"/><path d="M53 100 Q50 116 42 131 l-7 0"/><path d="M53 100 Q58 116 64 131 l7 0"/><path stroke-width="1" d="M53 72 l5 -3"/><path stroke-width="1" d="M53 77 l5 -3"/><path stroke-width="1" d="M53 82 l5 -3"/><path stroke-width="1" d="M53 87 l5 -3"/><path stroke-width="1" d="M53 92 l5 -3"/><path stroke-width="1" d="M53 97 l5 -3"/><path stroke-width="1.2" stroke-dasharray="1 4" d="M66 44 Q92 20 118 18"/><path d="M106 48 l5 -3 M106 48 l5 0 M106 48 l4 3" stroke-width="1.4"/><circle cx="22" cy="26" r="7" fill="none"/><path stroke-width="1.2" d="M22 26 m9.0 0.0 l4.0 0.0"/><path stroke-width="1.2" d="M22 26 m6.4 6.4 l2.8 2.8"/><path stroke-width="1.2" d="M22 26 m0.0 9.0 l0.0 4.0"/><path stroke-width="1.2" d="M22 26 m-6.4 6.4 l-2.8 2.8"/><path stroke-width="1.2" d="M22 26 m-9.0 0.0 l-4.0 0.0"/><path stroke-width="1.2" d="M22 26 m-6.4 -6.4 l-2.8 -2.8"/><path stroke-width="1.2" d="M22 26 m-0.0 -9.0 l-0.0 -4.0"/><path stroke-width="1.2" d="M22 26 m6.3 -6.4 l2.8 -2.8"/></svg>
+  <p class="verse">The stack got tall, the bird got bold,<br>and still the summary was told.</p>
+  <div class="foot">Findings · Fixes · Footnotes</div>
+</div>
+<figcaption><b>Pen and ink whimsy</b>Black ink on cream paper, wobbly line drawings, a deadpan italic serif title and one pencil-yellow highlight. Silverstein, not storybook: no rounded blobs or primary colors, and the drawing stays in a margin or a cover so the body stays plain. The wobble is one inline SVG filter. Ink on paper is above 15:1.</figcaption>
+</figure>
+
+<figure class="pair">
+<div class="variants">
+<div class="variant">
+<div class="card mini">
+  <div class="top"><span>Brief 04</span><span>Dec 2026</span></div>
+  <svg class="dial" viewBox="0 0 100 100" fill="none" stroke="#2b2a27" stroke-width=".7" aria-hidden="true"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="1.6" fill="#2b2a27" stroke="none"/><path d="M21.01 78.99 L17.47 82.53"/><path d="M12.76 71.50 L10.16 73.00"/><path d="M8.47 61.13 L5.57 61.91"/><path d="M9.00 50.00 L4.00 50.00"/><path d="M8.47 38.87 L5.57 38.09"/><path d="M12.76 28.50 L10.16 27.00"/><path d="M21.01 21.01 L17.47 17.47"/><path d="M28.50 12.76 L27.00 10.16"/><path d="M38.87 8.47 L38.09 5.57"/><path d="M50.00 9.00 L50.00 4.00"/><path d="M61.13 8.47 L61.91 5.57"/><path d="M71.50 12.76 L73.00 10.16"/><path d="M78.99 21.01 L82.53 17.47"/><path d="M87.24 28.50 L89.84 27.00"/><path d="M91.53 38.87 L94.43 38.09"/><path d="M91.00 50.00 L96.00 50.00"/><path d="M91.53 61.13 L94.43 61.91"/><path d="M87.24 71.50 L89.84 73.00"/><path d="M78.99 78.99 L82.53 82.53"/><path d="M50 50 L72.98 30.72" stroke-width="1"/><circle cx="72.98" cy="30.72" r="3.2" fill="#c8552b" stroke="none"/></svg>
+  <h2>Notes on a smaller roadmap</h2>
+  <dl><dt>Scope</dt><dd>Three items</dd><dt>Owner</dt><dd>Platform</dd><dt>Status</dt><dd><i></i>On track</dd></dl>
+</div>
+<div class="vlabel">Warm oat</div>
+</div>
+<div class="variant">
+<div class="card mini cool">
+  <div class="top"><span>Brief 05</span><span>Dec 2026</span></div>
+  <svg class="dial" viewBox="0 0 100 100" fill="none" stroke="#33363a" stroke-width=".7" aria-hidden="true"><circle cx="50" cy="50" r="30"/><circle cx="50" cy="50" r="1.6" fill="#33363a" stroke="none"/><path d="M21.01 78.99 L17.47 82.53"/><path d="M12.76 71.50 L10.16 73.00"/><path d="M8.47 61.13 L5.57 61.91"/><path d="M9.00 50.00 L4.00 50.00"/><path d="M8.47 38.87 L5.57 38.09"/><path d="M12.76 28.50 L10.16 27.00"/><path d="M21.01 21.01 L17.47 17.47"/><path d="M28.50 12.76 L27.00 10.16"/><path d="M38.87 8.47 L38.09 5.57"/><path d="M50.00 9.00 L50.00 4.00"/><path d="M61.13 8.47 L61.91 5.57"/><path d="M71.50 12.76 L73.00 10.16"/><path d="M78.99 21.01 L82.53 17.47"/><path d="M87.24 28.50 L89.84 27.00"/><path d="M91.53 38.87 L94.43 38.09"/><path d="M91.00 50.00 L96.00 50.00"/><path d="M91.53 61.13 L94.43 61.91"/><path d="M87.24 71.50 L89.84 73.00"/><path d="M78.99 78.99 L82.53 82.53"/><path d="M50 50 L72.98 30.72" stroke-width="1"/><circle cx="72.98" cy="30.72" r="3.2" fill="#c8552b" stroke="none"/></svg>
+  <h2>Notes on a quieter inbox</h2>
+  <dl><dt>Scope</dt><dd>Two inboxes</dd><dt>Owner</dt><dd>Support</dd><dt>Status</dt><dd><i></i>Next week</dd></dl>
+</div>
+<div class="vlabel">Cool white (Cloud Dancer)</div>
+</div>
+</div>
+<figcaption><b>Minimalism: warm oat and cool white variants</b>Rams, Muji and Japandi in one template: a Braun-style dial, a light sans, a strict left edge, hairline rules and one terracotta dot as the only color. Warm oat pairs oat paper and charcoal ink with a narrow kraft band like a Muji notebook spine. Cool white uses Pantone Cloud Dancer, graphite ink and a 1px left rule. The two variants share one layout and differ only in tokens. Terracotta is a fill only, since as text it is under 4.5:1 on both papers. Sources disagree on the Cloud Dancer hex (#F0EEE9 vs #F0ECE5), and either works.</figcaption>
+</figure>
+</div>
+
+<p class="note">Real-world reference searches that work well: Shel Silverstein's own pen-and-ink books (Where the Sidewalk Ends, A Light in the Attic) and Quentin Blake's loose line work for the pen-and-ink style, Josef Müller-Brockmann's Beethoven poster for the single-focal-point poster, Felix Pfäffli's Südpol poster (Cooper Hewitt) for two-color riso, for minimalism Dieter Rams' ten principles of good design with Braun and Vitsoe product shots, plus Kenya Hara's Muji art direction and his book Designing Design. For the cool variant, Pantone's own 2026 Cloud Dancer palettes page.</p>
+</div>
+</body>
+</html>

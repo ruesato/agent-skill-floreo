@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="floreo:type" content="session-close"><meta name="floreo:created" content="2026-12-12">
+<meta name="floreo:model" content="unspecified"><meta name="floreo:version" content="1">
+<title>Session Close — Template Directions Research — 2026-12-12</title>
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  color-scheme:light dark;
+  /* theme values that are not colours — resolved per theme below */
+  --cat-mix:65%;
+  --body-lh:1.7;
+  --f-h:Charter,'Bitstream Charter','Iowan Old Style',Georgia,'Times New Roman',serif;
+  --f-b:system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-m:ui-monospace,Menlo,Consolas,'Liberation Mono','Courier New',monospace;
+  --cb:light-dark(#fafaf9,#1c1917);
+  --cs:light-dark(#fff,#292524);
+  --cs2:light-dark(#f5f5f4,#211f1e);
+  --cbr:light-dark(#e7e5e4,#44403c);
+  --ct:light-dark(#1c1917,#fafaf9);
+  --cm:light-dark(#57534e,#d6d3d1);
+  --cq:light-dark(#736c66,#a8a29e);
+  --ca:#2563eb;
+  --cat:color-mix(in srgb,var(--ca) var(--cat-mix),var(--ct));
+  --cab:light-dark(#dbeafe,#082f3e);
+  --con:#fafaf9;
+  --cw-bg:light-dark(#fef3c7,#3d1a00);
+  --cw:#d97706;
+  --cg-bg:light-dark(#dcfce7,#052e16);
+  --cg:#16a34a;
+  --cr-bg:light-dark(#ffe4e6,#3f0d12);
+  --cc:light-dark(#1c1917,#0c0a09);
+  --cct:#f5f5f4;
+  --code-edge:light-dark(transparent,#44403c);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--cat-mix:45%;--body-lh:1.75}}
+:root:where([data-theme="dark"]){color-scheme:dark;--cat-mix:45%;--body-lh:1.75}
+:root:where([data-theme="light"]){color-scheme:light}
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
+:root{--t-xs:.75rem;--t-sm:.875rem;--t-md:1rem;--t-lg:1.125rem;--t-xl:1.25rem;--t-2xl:1.5rem;--t-3xl:2rem;--t-4xl:3rem}
+body{font-family:var(--f-b);background:var(--cb);color:var(--ct);line-height:var(--body-lh);padding:0 1rem}
+.pg{max-width:860px;margin:0 auto;padding:4rem 0 8rem}
+h1,h2{font-family:var(--f-h);line-height:1.2;color:var(--ct);text-wrap:balance}
+h3,h4{font-family:var(--f-b);line-height:1.3;color:var(--ct);text-wrap:balance}
+h1{font-size:clamp(2rem,1.5rem + 2vw,2.75rem);font-weight:400;letter-spacing:-.02em;margin-bottom:.5rem}
+h2{font-size:1.625rem;font-weight:400;margin-bottom:1rem;padding-bottom:.4rem;border-bottom:1px solid var(--cbr)}
+h3{font-size:1.25rem;font-weight:600;margin-bottom:.4rem}
+p{margin-bottom:1rem;color:var(--cm);text-wrap:pretty}
+p,ul,ol,.sub,dl{max-width:68ch}
+.sc{margin-bottom:clamp(3rem,2rem + 3vw,4.5rem)}
+:not(h2)+h3{margin-top:2rem}
+.hd{padding-bottom:2rem;margin-bottom:3rem;border-bottom:2px solid var(--cbr)}
+.fn{border-top:1px solid var(--cbr);padding-top:1.5rem;font-size:.8rem;color:var(--cq);font-family:var(--f-m)}
+.ey{font-family:var(--f-m);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cat);margin-bottom:.75rem}
+.sub{font-size:1.25rem;line-height:1.5;color:var(--cm)}
+.note,.warn,.tip{padding:1rem 1.25rem;border-radius:8px;margin:1.25rem 0;font-size:.95rem;color:var(--ct)}
+.note{background:var(--cab)}
+.warn{background:var(--cw-bg)}
+.tip{background:var(--cg-bg)}
+.tw{overflow-x:auto;margin:1.5rem 0;border:1px solid var(--cbr);border-radius:8px}
+.tbl{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--cs);font-variant-numeric:tabular-nums}
+.tbl thead{background:var(--cs2)}
+.tbl th{text-align:left;padding:.6rem 1rem;font-family:var(--f-m);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cm);border-bottom:1px solid var(--cbr)}
+.tbl td{padding:.6rem 1rem;border-bottom:1px solid var(--cs2);color:var(--cm);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:1.5rem 0}
+.card{background:var(--cs);border:1px solid var(--cbr);border-radius:8px;padding:1.25rem}
+.code{background:var(--cc);color:var(--cct);padding:1.25rem;border:1px solid var(--code-edge);border-radius:8px;font-family:var(--f-m);font-size:.85rem;line-height:1.6;font-variant-ligatures:none;overflow-x:auto;margin:1.5rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.fig{margin:2rem 0}
+.fig svg{display:block;max-width:100%;height:auto}
+figcaption{font-size:.85rem;color:var(--cq);margin-top:.75rem;max-width:68ch}
+a{color:var(--cat);text-decoration:none;transition:color .15s ease-out}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--ca);outline-offset:2px;border-radius:2px}
+ul,ol{padding-left:1.5rem;margin-bottom:1rem;color:var(--cm)}
+li{margin-bottom:.25rem}
+strong{color:var(--ct)}
+.ic{background:var(--cs2);padding:.1rem .3rem;border-radius:3px;font-family:var(--f-m);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{:root{color-scheme:light!important;--cat-mix:65%!important;--body-lh:1.7!important}.toc,.ri-toc,.ri-search,.ri-export,.ri-theme{display:none}.pg{max-width:100%}main{display:block}h2{page-break-after:avoid}.sc{page-break-inside:avoid}a[href]{color:inherit;text-decoration:none}}
+.stats{display:flex;gap:1.25rem 2.5rem;flex-wrap:wrap;margin:1.75rem 0 2rem}
+.stat{min-width:0}
+.sn{display:block;font-family:var(--f-h);font-size:2.25rem;font-weight:400;color:var(--ct);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.key .sn{color:var(--cat)}
+.sl{display:block;font-family:var(--f-m);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cq);margin-top:.4rem}
+.kv{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem 0;font-size:.9rem;margin:1.25rem 0;max-width:68ch}
+.kv dt{color:var(--cq);font-family:var(--f-m);font-size:.85rem}
+.kv dd{color:var(--cm);padding-bottom:.75rem}
+.kv dd:last-child{padding-bottom:0}
+.toc{margin:0 0 2.5rem}
+.toch{font-family:var(--f-m);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cq);margin-bottom:.5rem}
+.tocl{padding-left:1.25rem;margin:0}
+.tocl li{margin-bottom:.2rem}
+.tocl a{color:var(--cm);font-size:.9rem;text-decoration:none;display:block;padding:.15rem .25rem;border-radius:3px}
+.tocl a:hover,.tocl a.active{color:var(--cat);background:var(--cab)}
+@media(min-width:1100px){.pg{max-width:1080px}main{display:grid;grid-template-columns:1fr 220px;gap:0 3rem;align-items:start}.toc{grid-column:2;grid-row:1/999;position:sticky;top:2rem;margin:0;display:block}.sc{grid-column:1}}
+@media print{main{display:block}.toc{display:none}}
+</style>
+</head><body>
+<div class="pg">
+<header class="hd">
+<p class="ey">Session-Close Summary · 2026-12-12</p>
+<h1>Template Directions Research and Mood Boards</h1>
+<p class="sub">Researched current design trends, sketched candidate Floreo styles on two mood boards, and chose Risograph and Whimsy to build first.</p>
+</header>
+<main>
+<nav class="toc" aria-label="Contents"><p class="toch">Contents</p><ol id="toc-list" class="tocl"></ol></nav>
+
+<section class="sc" data-floreo-id="session-objective">
+<h2>Session Objective</h2>
+<p>Floreo has default, Swiss and Bauhaus styles. This session looked for what to add next: research what is trending on social platforms, the web and YouTube, narrow it to styles that suit a reading document, sketch them, and pick the first two to build. It stopped before any template was built, so the user can merge the separate custom-template research first.</p>
+</section>
+
+<section class="sc" data-floreo-id="work-completed">
+<h2>Work Completed</h2>
+<div class="stats">
+<div class="stat key"><span class="sn">6</span><span class="sl">Templates shortlisted</span></div>
+<div class="stat"><span class="sn">2</span><span class="sl">To build first</span></div>
+<div class="stat"><span class="sn">2</span><span class="sl">Mood boards</span></div>
+</div>
+<ul>
+<li><strong>Research document.</strong> <code class="ic">docs/template-directions-research-2026-12-12.md</code> is a Floreo Markdown draft with the method and its limits, trend findings by source, every candidate and its decision, design tokens and contrast math per style, tensions with PRODUCT.md, the build plan with an acceptance checklist, open questions and reference searches. Render it with <code class="ic">/floreo</code> when it is ready for readers.</li>
+<li><strong>Mood boards.</strong> <code class="ic">docs/research/template-directions-2026-12-12/</code> holds <code class="ic">board.html</code> and <code class="ic">board.png</code> (Risograph, Poster, Oversized type, Pen and ink, Minimalism in warm oat and cool white), <code class="ic">late2026.html</code> and <code class="ic">late2026.png</code> (Spec sheet and Tinted glass, each as a cover and an inner page), and <code class="ic">ink.png</code>. They are original sketches, not third-party images.</li>
+<li><strong>Lineup settled.</strong> Risograph, Whimsy, Poster one-pager, Oversized type, Minimalism and Spec sheet, with Tinted glass as a variant only.</li>
+<li><strong>Custom-template assessment started.</strong> A child session wrote an assessment of user-made templates. It lives on the remote branch <code class="ic">claude/assessment-custom-templates-17969880445255</code> and was not reviewed or merged here.</li>
+</ul>
+<h3>Verification</h3>
+<dl class="kv">
+<dt>Boards</dt>
+<dd>Rendered with Chromium at 2x and checked by eye. Three layout bugs were found and fixed along the way: container-query units resolving against the viewport, a clipped provenance strip on the Spec sheet cover, and a hairline step in the Minimalism definition list.</dd>
+<dt>Contrast</dt>
+<dd>Ratios quoted in the research document were computed by hand from the hex values. A first-choice clay for margin notes measured about 3.5:1 and was darkened to about 5.7:1.</dd>
+<dt>Not tested</dt>
+<dd>Safari and Firefox rendering of the SVG filters, small-screen layout of the boards, and print behavior of blend modes.</dd>
+</dl>
+</section>
+
+<section class="sc" data-floreo-id="issues-updated">
+<h2>Issues Updated</h2>
+<p>None. The <code class="ic">bd</code> command is not installed in this cloud session, so no issue was claimed, created or closed and <code class="ic">bd dolt push</code> could not run. The follow-up work is written up in the research document's build plan so it can be filed once <code class="ic">bd</code> is available.</p>
+</section>
+
+<section class="sc" data-floreo-id="key-decisions">
+<h2>Key Decisions</h2>
+<ul>
+<li><strong>Build Risograph and Whimsy first.</strong> Swiss and Bauhaus already cover the geometric and grid-driven ground, so the first new styles are the two that look least like them and most like a different kind of document.</li>
+<li><strong>Whimsigoth became Whimsy.</strong> The dark mystical look was too far from a readable document. The brief became Shel Silverstein, not Llama Llama: black ink on cream, loose line drawings, a deadpan serif, professional and classic but whimsical.</li>
+<li><strong>Cloud Dancer folded into Minimalism</strong> as the cool white variant, since both were quiet neutrals. Pantone named Aqua Splash its 2027 color on Dec 1, so the variant should be called cool white.</li>
+<li><strong>Spec sheet replaced Technical Mono</strong> as the late-2026 direction. It carries the structure and monospace angle and adds a proof-of-process strip that fits agent-written documents.</li>
+<li><strong>Tinted glass is a variant, not a template.</strong> It conflicts with the anti-gradient and anti-SaaS principles and dates fast, so it should ship as panel tokens on top of another style if at all.</li>
+<li><strong>Whimsy ships fixed doodles.</strong> An agent cannot draw well on demand, so the template should carry a small library of inline SVG drawings and place them, instead of generating art.</li>
+<li><strong>Boards use original sketches.</strong> Third-party image hosts were blocked by the network policy, and the policy was not worked around.</li>
+</ul>
+</section>
+
+<section class="sc" data-floreo-id="blockers-open-questions">
+<h2>Blockers &amp; Open Questions</h2>
+<div class="warn"><strong>Warning:</strong> this branch is 19 commits behind <code class="ic">origin/main</code>, and main has since stopped tracking the beads files. Nothing was merged or rebased here. The new files are additions only, so they do not conflict, but the baseline templates and SKILL.md on this branch are older than main's.</div>
+<ul>
+<li><strong>Custom-template research is unmerged.</strong> It may change where templates live and how they are registered. Read it before building anything.</li>
+<li><strong>Rename the cool variant?</strong> The board still carries the label "Cloud Dancer". The recommendation is to rename it to cool white. Not yet decided.</li>
+<li><strong>Provenance strip scope.</strong> Should the sources, drafted-by, reviewed-by and checks strip become a component in every template, not only Spec sheet?</li>
+<li><strong>Risograph and dark mode.</strong> Invert to a dark stock with the same inks, or keep paper only? Print behavior of <code class="ic">mix-blend-mode</code> is untested.</li>
+<li><strong>Whimsy doodle library.</strong> How many drawings, and which document types get which?</li>
+<li><strong>Working name.</strong> The user's word is Whimsy and the board says Pen and ink whimsy. Confirm which name the template id uses.</li>
+</ul>
+</section>
+
+<section class="sc" data-floreo-id="next-session-kickoff">
+<h2>Next Session Kickoff</h2>
+<p>Start by bringing this branch up to date and reading the custom-template assessment, then decide whether it changes how Risograph and Whimsy are defined. A suggested order:</p>
+<pre class="code"><code>git fetch origin
+git merge origin/main
+git merge origin/claude/assessment-custom-templates-17969880445255
+scripts/check-floreo.sh docs/baseline/
+scripts/scan-skills.sh</code></pre>
+<p>Then open <code class="ic">docs/template-directions-research-2026-12-12.md</code>, answer the open questions, and build <code class="ic">riso-baseline</code> and <code class="ic">whimsy-baseline</code> against the acceptance checklist in its Build plan section. The mood boards in <code class="ic">docs/research/template-directions-2026-12-12/</code> are the visual starting point.</p>
+</section>
+
+</main>
+<footer class="fn">
+floreo · session-close · template directions research · 2026-12-12 · branch claude/nice-bardeen-yw6zl2
+</footer>
+</div>
+<script type="application/floreo" id="content-plan">
+DOCUMENT: Session Close — Template Directions Research — 2026-12-12
+AUDIENCE: Next agent or human resuming this work
+PURPOSE: Transfer context so work can resume without re-discovery
+ACCENT: #2563eb
+
+SECTIONS:
+1. Session Objective — prose
+2. Work Completed — list (stat block: 6 templates shortlisted, 2 to build first, 2 mood boards; verification as pairs)
+3. Issues Updated — prose (bd not installed; no issues updated)
+4. Key Decisions — list
+5. Blockers & Open Questions — list
+6. Next Session Kickoff — prose + code
+
+VISUAL ELEMENTS:
+- stat block: templates shortlisted, to build first, mood boards
+
+INTERACTIVE:
+- toc (6 sections)
+
+CALLOUTS:
+- WARN: branch is 19 commits behind origin/main; nothing merged or rebased
+</script>
+<script>
+(function(){
+  const list=document.getElementById('toc-list');
+  if(!list)return;
+  document.querySelectorAll('main h2').forEach((h,i)=>{
+    if(!h.id)h.id='s'+i;
+    const li=document.createElement('li');
+    li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';
+    list.appendChild(li);
+  });
+  const first=list.querySelector('a');if(first){first.classList.add('active');first.setAttribute('aria-current','true')}
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      const a=list.querySelector('a[href="#'+e.target.id+'"]');
+      if(!a||!e.isIntersecting)return;
+      list.querySelectorAll('a.active').forEach(x=>{x.classList.remove('active');x.removeAttribute('aria-current')});
+      a.classList.add('active');a.setAttribute('aria-current','true');
+    });
+  },{rootMargin:'-10% 0px -75% 0px'});
+  document.querySelectorAll('main h2').forEach(h=>obs.observe(h));
+})();
+</script>
+</body></html>
