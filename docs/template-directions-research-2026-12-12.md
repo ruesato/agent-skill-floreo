@@ -146,8 +146,8 @@ Terracotta on oat is about 3.6:1 (computed), so it never carries text. Sources d
 
 ## Build plan
 
-1. **Merge the custom-template research first.** A separate session assessed the effort and blast radius of letting users add their own templates. Its report lives on the remote branch `claude/assessment-custom-templates-17969880445255` as `docs/assessment-custom-templates-2026-12-11.md`. It was not reviewed in this session. It may change where templates live and how they are registered, so read it before building.
-2. **Build Risograph and Whimsy** following the existing naming pattern, likely `docs/baseline/riso-baseline.html` and `docs/baseline/whimsy-baseline.html`, and wire them into skill selection, quick reference, README and changelog the way Swiss and Bauhaus are.
+1. **Read the custom-template assessment first.** A separate session assessed the effort and blast radius of letting users add their own templates. It has since been squash-merged to `main` (PR 14) as `docs/assessment-custom-templates-2026-12-11.md`, so this branch needs `origin/main` merged in to see it. Its main findings: the repo has no style-selection mechanism yet (the baselines are applied by a hint in a draft, not by `SKILL.md`), and it recommends a staged Markdown style file, with five questions that block its first step.
+2. **Build Risograph and Whimsy.** An earlier version of this plan assumed they would be registered in skill selection the way Swiss and Bauhaus are. The assessment found no such mechanism, so the build path is an open decision: one-off baselines like Swiss (likely `docs/baseline/riso-baseline.html` and `docs/baseline/whimsy-baseline.html`), or styles in the assessment's proposed Step 0 format. Both of these styles are ornamental, so they would need its experimental CSS block.
 3. **Then, in order of value:** Minimalism, Spec sheet (and extract the provenance strip as a shared component), Poster, Oversized type, then the glass variant.
 
 Acceptance checklist for each template:
