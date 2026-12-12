@@ -269,12 +269,6 @@ check_file() {
     nclose=$(count_matches '/\* /floreo:style \*/' "$content")
     if [ "$nopen" -ne 1 ] || [ "$nclose" -ne 1 ]; then
       echo "  ERROR  floreo:style meta present but style region markers are missing or duplicated ($nopen open, $nclose close)"; ferr=1
-    else
-      local region
-      region=$(sed -n '/\/\* floreo:style \*\//,/\/\* \/floreo:style \*\//p' <<<"$content")
-      if grep -qE '@import|url\([[:space:]]*["'\'']?[^d"'\'')[:space:]]' <<<"$region" 2>/dev/null; then
-        echo "  ERROR  style region contains @import or a url() that is not a data: URI"; ferr=1
-      fi
     fi
     if ! grep -qE '@media[[:space:]]*print' <<<"$content" 2>/dev/null; then
       echo "  ERROR  styled document has no @media print block"; ferr=1

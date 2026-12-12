@@ -20,10 +20,28 @@ done
 for f in scripts/fixtures/styles/bad*.md; do
   [ -f "$f" ] && expect fail "style fails: $f" python3 -I scripts/check-floreo-style.py "$f"
 done
-for f in scripts/fixtures/docs/good*.html; do
-  [ -f "$f" ] && expect pass "document passes: $f" bash scripts/check-floreo.sh "$f"
+# Render the kitchen-sink sample in every real style and in the plain default,
+# then break copies of one styled document in known ways.
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+render() { python3 -I scripts/render-style-sample.py "$@" >/dev/null; }
+render --plain "$tmp/plain.html"
+expect pass "plain sample passes" bash scripts/check-floreo.sh "$tmp/plain.html"
+for f in .floreo/styles/*.md; do
+  [ -f "$f" ] || continue
+  n=$(basename "$f" .md)
+  render "$f" "$tmp/$n.html"
+  expect pass "styled sample passes: $n" bash scripts/check-floreo.sh "$tmp/$n.html"
+  expect pass "styled sample passes with a brand accent: $n" bash -c "python3 -I scripts/render-style-sample.py $f $tmp/$n-brand.html --accent '#0f766e' >/dev/null && bash scripts/check-floreo.sh $tmp/$n-brand.html"
+  last="$n"
 done
-for f in scripts/fixtures/docs/bad*.html; do
-  [ -f "$f" ] && expect fail "document fails: $f" bash scripts/check-floreo.sh "$f"
-done
+if [ -n "${last:-}" ]; then
+  src="$tmp/$last.html"
+  sed 's#/\* floreo:style \*/##' "$src" >"$tmp/bad-no-open-marker.html"
+  sed 's#/\* floreo:style \*/#/* floreo:style */@import url(https://example.com/x.css);#' "$src" >"$tmp/bad-import.html"
+  sed 's#--ct:light-dark([^)]*)#--ct:light-dark(\#bbbbbb,\#555555)#' "$src" >"$tmp/bad-contrast.html"
+  sed 's#<meta name="floreo:style"[^>]*>##' "$src" >"$tmp/bad-no-meta-still-marked.html"
+  for b in no-open-marker import contrast; do
+    expect fail "styled document fails: $b" bash scripts/check-floreo.sh "$tmp/bad-$b.html"
+  done
+fi
 exit $fail

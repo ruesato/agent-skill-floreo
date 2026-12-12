@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="floreo:type" content="report">
+<meta name="floreo:created" content="2026-12-12">
+<meta name="floreo:model" content="unspecified">
+<meta name="floreo:version" content="1">
+<!--STYLE_META-->
+<title>Harbor Lights Quarterly Review</title>
+<style>
+/*BASE_CSS*/
+/*STYLE_REGION*/
+/*ACCENT*/
+.kv{display:grid;gap:.15rem;margin:1rem 0}.kv dt{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--cq)}.kv dd{margin:0 0 .6rem;color:var(--ct)}
+.stat{display:flex;gap:2rem;flex-wrap:wrap;margin:1.5rem 0}.stat b{display:block;font-size:2rem;color:var(--ct);font-weight:600}.stat span{font-size:.85rem;color:var(--cq)}
+</style>
+</head><body>
+<div class="pg">
+  <header class="hd">
+    <p class="ey">Quarterly Review · 2026-12-12</p>
+    <h1>Harbor Lights Quarterly Review</h1>
+    <p class="sub">What shipped, what slipped, and what the fourth quarter taught the team about small boats and big plans.</p>
+  </header>
+  <main>
+    <section class="sc" data-floreo-id="summary">
+      <h2>Summary</h2>
+      <p>The ferry schedule held for eleven of thirteen weeks. The two misses came from <strong>fog delays in October</strong>, not from staffing, and both were recovered inside the same day.</p>
+      <dl class="kv"><dt>Owner</dt><dd>Harbor operations</dd><dt>Status</dt><dd>On track for the January review</dd></dl>
+      <div class="stat"><div><b>11/13</b><span>weeks on schedule</span></div><div><b>94%</b><span>riders on time</span></div><div><b>2</b><span>fog delays</span></div></div>
+      <div class="note"><strong>Note:</strong> figures cover the main line only; the island shuttle is reported separately.</div>
+    </section>
+    <section class="sc" data-floreo-id="findings">
+      <h2>Findings</h2>
+      <h3>Schedule reliability</h3>
+      <p>Most delays traced to the morning fog window. A later first sailing removes the worst of it, at the cost of two commuter connections.</p>
+      <ul><li>Fog accounted for both missed weeks</li><li>Crew absence caused no missed sailings</li><li>Fuel stops added four minutes on average</li></ul>
+      <div class="warn"><strong>Warning:</strong> the later first sailing breaks the 6:10 bus connection.</div>
+      <div class="tip"><strong>Tip:</strong> posting the fog threshold on the dock board cut rider complaints in half.</div>
+      <div class="tw"><table class="tbl"><thead><tr><th>Route</th><th>Sailings</th><th>On time</th></tr></thead><tbody>
+        <tr><td>Main line</td><td>412</td><td>94%</td></tr>
+        <tr><td>Island shuttle</td><td>208</td><td>91%</td></tr>
+        <tr><td>Night ferry</td><td>96</td><td>97%</td></tr></tbody></table></div>
+      <div class="grid"><div class="card"><h3>Main line</h3><p>Steady, with two fog weeks.</p></div><div class="card"><h3>Island shuttle</h3><p>Tide-dependent, mostly reliable.</p></div></div>
+      <figure class="fig"><svg role="img" aria-labelledby="t1 d1" viewBox="0 0 320 120" width="320" height="120"><title id="t1">On-time rate by route</title><desc id="d1">Three bars: main line 94 percent, island shuttle 91 percent, night ferry 97 percent.</desc><rect x="10" y="20" width="282" height="22" fill="var(--ca)"/><rect x="10" y="52" width="273" height="22" fill="var(--ct)"/><rect x="10" y="84" width="291" height="22" fill="var(--ca)"/></svg><figcaption>On-time rate by route, last quarter.</figcaption></figure>
+      <pre class="code">sailings --route main --quarter 4
+on_time: 94%   delayed: 6%</pre>
+      <p>Details live in the <a href="#summary">summary</a> and the <span class="ic">sailings</span> export.</p>
+    </section>
+  </main>
+  <footer class="fn">Source: harbor operations log · compiled 2026-12-12</footer>
+</div>
+<script type="application/floreo" id="content-plan">
+TYPE: report
+TITLE: Harbor Lights Quarterly Review
+<!--STYLE_PLAN-->
+SECTIONS: summary, findings
+</script>
+</body></html>

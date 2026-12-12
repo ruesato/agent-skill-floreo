@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+"""Render the kitchen-sink sample in a style, the way the skill's loader does.
+
+  scripts/render-style-sample.py .floreo/styles/riso.md out.html [--accent '#hex']
+  scripts/render-style-sample.py --plain out.html
+
+Applies the same steps as the Styles section of skills/floreo/SKILL.md:
+base block, style region, resolved accent, floreo:style meta and STYLE line.
+It exists to test styles and the checker, not to replace the loader.
+"""
+import importlib.util
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+spec = importlib.util.spec_from_file_location("cfs", HERE / "check-floreo-style.py")
+cfs = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cfs)
+
+
+def main(argv):
+    args = argv[1:]
+    accent = None
+    if "--accent" in args:
+        i = args.index("--accent")
+        accent = args[i + 1]
+        del args[i:i + 2]
+    plain = "--plain" in args
+    if plain:
+        args.remove("--plain")
+    if (plain and len(args) != 1) or (not plain and len(args) != 2):
+        print(__doc__)
+        return 2
+    tpl = (HERE / "fixtures" / "kitchen-sink.template.html").read_text(encoding="utf-8")
+    base = cfs.base_css()
+    region = meta = plan = acc = ""
+    if not plain:
+        style_path = Path(args[0])
+        fm, body, err = cfs.parse_style(style_path.read_text(encoding="utf-8"))
+        if err:
+            print(err)
+            return 1
+        fs = cfs.fences(body)
+        tok = next(c for info, c in fs if info == "")
+        ext = next((c for info, c in fs if info == "extra"), "")
+        region = "/* floreo:style */\n" + tok + ("\n" + ext if ext else "") + "\n/* /floreo:style */"
+        name = fm["name"]
+        meta = f'<meta name="floreo:style" content="{name}">'
+        plan = f"STYLE: {name}"
+        policy = fm.get("accent-policy", "brand")
+        style_ca = re.search(r"--ca:\s*(#[0-9a-fA-F]{3,8})", tok)
+        final = accent if (accent and policy == "brand") else (style_ca.group(1) if style_ca else accent)
+        if final:
+            acc = f":root{{--ca:{final}}}"
+    out = (tpl.replace("<!--STYLE_META-->", meta).replace("/*BASE_CSS*/", base)
+              .replace("/*STYLE_REGION*/", region).replace("/*ACCENT*/", acc)
+              .replace("<!--STYLE_PLAN-->", plan))
+    Path(args[-1]).write_text(out, encoding="utf-8")
+    print(f"wrote {args[-1]} ({len(out.encode())} B)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

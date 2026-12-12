@@ -370,6 +370,10 @@ def check_doc(path):
     css = "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", html, re.S))
     if not css:
         return ["no <style> block"], []
+    m = re.search(r"/\* floreo:style \*/(.*?)/\* /floreo:style \*/", css, re.S)
+    if m:
+        for prob in unsafe_css(m.group(1)):
+            errors.append(f"style region: {prob}")
     for o in contrast_report(css)[0]:
         errors.append(o)
     return errors, warns
