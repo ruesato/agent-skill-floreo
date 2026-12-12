@@ -171,7 +171,11 @@ These come from the product owner after reading the custom-template assessment, 
 - **Location (Q4).** Not answered. It does not block Step 0, and the default stands: project-only, in `.floreo/styles/`. An earlier version of this log misread a "yes" as an answer to it.
 - **First styles.** Risograph and Whimsy are the Step 0 test styles, in place of Minimalism. Minimalism moves to later. Both chosen styles are ornamental, so the test corpus has no token-only case.
 - **Polish pass (Q8).** Skip Phase 3 (`/impeccable polish`) for styled documents. Documents without a style are polished as before. A per-style `polish: true` opt-in can be added later without breaking anything.
-- **Still open.** Nothing blocks Step 0 now. Q4 (user-level folder) can wait for Step 1.
+- **Q4 (location), settled on 2026-12-12.** Project only. Styles live in `.floreo/styles/`, and there is no user-level folder in contract 1. Cloud sessions have no home-folder files, plugin installs may be overwritten on update, and adding a user-level folder later is additive while removing one is not. To reuse a style across projects, copy or symlink the file into each project.
+- **Accent fallback, settled on 2026-12-12.** A brand color that fails the contrast limits for a style is replaced by the style's own accent, and the user is told.
+- **Swiss and Bauhaus, settled on 2026-12-12.** They stay standalone baseline pages outside the style system, because they are layouts with their own markup. A layout tier is not planned.
+- **Freeze timing, settled on 2026-12-12.** Contract 1 is frozen after the four styles have been used on a real document, not before.
+- **Still open.** Nothing blocks Step 1.
 
 ## Build status (Step 0)
 

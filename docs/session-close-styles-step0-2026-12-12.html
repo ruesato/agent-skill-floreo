@@ -112,7 +112,7 @@ strong{color:var(--ct)}
 <h2>Work Completed</h2>
 <div class="stats">
 <div class="stat key"><span class="sn">2</span><span class="sl">Styles built</span></div>
-<div class="stat"><span class="sn">12</span><span class="sl">Style tests passing</span></div>
+<div class="stat"><span class="sn">14</span><span class="sl">Style tests passing</span></div>
 <div class="stat"><span class="sn">4</span><span class="sl">Stages committed</span></div>
 </div>
 <ul>
@@ -126,7 +126,7 @@ strong{color:var(--ct)}
 <h3>Verification</h3>
 <dl class="kv">
 <dt>Style tests</dt>
-<dd><code class="ic">scripts/test-styles.sh</code>: 12 of 12 pass, including three broken styled documents that must fail and do.</dd>
+<dd><code class="ic">scripts/test-styles.sh</code>: 14 of 14 pass, including three broken styled documents that must fail and do.</dd>
 <dt>Security scan</dt>
 <dd><code class="ic">scripts/scan-skills.sh</code> passes on the pinned scanner (v2.13.9, installed outside the repo). The two accepted AE1 entries in <code class="ic">.skillspector-baseline.yaml</code> got new hashes and updated line numbers, and their reasons note that the earlier truncation experiment was not repeated.</dd>
 <dt>Rendering</dt>
@@ -151,16 +151,18 @@ strong{color:var(--ct)}
 <li><strong>Contrast checks run only on styled documents.</strong> Running them on every document would fail the existing baselines, which have known defects.</li>
 <li><strong>Style CSS may not contain <code class="ic">&lt;</code>.</strong> Inline SVG in data URIs is percent-encoded instead, which also blocks a <code class="ic">&lt;/style&gt;</code> breakout.</li>
 <li><strong>Whimsy ships two fixed drawings as CSS masks,</strong> so they follow the ink colour in both themes. The wobble filter from the sketch was dropped because a CSS-only style cannot add the SVG filter element it needs.</li>
+<li><strong>Styles are project-only (Q4).</strong> No user-level folder in contract 1. Copy or symlink a style into each project to reuse it.</li>
+<li><strong>A failing brand accent falls back to the style's own accent,</strong> and the user is told.</li>
+<li><strong>Swiss and Bauhaus stay standalone.</strong> They are layouts with their own markup, not palettes.</li>
+<li><strong>Contract 1 is frozen after real use,</strong> not before. Minimalism (two token-only styles) passed the exit test.</li>
 <li><strong>Riso uses a dark stock in dark mode</strong> with lightened inks, and drops the grain in print.</li>
 </ul>
 </section>
 
 <section class="sc" data-floreo-id="blockers-open-questions">
 <h2>Blockers &amp; Open Questions</h2>
-<div class="warn"><strong>Warning:</strong> a brand accent has to clear 4.5:1 for text on the accent fill and 3:1 against the page in both themes. That is a narrow band. A dark brown such as #7c2d12 fails on a dark page at 1.90:1. The loader should check the resolved accent and fall back to the style or document-type accent, which is not specified yet.</div>
+<div class="note"><strong>Note:</strong> a brand accent has to clear 4.5:1 for text on the accent fill and 3:1 against the page in both themes, a narrow band. The loader now falls back to the style's own accent when it fails.</div>
 <ul>
-<li><strong>Accent fallback is unspecified.</strong> What should Floreo do when the project brand colour fails the contrast rules inside a style?</li>
-<li><strong>Q4, user-level styles folder.</strong> Still unanswered. The project-only <code class="ic">.floreo/styles/</code> default stands, and this can wait for Step 1.</li>
 <li><strong>Grain in dark mode.</strong> Riso grain uses multiply, so it is invisible on the dark stock. Acceptable, or give dark mode its own grain?</li>
 <li><strong>Doodle library size</strong> for Whimsy and whether document types get their own.</li>
 <li><strong>Provenance strip</strong> as a shared component in every template.</li>
