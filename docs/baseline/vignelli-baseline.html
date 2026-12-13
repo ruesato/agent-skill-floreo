@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="floreo:type" content="vignelli-baseline">
+<meta name="floreo:created" content="2026-12-13">
+<meta name="floreo:model" content="claude-opus-5-5">
+<meta name="floreo:version" content="0">
+<title>Vignelli — Discipline, Appropriateness, Timelessness</title>
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* type — a classical serif paired with one grotesque.
+     the serif carries display and reading; helvetica carries the band, labels and data.
+     fallback order is a floreo choice: bodoni 72 ships with macOS, century is rarely installed. */
+  --f-d:"Bodoni 72","Bodoni Moda","Bodoni MT",Didot,"Century Schoolbook",Georgia,serif;
+  --f-b:"Century Schoolbook","New Century Schoolbook","TeX Gyre Schola","Century",Georgia,serif;
+  --f-s:"Helvetica Neue",Helvetica,"Inter",Arial,system-ui,sans-serif;
+  --f-m:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+  /* colour — black, white, one red. red is a fill, not a text tint.
+     every token is a light-dark() pair: light first, dark second. */
+  color-scheme:light dark;
+  --cb:light-dark(#fbfbfa,#111110);   /* paper */
+  --cs2:light-dark(#efefec,#1d1d1b);  /* panel */
+  --cbr:light-dark(#d6d6d1,#34342f);  /* hairline */
+  --ct:light-dark(#111111,#f2f2ef);   /* ink */
+  --cm:light-dark(#3d3d3a,#c9c9c4);   /* muted ink */
+  --cq:light-dark(#6b6b66,#96968f);   /* quiet ink */
+  --ca:light-dark(#d81e05,#ff4a2b);   /* the red */
+  --cat:light-dark(color-mix(in srgb,var(--ca) 65%,var(--ct)),color-mix(in srgb,var(--ca) 45%,var(--ct)));
+  --con:light-dark(#fbfbfa,#111110);  /* text on red */
+  --band:#000;                        /* the band is black in both themes */
+  --band-t:#fff;
+
+  /* scale — two sizes, after the canon's first rule: "one or two type sizes at the most".
+     one very large display size for the cover title; everything else is text size,
+     separated by family, weight, italic and space instead of size. */
+  --t-text:1.0625rem;--t-display:clamp(3.25rem,9vw,7.5rem);
+
+  /* spatial — 4px unit; the band height (≈133px) is a floreo choice: the nps history gives no band size */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:144px;
+  --gut:24px;--band-h:133px;--bar:8px;
+}
+:root[data-theme="light"]{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+
+html{background:var(--cb);color:var(--ct);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font:400 var(--t-text)/1.6 var(--f-b)}
+.pg{max-width:1200px;margin:0 auto;padding:0 var(--s7)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--ca)}
+a:hover{background:var(--ca);color:var(--con)}
+:focus-visible{outline:3px solid var(--ca);outline-offset:2px}
+.sans{font-family:var(--f-s)}
+
+/* ============== THE BAND ============== */
+.band{background:var(--band);color:var(--band-t);min-height:var(--band-h);border-bottom:1px solid var(--cbr)}
+.band .pg{min-height:var(--band-h);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:end;padding-bottom:var(--s4)}
+.band .mast{grid-column:1/9;font:700 var(--t-text)/1.3 var(--f-s)}
+.band .no{grid-column:9/13;justify-self:end;font:400 var(--t-text)/1.3 var(--f-s);text-align:right}
+
+/* ============== COVER ============== */
+.hd{padding:var(--s9) 0 var(--s10)}
+.hd h1{grid-column:1/13;font:400 var(--t-display)/.92 var(--f-d);letter-spacing:-.025em;margin-bottom:var(--s8)}
+.hd h1 em{font-style:italic}
+.hd .deck{grid-column:4/10;font:400 var(--t-text)/1.6 var(--f-b);color:var(--cm)}
+.hd .meta{grid-column:1/4;grid-row:2;font:400 var(--t-text)/1.6 var(--f-s);color:var(--cq)}
+
+/* ============== SECTIONS — label in cols 1–3, heading and body from col 4 ============== */
+.sc{border-top:var(--bar) solid var(--ct);padding:var(--s6) 0 var(--s10)}
+.sc .lab{grid-column:1/4;font:700 var(--t-text)/1.6 var(--f-s)}
+.sc .lab span{display:block;font-weight:400;color:var(--cq)}
+.sc h2{grid-column:4/12;font:700 var(--t-text)/1.6 var(--f-b);margin-bottom:var(--s5)}
+.sc .body{grid-column:4/10}
+.body p{margin-bottom:var(--s5);max-width:60ch}
+.body p.lead{margin-bottom:var(--s5)}
+.body h3{font:700 var(--t-text)/1.6 var(--f-s);margin:var(--s7) 0 var(--s3)}
+.body strong{font-weight:700}
+.body ul{list-style:none;margin:0 0 var(--s4)}
+.body li{padding:var(--s4) 0;border-top:1px solid var(--cbr)}
+.body li:last-child{border-bottom:1px solid var(--cbr)}
+.body code{font:400 .88em var(--f-m)}
+
+/* ============== PANELS — modular blocks, the unigrid's fold panels ============== */
+.panels{grid-column:1/13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);margin:var(--s8) 0 var(--s7)}
+.pn{min-height:200px;padding:var(--s5);display:flex;flex-direction:column;justify-content:space-between;background:var(--cs2)}
+.pn .k{font:700 var(--t-text)/1.3 var(--f-s)}
+.pn .v{font:700 var(--t-text)/1.3 var(--f-b)}
+.pn .n{font:400 var(--t-text)/1.4 var(--f-s)}
+.pn.ink{background:var(--band);color:var(--band-t);outline:1px solid var(--cbr);outline-offset:-1px}
+.pn.red{background:var(--ca);color:var(--con)}
+
+/* ============== CALLOUT — a black bar with a reversed label, no tinted box ============== */
+.co{margin:var(--s8) 0;max-width:60ch}
+.co .h{display:inline-block;background:var(--ct);color:var(--cb);font:700 var(--t-text)/1 var(--f-s);padding:var(--s2) var(--s3)}
+.co.warn .h{background:var(--ca);color:var(--con)}
+.co p{border-top:2px solid var(--ct);padding-top:var(--s4);font-style:italic}
+.co.warn p{border-top-color:var(--ca);font-style:normal}
+
+/* ============== TABLE ============== */
+.tw{overflow-x:auto;margin:var(--s7) 0}
+table{border-collapse:collapse;width:100%;font:400 var(--t-text)/1.5 var(--f-s)}
+th{text-align:left;font-weight:700;padding:var(--s2) var(--s3) var(--s2) 0;border-bottom:2px solid var(--ct)}
+td{padding:var(--s4) var(--s4) var(--s4) 0;border-bottom:1px solid var(--cbr);vertical-align:top}
+td:first-child{font-weight:700}
+
+/* ============== FIGURE ============== */
+figure{grid-column:4/13;margin:var(--s7) 0 0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font:400 var(--t-text)/1.5 var(--f-s);color:var(--cq);margin-top:var(--s3);max-width:62ch}
+
+/* ============== FOOTER — the band again, closing the page ============== */
+.fn{background:var(--band);color:var(--band-t);margin-top:var(--s9)}
+.fn .pg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);padding-top:var(--s7);padding-bottom:var(--s7);font:400 var(--t-text)/1.5 var(--f-s)}
+.fn .l{grid-column:1/7}.fn .r{grid-column:7/13;text-align:right}
+.ri-theme{font:inherit;color:var(--band-t);background:none;border:0;border-bottom:1px solid #ff4a2b;padding:0;cursor:pointer}
+.ri-theme:hover{background:#ff4a2b;color:#000}
+
+@media(max-width:1100px){.sc .body{grid-column:4/12}}
+@media(max-width:820px){
+  .pg{padding:0 var(--s5)}
+  .hd{padding:var(--s8) 0 var(--s9)}
+  .sc{padding-bottom:var(--s9)}
+  .g,.band .pg,.fn .pg{grid-template-columns:minmax(0,1fr)}
+  .g>*,.band .pg>*,.fn .pg>*{grid-column:1/-1!important;grid-row:auto!important}
+  .band .no{justify-self:start;text-align:left;margin-top:var(--s2)}
+  .hd .meta{margin-top:var(--s5)}
+  .sc .lab{margin-bottom:var(--s3)}
+  .panels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fn .r{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{
+  .ri-theme{display:none}
+  .band,.fn,.pn.ink,.pn.red,.co .h{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script>
+/* theme — runs in the head so a stored choice lands before first paint */
+(function(){
+  var root=document.documentElement, KEY='floreo-theme', chosen=null;
+  var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  try{chosen=localStorage.getItem(KEY)}catch(e){}
+  if(chosen!=='light'&&chosen!=='dark')chosen=null;
+  function effective(){return chosen||(mq&&mq.matches?'dark':'light')}
+  function label(){
+    var btn=document.querySelector('.ri-theme');
+    if(!btn)return;
+    var next=effective()==='dark'?'light':'dark';
+    btn.textContent=next;
+    btn.setAttribute('aria-label','Switch to '+next+' mode');
+  }
+  function apply(){
+    if(chosen)root.setAttribute('data-theme',chosen);else root.removeAttribute('data-theme');
+    label();
+  }
+  apply();
+  if(mq){
+    var onChange=function(){if(!chosen)apply()};
+    if(mq.addEventListener)mq.addEventListener('change',onChange);else if(mq.addListener)mq.addListener(onChange);
+  }
+  function wire(){
+    var btn=document.querySelector('.ri-theme');
+    if(!btn)return;
+    btn.addEventListener('click',function(){
+      chosen=effective()==='dark'?'light':'dark';
+      try{localStorage.setItem(KEY,chosen)}catch(e){}
+      apply();
+    });
+    label();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+})();
+</script>
+</head><body>
+
+<!-- ============== THE BAND ============== -->
+<div class="band" role="banner">
+  <div class="pg">
+    <p class="mast">Design Reference</p>
+    <p class="no">No. 03<br>Floreo · prototype</p>
+  </div>
+</div>
+
+<main>
+<div class="pg">
+
+<!-- ============== COVER ============== -->
+<header class="hd g">
+  <h1>Discipline,<br><em>appropriateness,</em><br>timelessness</h1>
+  <p class="deck">A document template after Massimo Vignelli: one black band, a classical serif set against Helvetica, very large type beside very small type, and a page built from modular panels.</p>
+  <p class="meta">Massimo Vignelli<br>Milan · New York<br>1931—2014<br>Prototype · v0</p>
+</header>
+
+<!-- ============== 01 ============== -->
+<section class="sc g" aria-labelledby="s1">
+  <p class="lab">01<span>The band</span></p>
+  <h2 id="s1">One black bar carries the identity</h2>
+  <div class="body">
+    <p class="lead">The template opens with a black band and a title reversed out in white. The device comes from the Unigrid, the publications system Vignelli designed for the National Park Service in 1977.</p>
+    <p>The Park Service's own history shows the brochures with a bold white title in a wide black band across the top, but does not give the band's size. This template sets it at about 133px, a design choice rather than a specification, and keeps it black in both themes so it reads the same in light and dark mode.</p>
+    <div class="co">
+      <span class="h">Note</span>
+      <p>The band works because it is the same everywhere. Every document built from this template opens with it, whatever the content.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 02 ============== -->
+<section class="sc g" aria-labelledby="s2">
+  <p class="lab">02<span>Type</span></p>
+  <h2 id="s2">A few typefaces, used with discipline</h2>
+  <div class="body">
+    <p class="lead">Vignelli argued that a handful of typefaces is enough. In the Canon he describes an exhibition of his office's work set in only four: Garamond, Bodoni, Century Expanded and Helvetica.</p>
+    <p>He adds that he can work with half a dozen more at most, naming Optima, Futura, Univers, Caslon and Baskerville. This template takes two roles from the set: a Bodoni-style serif for display and a Century-style serif for reading, with Helvetica for the band, labels and data.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Role</th><th>Face</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>Display</td><td>Bodoni (Bodoni 72, Didot fallback)</td><td>Cover title only</td></tr>
+        <tr><td>Reading</td><td>Century (Century Schoolbook, Georgia fallback)</td><td>Deck, headings, body, panel figures, callouts</td></tr>
+        <tr><td>Structure</td><td>Helvetica</td><td>Band, section labels, tables, captions</td></tr>
+      </tbody>
+    </table></div>
+    <div class="co warn">
+      <span class="h">Warning</span>
+      <p>Neither Bodoni nor Century Expanded is a standard web font. The fallback stacks are a Floreo choice, not Vignelli's, and the page will look different on machines without Bodoni 72.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============== 03 ============== -->
+<section class="sc g" aria-labelledby="s3">
+  <p class="lab">03<span>Panels</span></p>
+  <h2 id="s3">The page is built from modules</h2>
+  <div class="body">
+    <p class="lead">The Unigrid's building block is a panel 4 by 8¼ inches, set by the fold lines of a standard sheet. Every brochure is a whole number of panels.</p>
+    <p>On screen the panels become blocks on the twelve-column grid. Figures sit in them, and red and black are used as solid fills rather than as text colours.</p>
+  </div>
+  <div class="panels" role="list">
+    <div class="pn ink" role="listitem"><p class="k">Unigrid</p><p class="v">1977</p><p class="n">Designed for the National Park Service</p></div>
+    <div class="pn red" role="listitem"><p class="k">Panel</p><p class="v">4 × 8¼″</p><p class="n">Set by the sheet's fold lines</p></div>
+    <div class="pn" role="listitem"><p class="k">Formats</p><p class="v">A · B</p><p class="n">One or two panels wide, up to six long</p></div>
+    <div class="pn" role="listitem"><p class="k">Award</p><p class="v">1985</p><p class="n">One of the first Presidential Design Awards</p></div>
+  </div>
+  <figure aria-labelledby="f1t f1d">
+    <svg viewBox="0 0 720 300" role="img" aria-labelledby="f1t f1d">
+      <title id="f1t">Unigrid sheet</title>
+      <desc id="f1d">A sheet divided into a black band across the top and a grid of equal panels below. One panel is filled red.</desc>
+      <rect x="0" y="0" width="720" height="300" fill="none" stroke="currentColor" stroke-width="1"/>
+      <rect x="0" y="0" width="720" height="44" fill="#000" stroke="currentColor" stroke-width="1"/>
+      <text x="14" y="30" fill="#fff" font-family="Helvetica Neue,Helvetica,Arial,sans-serif" font-weight="700" font-size="20">Park name</text>
+      <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".55">
+        <line x1="180" y1="44" x2="180" y2="300"/><line x1="360" y1="44" x2="360" y2="300"/><line x1="540" y1="44" x2="540" y2="300"/>
+        <line x1="0" y1="172" x2="720" y2="172"/>
+      </g>
+      <rect x="361" y="173" width="178" height="126" style="fill:var(--ca)"/>
+    </svg>
+    <figcaption>Schematic only, not to scale: a black band over a sheet of equal fold panels, one panel used as a red block.</figcaption>
+  </figure>
+</section>
+
+<!-- ============== 04 ============== -->
+<section class="sc g" aria-labelledby="s4">
+  <p class="lab">04<span>Distinct from Swiss</span></p>
+  <h2 id="s4">Same family, different hand</h2>
+  <div class="body">
+    <p class="lead">Floreo already ships a Swiss template, and Vignelli worked inside the same Modernist tradition. These are the choices that keep the two apart.</p>
+    <ul>
+      <li><strong>Signature.</strong> Swiss uses hairline rules and hanging numbers. Vignelli uses the black band and an 8px bar above each section.</li>
+      <li><strong>Type.</strong> Swiss is a grotesque throughout. Vignelli pairs a classical serif with Helvetica.</li>
+      <li><strong>Scale.</strong> Swiss uses a short scale of sizes. Vignelli uses two: one very large title, and everything else at text size.</li>
+      <li><strong>Red.</strong> Swiss uses red for text accents. Vignelli uses it as a solid fill.</li>
+    </ul>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer class="fn">
+  <div class="pg">
+    <p class="l">Sources: The Vignelli Canon (RIT Vignelli Center) · NPS, A Brief History of the Unigrid</p>
+    <p class="r">One band · one red · <button class="ri-theme" type="button">dark</button></p>
+  </div>
+</footer>
+</body></html>

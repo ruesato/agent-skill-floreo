@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/baseline/vignelli-baseline.html"
+        ],
+        "createdAt": "2026-12-13T10:20:01.471Z",
+        "reason": "agent judgment: the black band (L171) has 32px side and 16px bottom inset with a 133px min-height; title placement low in the bar follows the NPS Unigrid band by design"
+      }
+    ]
+  }
+}
