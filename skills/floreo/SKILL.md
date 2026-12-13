@@ -2184,6 +2184,7 @@ A Floreo Markdown file has YAML frontmatter with at minimum a `title:` key. Typi
 **What a draft leaves out.** Render these gaps the same way every time:
 
 - **No description, no subtitle.** Omit the `.sub` line. Never write one for the author.
+- **Text before the first `##`.** Whatever sits between the title and the first `##` (paragraphs, lists, callouts) is an introduction, not a subtitle. Render each block in order as a plain element directly inside `<main>`, before the first `<section>`, with no section wrapper and no `data-floreo-id`. The Lead Capitalization Rule applies to its first paragraph. Do not turn it into `.sub`, do not give it a heading, and do not list it in the Content Plan's `SECTIONS:` line. It is left out of the table of contents, which is built from `<h2>`s.
 - **Callouts without a label.** Add the component's label (`Note:`, `Warning:`, `Tip:`) in `<strong>`.
 - **Numbers in prose.** Never derive a chart or stat block from figures quoted in sentences. Charts come from `chart:` blocks and tables only, plus the large-table overview rule.
 - **Verbatim copies.** The Base CSS Block and any style region are copied exactly, comments and indentation included. The compression rules apply to the HTML markup only.

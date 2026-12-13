@@ -22,6 +22,7 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 ### Changed
 
 - **Style contract 1 is frozen** (`docs/style-contract-1.md`). Tokens, class names, frontmatter keys, fence kinds and document markers are only added to within contract 1. `scripts/test-styles.sh` fails if a frozen name disappears from the base block.
+- **Introduction before the first `##`** — a draft's text between the title and the first `##` now renders as plain blocks at the start of `<main>`, before the first section, with no heading, no `data-floreo-id`, no subtitle and no `SECTIONS:` entry. Fresh agents had guessed three different ways. The kitchen-sink fixture now carries one, so every style is tested with it, and `/floreo:draft` tells authors how it renders.
 - **Render rules for gaps in a draft** — a draft with no description gets no subtitle, unlabelled callouts get their component label, charts and stat blocks are never derived from numbers in prose, the base block and style region are copied verbatim, section ids turn each run of other characters into one hyphen, and `author` and `date` go in the eyebrow. A styled document always writes its resolved `--ca` and puts the same hex in the Content Plan's `ACCENT:` line. A document rendered from a draft embeds a condensed plan with a `SOURCE:` line. The base block size note now says ~8 KB, and a type with no budget row uses the Research brief budget.
 
 ### Fixed
