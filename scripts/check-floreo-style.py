@@ -22,6 +22,11 @@ from pathlib import Path
 
 ALLOWED_KEYS = {"name", "description", "floreo-contract", "accent-policy"}
 MAX_FENCE_BYTES = 12 * 1024
+MAX_STYLE_FILE_BYTES = 64 * 1024
+# document types a `css type=<name>` fence may target: the floreo:type values
+# Floreo writes, plus `default` for any type without its own fence
+DOC_TYPES = {"report", "plan", "adr", "retro", "session-close", "brief", "incident",
+             "onboarding", "api-reference", "default"}
 REPO = Path(__file__).resolve().parent.parent
 SKILL = REPO / "skills" / "floreo" / "SKILL.md"
 
@@ -312,9 +317,25 @@ def check_style(path, accents):
     if fm.get("accent-policy", "brand") not in ("brand", "fixed"):
         errors.append("accent-policy must be 'brand' or 'fixed'")
 
+    if len(text.encode("utf-8")) > MAX_STYLE_FILE_BYTES:
+        errors.append(f"style file is {len(text.encode('utf-8'))} B, over the {MAX_STYLE_FILE_BYTES} B cap")
     fs = fences(body)
     token = [c for info, c in fs if info == ""]
     extra = [c for info, c in fs if info == "extra"]
+    typed = {}
+    for info, c in fs:
+        m = re.fullmatch(r"type=([\w-]+)", info)
+        if m:
+            if m.group(1) in typed:
+                errors.append(f"more than one css fence for type={m.group(1)}")
+            typed[m.group(1)] = c
+        elif info not in ("", "extra"):
+            warns.append(f"css fence '{info}' is not part of contract 1 and is ignored")
+    for t in typed:
+        if t not in DOC_TYPES:
+            warns.append(f"type={t} is not a Floreo document type and will never be used")
+    if typed and "default" not in typed:
+        warns.append("type fences without a type=default fence: documents of other types get no per-type rules")
     if not token:
         errors.append("no token fence (a ```css block)")
         return errors, warns
@@ -322,10 +343,12 @@ def check_style(path, accents):
         warns.append("more than one plain css fence; only the first is used")
     tok = token[0]
     ext = extra[0] if extra else ""
-    total = len((tok + ext).encode("utf-8"))
-    if total > MAX_FENCE_BYTES:
-        errors.append(f"fences total {total} B, over the {MAX_FENCE_BYTES} B cap")
-    for name, css in (("token fence", tok), ("extra fence", ext)):
+    # the fences that go into one document are token + extra + one type fence
+    worst = len((tok + ext).encode("utf-8")) + max([len(c.encode("utf-8")) for c in typed.values()] + [0])
+    if worst > MAX_FENCE_BYTES:
+        errors.append(f"fences in one document total up to {worst} B, over the {MAX_FENCE_BYTES} B cap")
+    named = [("token fence", tok), ("extra fence", ext)] + [(f"type={t} fence", c) for t, c in typed.items()]
+    for name, css in named:
         for prob in unsafe_css(css):
             errors.append(f"{name}: {prob}")
 
@@ -348,7 +371,7 @@ def check_style(path, accents):
         errors.append(o)
 
     # taste rules: warn only
-    both = strip_comments(tok + "\n" + ext)
+    both = strip_comments(tok + "\n" + ext + "\n" + "\n".join(typed.values()))
     if re.search(r"box-shadow\s*:\s*(?!none)", both):
         warns.append("taste: box-shadow (the default style uses none)")
     if re.search(r"gradient\(", both):
@@ -372,6 +395,9 @@ def check_doc(path):
         return ["no <style> block"], []
     m = re.search(r"/\* floreo:style \*/(.*?)/\* /floreo:style \*/", css, re.S)
     if m:
+        size = len(m.group(1).encode("utf-8"))
+        if size > MAX_FENCE_BYTES + 256:
+            errors.append(f"style region is {size} B, over the {MAX_FENCE_BYTES} B cap")
         for prob in unsafe_css(m.group(1)):
             errors.append(f"style region: {prob}")
     for o in contrast_report(css)[0]:

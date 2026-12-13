@@ -45,7 +45,7 @@ version: 2
 scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:52c98b83e26ab5141dfd20b7969ab23a6d02600996ef7aa24867714911472688
+- hash: sha256:32b7dfbc9c487177d3511bba4dea78dc22af9d3ff7850e8d6810d2c0c5a7f725
   rule_id: AE1
   file: SKILL.md
   reason: >-
@@ -57,7 +57,7 @@ fingerprints:
     state comes from one analyzer result (static_patterns_tool_misuse,
     reason static_parse_limit, check expansion_boundary): the bounded static
     parser reports "characters: observed at least 8192, limit 8192" and gives
-    up on a fragment it cannot find the end of. As of the styles change the
+    up on a fragment it cannot find the end of. As of the per-type fence change the
     reported source range is lines 156-675 (Phase 1 and 2 prose, the Content
     Plan format and the document-type templates). Earlier revisions reported
     other ranges (2085-2286, then 2129-2332, then 2131-2334, all in the
@@ -73,11 +73,11 @@ fingerprints:
     The scanner's own remediation says "correct the scanner if it
     misinterprets valid source" and "incomplete analysis is not proof of
     malicious evasion". Review again when the pin moves.
-- hash: sha256:89a3dd59fe9f4c7273a9bf8999181eb402767712d40980fbcd1ffaea6b94a2b7
+- hash: sha256:25641b77e901e7d5e43294595e55fc89627e224eb8825751bc8a89cc06bd77c5
   rule_id: AE1
   file: SKILL.md
   reason: >-
-    False positive in skills/floreo/SKILL.md line 2329. Same AE1 finding and
+    False positive in skills/floreo/SKILL.md line 2333. Same AE1 finding and
     same root cause as the floreo:43 entry: the line is a row of the bulk
     migration table (`refresh-css` replaces the base CSS block "with the
     current version from `SKILL.md`"), so the prose mention of `SKILL.md`

@@ -3,6 +3,7 @@
 
   scripts/render-style-sample.py .floreo/styles/riso.md out.html [--accent '#hex']
   scripts/render-style-sample.py --plain out.html
+  scripts/render-style-sample.py style.md out.html --type incident
 
 Applies the same steps as the Styles section of skills/floreo/SKILL.md:
 base block, style region, resolved accent, floreo:style meta and STYLE line.
@@ -26,6 +27,11 @@ def main(argv):
         i = args.index("--accent")
         accent = args[i + 1]
         del args[i:i + 2]
+    doc_type = "report"
+    if "--type" in args:
+        i = args.index("--type")
+        doc_type = args[i + 1]
+        del args[i:i + 2]
     plain = "--plain" in args
     if plain:
         args.remove("--plain")
@@ -44,7 +50,10 @@ def main(argv):
         fs = cfs.fences(body)
         tok = next(c for info, c in fs if info == "")
         ext = next((c for info, c in fs if info == "extra"), "")
-        region = "/* floreo:style */\n" + tok + ("\n" + ext if ext else "") + "\n/* /floreo:style */"
+        typed = {info[5:]: c for info, c in fs if info.startswith("type=")}
+        tfence = typed.get(doc_type, typed.get("default", ""))
+        region = ("/* floreo:style */\n" + tok + ("\n" + ext if ext else "") + ("\n" + tfence if tfence else "")
+                  + "\n/* /floreo:style */")
         name = fm["name"]
         meta = f'<meta name="floreo:style" content="{name}">'
         plan = f"STYLE: {name}"
@@ -64,6 +73,7 @@ def main(argv):
                 final = own
         if final:
             acc = f":root{{--ca:{final}}}"
+    tpl = tpl.replace('<meta name="floreo:type" content="report">', f'<meta name="floreo:type" content="{doc_type}">', 1)
     out = (tpl.replace("<!--STYLE_META-->", meta).replace("/*BASE_CSS*/", base)
               .replace("/*STYLE_REGION*/", region).replace("/*ACCENT*/", acc)
               .replace("<!--STYLE_PLAN-->", plan))

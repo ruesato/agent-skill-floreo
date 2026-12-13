@@ -56,6 +56,33 @@ for f in .floreo/styles/*.md; do
   expect pass "failing brand accent falls back to the style's accent: $n" bash -c "python3 -I scripts/render-style-sample.py $f $tmp/$n-fallback.html --accent '#7c2d12' | grep -q 'using the style' && bash scripts/check-floreo.sh $tmp/$n-fallback.html"
   last="$n"
 done
+# Type fences: render each document type a style has a fence for (and one it
+# has none for, to hit the default), check the result, and check that only the
+# matching fence made it into the document.
+for f in .floreo/styles/*.md; do
+  [ -f "$f" ] || continue
+  n=$(basename "$f" .md)
+  types=$(sed -n 's/^```css type=\([a-z-]*\)$/\1/p' "$f")
+  for t in $types; do
+    render "$f" "$tmp/$n-$t.html" --type "$t"
+    expect pass "typed sample passes: $n / $t" bash scripts/check-floreo.sh "$tmp/$n-$t.html"
+    expect pass "only the $t fence is in the document: $n" python3 -I - "$tmp/$n-$t.html" "$f" "$t" <<'PY'
+import re, sys
+doc, style, typ = sys.argv[1:4]
+html = open(doc).read()
+region = html[html.index("/* floreo:style */"):html.index("/* /floreo:style */")]
+fences = dict(re.findall(r"```css type=([a-z-]+)\n(.*?)\n```", open(style).read(), re.S))
+want = fences[typ]
+others = [t for t, c in fences.items() if t != typ and c not in want and c in region]
+sys.exit(0 if want in region and not others else 1)
+PY
+  done
+  if [ -n "$types" ]; then
+    render "$f" "$tmp/$n-unlisted.html" --type nosuchtype
+    expect pass "unlisted type uses the default fence: $n" bash scripts/check-floreo.sh "$tmp/$n-unlisted.html"
+  fi
+done
+
 if [ -n "${last:-}" ]; then
   src="$tmp/$last.html"
   sed 's#/\* floreo:style \*/##' "$src" >"$tmp/bad-no-open-marker.html"

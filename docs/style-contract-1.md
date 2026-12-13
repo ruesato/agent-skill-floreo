@@ -9,6 +9,7 @@ Within contract 1 the following are only ever added to. They are never renamed, 
 - **File location.** `.floreo/styles/<name>.md` in the project. There is no user-level folder. To reuse a style, copy or symlink it into each project.
 - **Frontmatter keys.** `name` (matches the file name), `description`, `floreo-contract`, `accent-policy` (`brand` or `fixed`). Other keys are ignored.
 - **Fences.** The first plain `css` fence overrides tokens. An optional `css extra` fence adds rules. The extra fence is experimental in contract 1: its rules may need rework when the markup changes, but the fence itself stays.
+- **Type fences.** Optional fences written ```` ```css type=<name> ````, where `<name>` is a document type (`report`, `plan`, `adr`, `retro`, `session-close`, `brief`, `incident`, `onboarding`, `api-reference`) or `default`. A style may have one fence per type. A document gets only the fence whose name equals its `floreo:type` meta, or the `type=default` fence when none matches, and never another type's fence. This lets a style change its header shape or illustration by document type. Type fences were added after the freeze and are additive: a style without them is unchanged.
 - **Tokens.** Every custom property defined in the Base CSS Block of `skills/floreo/SKILL.md` (45 at freeze). The names are listed in `scripts/fixtures/contract-1.txt`.
 - **Class names.** The classes in the Base CSS Block (21 at freeze, same file).
 - **Document markers.** `<meta name="floreo:style" content="<name>">`, the `STYLE: <name>` Content Plan line, and the `/* floreo:style */` and `/* /floreo:style */` region markers.
@@ -16,7 +17,7 @@ Within contract 1 the following are only ever added to. They are never renamed, 
 
 ## What a style may not do
 
-- Hard rules, enforced by `scripts/check-floreo-style.py` and `scripts/check-floreo.sh`: contrast (4.5:1 for body text, 3:1 for large text and UI, in both themes), self-containment (no `<`, `@import` or non-`data:` `url(`, 12 KB cap on the two fences together), a `light-dark()` pair for every colour, the print block and `prefers-reduced-motion`.
+- Hard rules, enforced by `scripts/check-floreo-style.py` and `scripts/check-floreo.sh`: contrast (4.5:1 for body text, 3:1 for large text and UI, in both themes), self-containment (no `<`, `@import` or non-`data:` `url(`, 12 KB cap on the fences that go into one document together: the token fence, the extra fence and the one type fence, and a style file may not exceed 64 KB), a `light-dark()` pair for every colour, the print block and `prefers-reduced-motion`.
 - Taste rules, warnings only: shadows, gradients, side stripes, more than one accent.
 
 ## How the freeze is enforced
