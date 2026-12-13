@@ -44,6 +44,7 @@ type: report            # report | analysis | plan | proposal | incident | retro
 accent: technical       # technical | warning | success | planning | research
 interactive: toc        # toc | search | collapsible | tabs | theme | none  (comma-separated)
 style: riso             # optional: a style in .floreo/styles/ (see the floreo skill, Styles)
+art: generate           # optional: let an agent that can draw make its own header art (needs a style with a floreo-art brief)
 author: Name            # optional
 date: YYYY-MM-DD        # optional, ISO 8601
 ---

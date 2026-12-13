@@ -4,6 +4,11 @@
   scripts/render-style-sample.py .floreo/styles/riso.md out.html [--accent '#hex']
   scripts/render-style-sample.py --plain out.html
   scripts/render-style-sample.py style.md out.html --type incident
+  scripts/render-style-sample.py style.md out.html --art dir
+
+--art takes a folder of one-ink SVG files named after the style's slot variables
+without the leading dashes (sketch.svg for --sketch, d1.svg for --d1). They go in
+an art region after the style region, with a floreo:art meta and an ART: line.
 
 Applies the same steps as the Styles section of skills/floreo/SKILL.md:
 base block, style region, resolved accent, floreo:style meta and STYLE line.
@@ -18,6 +23,9 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("cfs", HERE / "check-floreo-style.py")
 cfs = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cfs)
+aspec = importlib.util.spec_from_file_location("fa", HERE / "floreo_art.py")
+fa = importlib.util.module_from_spec(aspec)
+aspec.loader.exec_module(fa)
 
 
 def main(argv):
@@ -31,6 +39,11 @@ def main(argv):
     if "--type" in args:
         i = args.index("--type")
         doc_type = args[i + 1]
+        del args[i:i + 2]
+    art_dir = None
+    if "--art" in args:
+        i = args.index("--art")
+        art_dir = Path(args[i + 1])
         del args[i:i + 2]
     plain = "--plain" in args
     if plain:
@@ -73,6 +86,23 @@ def main(argv):
                 final = own
         if final:
             acc = f":root{{--ca:{final}}}"
+    if art_dir and not plain:
+        m = re.search(r"```yaml floreo-art\n(.*?)\n```", body, re.S)
+        brief = cfs.parse_brief(m.group(1)) if m else {}
+        slot_of = {}
+        for sname, slot in (brief.get("slots") or {}).items():
+            v = slot.get("var", [])
+            for var in (v if isinstance(v, list) else [v]):
+                slot_of[var] = sname
+        decls, filled = [], []
+        for f in sorted(art_dir.glob("*.svg")):
+            var = "--" + f.stem
+            decls.append(f"{var}:{fa.svg_data_uri(f.read_text(encoding='utf-8'))}")
+            if var in slot_of and slot_of[var] not in filled:
+                filled.append(slot_of[var])
+        region += "\n/* floreo:art */\n:root{" + ";".join(decls) + "}\n/* /floreo:art */"
+        meta += f'\n<meta name="floreo:art" content="{" ".join(filled)}">'
+        plan += "\nART: " + "; ".join(f"{x}=svg" for x in filled)
     tpl = tpl.replace('<meta name="floreo:type" content="report">', f'<meta name="floreo:type" content="{doc_type}">', 1)
     out = (tpl.replace("<!--STYLE_META-->", meta).replace("/*BASE_CSS*/", base)
               .replace("/*STYLE_REGION*/", region).replace("/*ACCENT*/", acc)

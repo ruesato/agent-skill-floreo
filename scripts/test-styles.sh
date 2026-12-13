@@ -93,4 +93,5 @@ if [ -n "${last:-}" ]; then
     expect fail "styled document fails: $b" bash scripts/check-floreo.sh "$tmp/bad-$b.html"
   done
 fi
+python3 -I scripts/test-art.py || fail=1
 exit $fail

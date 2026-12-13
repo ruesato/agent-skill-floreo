@@ -10,10 +10,10 @@ Within contract 1 the following are only ever added to. They are never renamed, 
 - **Frontmatter keys.** `name` (matches the file name), `description`, `floreo-contract`, `accent-policy` (`brand` or `fixed`). Other keys are ignored.
 - **Fences.** The first plain `css` fence overrides tokens. An optional `css extra` fence adds rules. The extra fence is experimental in contract 1: its rules may need rework when the markup changes, but the fence itself stays.
 - **Type fences.** Optional fences written ```` ```css type=<name> ````, where `<name>` is a document type (`report`, `plan`, `adr`, `retro`, `session-close`, `brief`, `incident`, `onboarding`, `api-reference`) or `default`. A style may have one fence per type. A document gets only the fence whose name equals its `floreo:type` meta, or the `type=default` fence when none matches, and never another type's fence. This lets a style change its header shape or illustration by document type. Type fences were added after the freeze and are additive: a style without them is unchanged.
-- **Art brief (draft).** An optional ```` ```yaml floreo-art ```` fence describing the pictures a style wants, versioned separately (`art-contract: 1`, see `docs/style-art-brief-1.md`). The loader ignores it for now. A style without it is unchanged.
+- **Art brief (draft).** An optional ```` ```yaml floreo-art ```` fence describing the pictures a style wants, versioned separately (`art-contract: 1`, see `docs/style-art-brief-1.md`). The loader reads it only for the optional Generated art step. A style without it is unchanged.
 - **Tokens.** Every custom property defined in the Base CSS Block of `skills/floreo/SKILL.md` (45 at freeze). The names are listed in `scripts/fixtures/contract-1.txt`.
 - **Class names.** The classes in the Base CSS Block (21 at freeze, same file).
-- **Document markers.** `<meta name="floreo:style" content="<name>">`, the `STYLE: <name>` Content Plan line, and the `/* floreo:style */` and `/* /floreo:style */` region markers.
+- **Document markers.** `<meta name="floreo:style" content="<name>">`, the `STYLE: <name>` Content Plan line, and the `/* floreo:style */` and `/* /floreo:style */` region markers. Generated art adds `<meta name="floreo:art">`, an `ART:` line and `/* floreo:art */` markers (see `docs/style-art-brief-1.md`).
 - **Accent rule.** A brand color replaces the style's `--ca` under `accent-policy: brand` unless it fails the contrast limits, in which case the style's own accent is used and the user is told.
 
 ## What a style may not do

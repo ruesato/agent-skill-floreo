@@ -45,7 +45,7 @@ version: 2
 scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:d5059d589c5fffd81b721ad9afed786ec4e812a48d4b2ab5edbe048966f6d392
+- hash: sha256:628e04e233e841f232255cdc35a3f1de057cb0903e340e3bea4190dbff34eebc
   rule_id: AE1
   file: SKILL.md
   reason: >-
@@ -73,11 +73,11 @@ fingerprints:
     The scanner's own remediation says "correct the scanner if it
     misinterprets valid source" and "incomplete analysis is not proof of
     malicious evasion". Review again when the pin moves.
-- hash: sha256:a0592538a88d3bba1830cc87c071416ef06586baf9fda78f0ef59a60715da626
+- hash: sha256:08708ed4a3c55043a5dd5ff6073e9ea46e6f57188173b27e314580a90d37c078
   rule_id: AE1
   file: SKILL.md
   reason: >-
-    False positive in skills/floreo/SKILL.md line 2333. Same AE1 finding and
+    False positive in skills/floreo/SKILL.md line 2342. Same AE1 finding and
     same root cause as the floreo:43 entry: the line is a row of the bulk
     migration table (`refresh-css` replaces the base CSS block "with the
     current version from `SKILL.md`"), so the prose mention of `SKILL.md`

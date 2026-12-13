@@ -111,7 +111,7 @@ normalize_css() { perl -0777 -pe 's/[ \t]*\n[ \t]*//g'; }
 # mistaken for the end of the base block.
 extract_doc_base_css() {
   local file="$1"
-  perl -0777 -pe 's{/\* floreo:style \*/.*?/\* /floreo:style \*/}{}s' "$file" 2>/dev/null \
+  perl -0777 -pe 's{/\* floreo:style \*/.*?/\* /floreo:style \*/}{}s; s{/\* floreo:art \*/.*?/\* /floreo:art \*/}{}s' "$file" 2>/dev/null \
     | perl -0777 -ne 'print $1 if /(\*,\*::before,\*::after\{box-sizing:border-box.*(?:a\[href\]\{color:inherit;text-decoration:none\}\}|transition:none!important\}\}))/s' 2>/dev/null
 }
 
@@ -235,10 +235,12 @@ cmd_refresh_css() {
     # only the base block changes.
     REPLACEMENT="$current_norm" perl -0777 -e '
       my $f = do { local $/; <STDIN> };
-      my $region = "";
+      my $region = ""; my $art = "";
       $region = $1 if $f =~ s{(/\* floreo:style \*/.*?/\* /floreo:style \*/)}{__FLOREO_STYLE_REGION__}s;
+      $art = $1 if $f =~ s{(/\* floreo:art \*/.*?/\* /floreo:art \*/)}{__FLOREO_ART_REGION__}s;
       $f =~ s/\*,\*::before,\*::after\{box-sizing:border-box.*(?:a\[href\]\{color:inherit;text-decoration:none\}\}|transition:none!important\}\})/$ENV{REPLACEMENT}/s;
       $f =~ s/__FLOREO_STYLE_REGION__/$region/ if $region ne "";
+      $f =~ s/__FLOREO_ART_REGION__/$art/ if $art ne "";
       print $f;
     ' <"$f" >"$tmp"
     if [ ! -s "$tmp" ]; then

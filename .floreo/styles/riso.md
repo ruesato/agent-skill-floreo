@@ -48,11 +48,16 @@ h2{border-bottom:3px solid var(--riso-blue);padding-bottom:.35rem}
 .sc:nth-of-type(3n+2)>h2::before{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .sc:nth-of-type(3n)>h2::before{border-radius:0}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:multiply;opacity:.3;background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'>%3Cfilter id='n'>%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/>%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 1.6 -.55'/>%3C/filter>%3Crect width='100%' height='100%' filter='url(%23n)'/>%3C/svg>")}
+/* generated art: when a document carries header art, its two ink layers replace the shapes */
+:root:has(meta[name="floreo:art"][content~="header"]) .hd::before{clip-path:none;border-radius:0;border:0;background:var(--riso-pink);aspect-ratio:1;-webkit-mask:var(--riso-a1) center/contain no-repeat;mask:var(--riso-a1) center/contain no-repeat}
+:root:has(meta[name="floreo:art"][content~="header"]) .hd::after{clip-path:none;border-radius:0;border:0;background:var(--riso-blue);aspect-ratio:1;transform:translate(3px,2px);-webkit-mask:var(--riso-a2) center/contain no-repeat;mask:var(--riso-a2) center/contain no-repeat}
+@media(min-width:641px){:root:has(meta[name="floreo:art"][content~="header"]) .hd::after{right:12%;top:-4%;width:30%}}
 @media(max-width:640px){
   .hd h1,.hd .sub,.hd .ey{max-width:none}
   .hd{padding-top:5rem}
   .hd::before{width:84px;right:auto;left:0;top:0}
   .hd::after{width:76px;right:auto;left:52px;top:8px}
+  :root:has(meta[name="floreo:art"][content~="header"]) .hd::after{left:0;top:0;width:84px}
 }
 @media print{body::before{display:none}.hd::before,.hd::after,.sc>h2::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 ```
@@ -98,4 +103,31 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;mi
 
 ```css type=default
 .hd::before{border-radius:50%}.hd::after{border-radius:50%}
+```
+
+```yaml floreo-art
+art-contract: 1
+medium: two-colour risograph print with flat bold shapes
+layers: [--riso-pink, --riso-blue]
+blend: multiply
+background: transparent
+text-in-image: never
+fill: {mode: flat, min-feature-px: 6}
+effects-by-css: [halftone, misregistration, grain]
+registration: both layers share one frame and layer two overlaps layer one by 20 to 40 percent
+slots:
+  header: {var: [--riso-a1, --riso-a2], box: 400x400, ratio: 1/1, budget: 4096, per-type: true, regenerate: allowed}
+  section-mark: {regenerate: fixed}
+subjects:
+  report: layer one a large disc and layer two a bar chart silhouette overlapping it
+  incident: layer one a lightning bolt and layer two a cracked circle behind it
+  plan: layer one stairs rising to the right and layer two a sun disc above the top step
+  default: two overlapping simple geometric forms
+mood: loud, graphic, confident
+avoid: [outlines, gradients, halftone, texture, noise, text, numbers, faces, more than one shape per layer]
+prompt: "Single flat solid black silhouette on pure white, {subject}, bold simple geometric poster shape, no texture. This is one ink layer of a two-colour print."
+negative: "gradient, texture, halftone, outline, text, shading, colour"
+raster: {width: 400, levels: 2, format: webp}
+exemplars: none
+alt: decorative
 ```

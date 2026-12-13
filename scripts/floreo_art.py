@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""Checks for generated art in a Floreo document (standard library only).
+
+  python3 -I scripts/floreo_art.py scan-doc doc.html [--style style.md]
+  python3 -I scripts/floreo_art.py check-svg art.svg [--slot mask|figure] [--max-bytes N]
+
+scan-doc always looks at every inline <svg> in the page for things that must
+never be in a reading document (scripts, event handlers, external fetches). When
+the page carries an art region (/* floreo:art */ ... /* /floreo:art */) it also
+checks the region: only :root custom properties that hold data:image/svg+xml
+URIs, each one a sanitised one-ink shape within its size budget, and a
+floreo:art meta that matches. Raster art is not supported yet.
+
+Output lines start with "  ERROR" or "  WARN" so check-floreo.sh can pass them on.
+"""
+import importlib.util
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import unquote
+
+HERE = Path(__file__).resolve().parent
+NS = "http://www.w3.org/2000/svg"
+
+# ---------- limits ----------
+
+SLOT_FALLBACK_BUDGET = 8 * 1024          # per value, when the brief is not at hand
+ART_REGION_BUDGET = {                    # whole region, by the type's hard size limit
+    "session-close": 5 * 1024, "retro": 5 * 1024, "brief": 5 * 1024,
+    "incident": 10 * 1024, "adr": 10 * 1024, "onboarding": 10 * 1024, "api-reference": 10 * 1024,
+}
+ART_REGION_DEFAULT_BUDGET = 16 * 1024
+
+# ---------- SVG allowlist (mask profile) ----------
+
+SHAPES = {"svg", "g", "path", "circle", "ellipse", "rect", "line", "polyline", "polygon",
+          "title", "desc", "defs", "clipPath"}
+GEOM = {"d", "x", "y", "x1", "y1", "x2", "y2", "cx", "cy", "r", "rx", "ry", "width", "height",
+        "points", "transform", "viewBox", "preserveAspectRatio", "id"}
+PAINT = {"fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin", "stroke-dasharray",
+         "fill-rule", "clip-rule", "opacity", "fill-opacity", "stroke-opacity", "vector-effect",
+         "clip-path"}
+A11Y = {"aria-hidden", "focusable"}
+MASK_ATTRS = GEOM | PAINT | A11Y
+MASK_INKS = {"none", "black", "#000", "#000000", "currentColor", "currentcolor"}
+
+
+def _local(tag):
+    return tag.split("}", 1)[1] if isinstance(tag, str) and "}" in tag else tag
+
+
+def _parse(text):
+    if re.search(r"<!DOCTYPE|<!ENTITY", text, re.I):
+        return None, "DOCTYPE or ENTITY declaration (refused, never parsed)"
+    if re.search(r"<\?xml-stylesheet", text, re.I):
+        return None, "xml-stylesheet processing instruction"
+    try:
+        return ET.fromstring(text), None
+    except ET.ParseError as e:
+        return None, f"not well-formed XML: {e}"
+
+
+def check_mask_svg(text, max_bytes=SLOT_FALLBACK_BUDGET):
+    """Strict allowlist for a one-ink decorative shape. Returns a list of errors."""
+    root, err = _parse(text)
+    if err:
+        return [err]
+    errs = []
+    if _local(root.tag) != "svg":
+        return ["root element is not <svg>"]
+    if not root.get("viewBox"):
+        errs.append("root <svg> has no viewBox")
+    for el in root.iter():
+        name = _local(el.tag)
+        if not isinstance(el.tag, str):
+            errs.append("comment or processing instruction inside the SVG")
+            continue
+        if name not in SHAPES or (el.tag.startswith("{") and not el.tag.startswith("{" + NS + "}")):
+            errs.append(f"element <{name}> is not allowed in a mask slot")
+            continue
+        for k, v in el.attrib.items():
+            kl = _local(k)
+            if k.startswith("{"):
+                errs.append(f"namespaced attribute {kl} on <{name}>")
+            elif kl.lower().startswith("on"):
+                errs.append(f"event handler {kl} on <{name}>")
+            elif kl not in MASK_ATTRS:
+                errs.append(f"attribute {kl} on <{name}> is not allowed in a mask slot")
+            else:
+                for m in re.finditer(r"url\(\s*['\"]?([^)'\"]*)", v):
+                    if not m.group(1).startswith("#"):
+                        errs.append(f"{kl}=url({m.group(1)[:30]}) is not a local #id reference")
+                if re.search(r"javascript:|data:", v, re.I):
+                    errs.append(f"{kl} carries a script or data URL")
+                if kl in ("fill", "stroke") and v not in MASK_INKS and not v.startswith("url(#"):
+                    errs.append(f"{kl}={v} on <{name}>: a mask slot is one ink (black or none)")
+    if len(text.encode("utf-8")) > max_bytes:
+        errs.append(f"{len(text.encode('utf-8'))} B, over the {max_bytes} B slot budget")
+    return errs
+
+
+# ---------- inline figure safety (any document) ----------
+
+DENY_ELEMENTS = {"script", "foreignObject", "iframe", "object", "embed", "set", "animate",
+                 "animateTransform", "animateMotion", "handler", "listener"}
+
+
+def scan_figure_safety(svg_text):
+    """Security-only scan of an inline <svg> in the body. Not an allowlist: older
+    documents use gradients and styles. Returns a list of errors."""
+    root, err = _parse(svg_text)
+    if err:
+        return [err]
+    errs = []
+    for el in root.iter():
+        if not isinstance(el.tag, str):
+            continue
+        name = _local(el.tag)
+        if name in DENY_ELEMENTS:
+            errs.append(f"<{name}> in an inline SVG")
+        if name == "style" and re.search(r"@import|url\(\s*['\"]?(?!#|data:)", el.text or "", re.I):
+            errs.append("<style> in an inline SVG loads an external resource")
+        for k, v in el.attrib.items():
+            kl = _local(k)
+            if kl.lower().startswith("on"):
+                errs.append(f"event handler {kl} on <{name}>")
+            if kl == "href":
+                if re.match(r"\s*javascript:", v, re.I):
+                    errs.append(f"javascript: link on <{name}>")
+                elif not v.strip().startswith("#") and not (name == "image" and v.strip().startswith("data:image/")):
+                    errs.append(f"external href on <{name}> ({v[:40]})")
+            for m in re.finditer(r"url\(\s*['\"]?([^)'\"]*)", v):
+                if not m.group(1).startswith(("#", "data:")):
+                    errs.append(f"{kl}=url({m.group(1)[:30]}) is not a local reference")
+    return errs
+
+
+# ---------- art region ----------
+
+REGION = re.compile(r"/\* floreo:art \*/(.*?)/\* /floreo:art \*/", re.S)
+DECL = re.compile(r"(--[\w-]+)\s*:\s*url\(\s*(\"|')(.*?)\2\s*\)", re.S)
+
+
+def parse_region(body):
+    """Return ({var: svg_text}, problems). Only :root{--x:url("data:image/svg+xml,...")} is allowed."""
+    css = re.sub(r"/\*.*?\*/", "", body, flags=re.S)
+    probs, vars_ = [], {}
+    for m in DECL.finditer(css):
+        var, uri = m.group(1), m.group(3)
+        if not uri.startswith("data:image/svg+xml,"):
+            probs.append(f"{var}: art values must be data:image/svg+xml URIs (raster art is not supported yet)")
+            continue
+        if var in vars_:
+            probs.append(f"{var} is set twice")
+        vars_[var] = unquote(uri[len("data:image/svg+xml,"):])
+    rest = DECL.sub("", css)
+    rest = re.sub(r":root\s*\{", "", rest)
+    rest = re.sub(r"[}\s;]", "", rest)
+    if rest:
+        probs.append(f"the art region may only hold :root custom properties; found {rest[:40]!r}")
+    return vars_, probs
+
+
+def svg_data_uri(svg):
+    """CSS url() value for an SVG, safe to put in a custom property."""
+    svg = re.sub(r"\s+", " ", svg.replace('"', "'")).replace("> <", "><").strip()
+    for a, b in (("%", "%25"), ("<", "%3C"), (">", "%3E"), ("#", "%23")):
+        svg = svg.replace(a, b)
+    return 'url("data:image/svg+xml,' + svg + '")'
+
+
+def _load_style_tools():
+    spec = importlib.util.spec_from_file_location("cfs", HERE / "check-floreo-style.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _find_style(doc_path, name):
+    for d in [doc_path.parent, *doc_path.parent.parents]:
+        cand = d / ".floreo" / "styles" / f"{name}.md"
+        if cand.is_file():
+            return cand
+    return None
+
+
+def scan_doc(path, style_path=None):
+    errors, warns = [], []
+    html = Path(path).read_text(encoding="utf-8", errors="replace")
+
+    # 1. every inline <svg> in the page, outside <style> and <script>
+    stripped = re.sub(r"<style\b.*?</style>|<script\b.*?</script>", "", html, flags=re.S | re.I)
+    for i, m in enumerate(re.finditer(r"<svg\b.*?</svg>", stripped, re.S | re.I), 1):
+        for e in scan_figure_safety(m.group(0)):
+            errors.append(f"inline svg {i}: {e}")
+
+    # 2. the art region and its meta
+    meta = re.search(r'<meta\s+name="floreo:art"\s+content="([^"]*)"', html)
+    opens, closes = html.count("/* floreo:art */"), html.count("/* /floreo:art */")
+    if opens == 0 and closes == 0 and not meta:
+        return errors, warns
+    if opens != 1 or closes != 1:
+        errors.append(f"art region markers are missing or duplicated ({opens} open, {closes} close)")
+        return errors, warns
+    if not meta or not meta.group(1).strip():
+        errors.append("art region present but no floreo:art meta listing the filled slots")
+    if "/* floreo:style */" not in html:
+        errors.append("an art region needs a styled document (floreo:style)")
+    elif html.index("/* floreo:art */") < html.index("/* /floreo:style */"):
+        errors.append("the art region must come after the style region")
+    acc = re.search(r":root\{--ca:", html)
+    if acc and acc.start() < html.index("/* floreo:art */"):
+        errors.append("the art region must come before the resolved accent")
+    region = REGION.search(html).group(1)
+    values, probs = parse_region(region)
+    errors.extend(probs)
+    if not values and not probs:
+        errors.append("art region is empty")
+
+    doc_type = (re.search(r'name="floreo:type"\s+content="([^"]*)"', html) or [None, ""])[1]
+    total = len(region.encode("utf-8"))
+    cap = ART_REGION_BUDGET.get(doc_type, ART_REGION_DEFAULT_BUDGET)
+    if total > cap:
+        errors.append(f"art region is {total} B, over the {cap} B budget for a {doc_type or 'this'} document")
+
+    brief = None
+    if style_path is None:
+        sm = re.search(r'name="floreo:style"\s+content="([^"]*)"', html)
+        if sm:
+            style_path = _find_style(Path(path).resolve(), sm.group(1))
+    if style_path:
+        cfs = _load_style_tools()
+        fm, body, err = cfs.parse_style(Path(style_path).read_text(encoding="utf-8"))
+        bm = re.search(r"```yaml floreo-art\n(.*?)\n```", body or "", re.S)
+        if bm:
+            try:
+                brief = cfs.parse_brief(bm.group(1))
+            except ValueError:
+                brief = None
+        if brief is None:
+            warns.append("art region present but the style has no readable floreo-art brief")
+    slot_of_var, budget_of_var, fixed = {}, {}, set()
+    for sname, slot in ((brief or {}).get("slots") or {}).items():
+        v = slot.get("var", [])
+        for var in (v if isinstance(v, list) else [v]):
+            slot_of_var[var] = sname
+            budget_of_var[var] = slot.get("budget", SLOT_FALLBACK_BUDGET)
+            if slot.get("regenerate") != "allowed":
+                fixed.add(var)
+    for var, svg in values.items():
+        if brief is not None:
+            if var not in slot_of_var:
+                errors.append(f"{var} is not a slot variable of the style's brief")
+                continue
+            if var in fixed:
+                errors.append(f"{var} belongs to a slot the style keeps fixed (regenerate: fixed)")
+                continue
+        for e in check_mask_svg(svg, budget_of_var.get(var, SLOT_FALLBACK_BUDGET)):
+            errors.append(f"{var}: {e}")
+    if brief is not None and meta:
+        filled = sorted({slot_of_var[v] for v in values if v in slot_of_var})
+        listed = sorted(meta.group(1).split())
+        if filled != listed:
+            errors.append(f"floreo:art meta lists {listed} but the region fills {filled}")
+    plan = re.search(r"^ART:\s*(.*)$", html, re.M)
+    if not plan:
+        warns.append("no ART: line in the Content Plan (a re-render cannot reproduce the art)")
+    return errors, warns
+
+
+def main(argv):
+    if len(argv) >= 3 and argv[1] == "scan-doc":
+        style = argv[argv.index("--style") + 1] if "--style" in argv else None
+        errs, warns = scan_doc(argv[2], style)
+        for e in errs:
+            print(f"  ERROR  {e}")
+        for w in warns:
+            print(f"  WARN   {w}")
+        return 1 if errs else 0
+    if len(argv) >= 3 and argv[1] == "check-svg":
+        slot = argv[argv.index("--slot") + 1] if "--slot" in argv else "mask"
+        cap = int(argv[argv.index("--max-bytes") + 1]) if "--max-bytes" in argv else SLOT_FALLBACK_BUDGET
+        text = Path(argv[2]).read_text(encoding="utf-8")
+        errs = check_mask_svg(text, cap) if slot == "mask" else scan_figure_safety(text)
+        for e in errs:
+            print(f"  ERROR  {e}")
+        print(f"{argv[2]}: {'FAIL' if errs else 'ok'}")
+        return 1 if errs else 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

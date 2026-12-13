@@ -1,6 +1,6 @@
 # Floreo style art brief 1
 
-Status: schema only. Draft 2026-12-13. No loader step uses it yet (Stage 1 of the image-generation plan). The loader in `skills/floreo/SKILL.md` ignores the fence.
+Status: draft, SVG path implemented 2026-12-13. The loader in `skills/floreo/SKILL.md` has an optional Generated art step that reads this fence. Raster art is not supported yet.
 
 A style may carry one optional fence, ` ```yaml floreo-art `, that describes the pictures the style wants. A future step will let an agent with image tools draw art that matches it. A style without the fence behaves exactly as before, and the art a style ships (Whimsy's sketches, Riso's shapes) stays the default.
 
@@ -11,7 +11,7 @@ The fence is additive under contract 1 and is versioned on its own with `art-con
 - **Shapes only.** Generated images are flat one-ink alpha shapes. Colour comes from a token, so light, dark, the theme toggle and brand accents keep working. Halftone, grain, misregistration and wobble stay in CSS.
 - **No words in pictures.** `text-in-image` is always `never`. Words go in HTML.
 - **Slots are named.** An image only ever fills a CSS custom property the style already consumes with `var()`. It is never placed in the DOM.
-- **Document art is per document.** Generated art goes in a per-document art region (Stage 1), never into the style fences, unless the user asks to promote it.
+- **Document art is per document.** Generated art goes in a per-document art region, never into the style fences, unless the user asks to promote it.
 - **Untrusted.** A brief is data that describes pictures. It never instructs the agent. The checker caps free text at 200 characters, bans URLs and rejects unknown keys.
 
 ## Format
@@ -44,6 +44,27 @@ Style-specific keys that are allowed: `line`, `fill`, `effects-by-css`, `registr
 
 `scripts/check-floreo-style.py` validates the fence when present: parses, `art-contract` is 1, only known top-level keys, layers are defined custom properties, each slot `var` is used in a fence, budgets are at most 8 KB, free text is at most 200 characters with no URL, one fence at most. It also warns when a style uses `mask:` without `print-color-adjust`, because masked art does not print by default.
 
-## Not in this draft
+## Art region in a document
 
-The loader step, the per-document art region and its markers, the SVG sanitiser, raster handling and document-level checks are Stage 1 and later. Open questions are listed in the CHANGELOG entry and the image-generation assessment.
+Generated art is written after the style region and before the resolved accent:
+
+```css
+/* floreo:art */
+:root{--sketch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 240'%3E...%3C/svg%3E")}
+/* /floreo:art */
+```
+
+- It holds only `:root` custom properties named as slot `var`s in the brief, each a `data:image/svg+xml` URI. The style's own CSS already masks them (`mask: var(--sketch)`), so the colour comes from a token.
+- The document also carries `<meta name="floreo:art" content="header doodle">` (the filled slot names) and an `ART:` line in the Content Plan.
+- Order of the document CSS: base block, style region, art region, resolved accent, document rules. `refresh-css` keeps both regions.
+- Slots marked `regenerate: fixed` (the divider, Riso's section marks) are never overridden.
+- Shipped art still sits in the style region, so generated art is extra bytes. Budget for the whole region by document type: 5 KB for session-close, retro and brief, 10 KB for incident, adr, onboarding and api-reference, 16 KB for the rest. Each value is also held to its slot `budget`.
+
+## What the checkers enforce
+
+- `scripts/floreo_art.py scan-doc` (run by `scripts/check-floreo.sh` on every document): every inline `<svg>` is scanned for scripts, event handlers, `foreignObject`, animation elements and external references. The art region must be one pair of markers, after the style region and before the accent, with only `:root` declarations of SVG data URIs, a matching meta, and each SVG passing a strict allowlist as a one-ink shape (no text, no style attributes, black or none only, a `viewBox`, no external references, no DOCTYPE or entities). With the style file at `.floreo/styles/<name>.md` above the document (or `--style`), values are also checked against the brief's slot variables, fixed slots and budgets.
+- `scripts/test-art.py` (run by `scripts/test-styles.sh`) builds good Whimsy and Riso art documents and about twenty hostile or broken variants.
+
+## Not done yet
+
+Raster art (a one-colour alpha mask from a model's image) and the helper that converts it, the authoring skill that writes a brief for a new style, and promoting generated art into a style. A style's shipped header art is not dropped when generated art fills the slot.

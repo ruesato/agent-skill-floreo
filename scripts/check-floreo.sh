@@ -289,6 +289,17 @@ check_file() {
     fi
   fi
 
+  # --- Inline SVG safety and generated art (any document) ---
+  if command -v python3 >/dev/null 2>&1; then
+    local ares
+    ares=$(python3 -I "$SCRIPT_DIR/floreo_art.py" scan-doc "$file" 2>&1 | grep -E '^  (ERROR|WARN)')
+    if [ -n "$ares" ]; then
+      echo "$ares"
+      grep -q '^  ERROR' <<<"$ares" && ferr=1
+      grep -q '^  WARN' <<<"$ares" && fwarn=1
+    fi
+  fi
+
   # --- Content advisories (WARN — presentation rules from the Quality Checklist) ---
   if command -v perl >/dev/null 2>&1; then
     local adv kind n extra
