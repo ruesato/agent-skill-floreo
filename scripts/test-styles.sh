@@ -20,6 +20,27 @@ done
 for f in scripts/fixtures/styles/bad*.md; do
   [ -f "$f" ] && expect fail "style fails: $f" python3 -I scripts/check-floreo-style.py "$f"
 done
+# Contract 1 is frozen: every token and class name listed in the fixture must
+# still exist in the Base CSS Block. Additions are fine, removals are not.
+expect pass "contract 1 names are all still in the base block" python3 -I - <<'PY'
+import importlib.util, re, sys
+spec = importlib.util.spec_from_file_location("c", "scripts/check-floreo-style.py")
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+css = m.strip_comments(m.base_css())
+sel = re.sub(r"\{[^{}]*\}", "{}", re.sub(r"\{[^{}]*\}", "{}", css))
+missing = []
+for line in open("scripts/fixtures/contract-1.txt"):
+    if line.startswith("#") or not line.strip():
+        continue
+    kind, name = line.split()
+    if kind == "token" and not re.search(re.escape(name) + r"\s*:", css):
+        missing.append(name)
+    if kind == "class" and not re.search(re.escape(name) + r"(?![\w-])", sel):
+        missing.append(name)
+print("missing:", missing)
+sys.exit(1 if missing else 0)
+PY
+
 # Render the kitchen-sink sample in every real style and in the plain default,
 # then break copies of one styled document in known ways.
 tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT

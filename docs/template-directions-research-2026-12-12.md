@@ -175,7 +175,9 @@ These come from the product owner after reading the custom-template assessment, 
 - **Accent fallback, settled on 2026-12-12.** A brand color that fails the contrast limits for a style is replaced by the style's own accent, and the user is told.
 - **Swiss and Bauhaus, settled on 2026-12-12.** They stay standalone baseline pages outside the style system, because they are layouts with their own markup. A layout tier is not planned.
 - **Freeze timing, settled on 2026-12-12.** Contract 1 is frozen after the four styles have been used on a real document, not before.
-- **Still open.** Nothing blocks Step 1.
+- **Freeze, done on 2026-12-13.** Contract 1 is frozen (`docs/style-contract-1.md`) after four styles were rendered by fresh agents from `SKILL.md` alone. Gaps they reported were settled in `SKILL.md`.
+- **Visual refinement, queued.** Another pass on the visuals: let Whimsy vary its illustrations more, and vary the graphics Riso uses. Both are changes inside style files, so contract 1 is unaffected.
+- **Still open.** Nothing blocks the next style.
 
 ## Build status (Step 0)
 

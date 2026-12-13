@@ -15,6 +15,11 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 - **CI job for styles** — `.github/workflows/checks.yml` runs `scripts/test-styles.sh`.
 - **Style test tooling** — `scripts/test-styles.sh` (good and bad fixtures plus broken copies of a rendered sample), `scripts/render-style-sample.py` and `scripts/style-screenshots.mjs`.
 
+### Changed
+
+- **Style contract 1 is frozen** (`docs/style-contract-1.md`). Tokens, class names, frontmatter keys, fence kinds and document markers are only added to within contract 1. `scripts/test-styles.sh` fails if a frozen name disappears from the base block.
+- **Render rules for gaps in a draft** — a draft with no description gets no subtitle, unlabelled callouts get their component label, charts and stat blocks are never derived from numbers in prose, the base block and style region are copied verbatim, section ids turn each run of other characters into one hyphen, and `author` and `date` go in the eyebrow. A styled document always writes its resolved `--ca` and puts the same hex in the Content Plan's `ACCENT:` line. A document rendered from a draft embeds a condensed plan with a `SOURCE:` line. The base block size note now says ~8 KB, and a type with no budget row uses the Research brief budget.
+
 ### Fixed
 
 - **Style overrides in OS dark mode** — the base dark-mode rule (`:root:not([data-theme="light"])`) was more specific than a style's `:root`, so a style's `--body-lh` and `--cat-mix` applied in light mode but were silently ignored when the OS was dark. The rule now uses `:where()`, so a later style region wins in both themes. Unstyled documents render the same. Run `refresh-css` to update older documents.

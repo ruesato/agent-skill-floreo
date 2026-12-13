@@ -122,6 +122,9 @@ strong{color:var(--ct)}
 <li><strong>Test tooling.</strong> <code class="ic">scripts/test-styles.sh</code> renders a kitchen-sink sample in every style, runs good and bad fixtures, and breaks copies of a styled document in three known ways. <code class="ic">scripts/render-style-sample.py</code> and <code class="ic">scripts/style-screenshots.mjs</code> render and screenshot samples in light, dark, print and phone widths.</li>
 <li><strong>The styles.</strong> <code class="ic">.floreo/styles/riso.md</code> (paper, pink and blue inks multiplied, a misregistered headline, grain) and <code class="ic">.floreo/styles/whimsy.md</code> (cream paper, italic serif, a sun doodle, squiggles under headings, a pencil-yellow highlight). Both pass the checker with no warnings.</li>
 <li><strong>Docs.</strong> README, CHANGELOG (Unreleased), DESIGN.md and the research document's new Build status section.</li>
+<li><strong>Step 1, part 1.</strong> Brand-accent fallback, two token-only Minimalism styles (<code class="ic">minimal-oat</code>, <code class="ic">minimal-cool</code>) and a CI job that runs the style tests.</li>
+<li><strong>Loader tests.</strong> Fresh agents rendered one real draft in whimsy, riso, minimal-oat and the Swiss baseline from <code class="ic">SKILL.md</code> alone. They found a whimsy list bug, a dark-mode override bug in the base CSS and a false positive in <code class="ic">check-floreo.sh</code>, all fixed. Their reports of gaps in <code class="ic">SKILL.md</code> were settled in the skill.</li>
+<li><strong>Contract 1 frozen</strong> in <code class="ic">docs/style-contract-1.md</code>, with a test that fails when a frozen token or class name leaves the base block.</li>
 </ul>
 <h3>Verification</h3>
 <dl class="kv">
@@ -154,7 +157,8 @@ strong{color:var(--ct)}
 <li><strong>Styles are project-only (Q4).</strong> No user-level folder in contract 1. Copy or symlink a style into each project to reuse it.</li>
 <li><strong>A failing brand accent falls back to the style's own accent,</strong> and the user is told.</li>
 <li><strong>Swiss and Bauhaus stay standalone.</strong> They are layouts with their own markup, not palettes.</li>
-<li><strong>Contract 1 is frozen after real use,</strong> not before. Minimalism (two token-only styles) passed the exit test.</li>
+<li><strong>Minimalism passed the exit test:</strong> two token-only styles read correctly with no extra CSS.</li>
+<li><strong>Contract 1 is frozen</strong> (2026-12-13), after real use by four agent renders. Visual refinement is queued, not blocking.</li>
 <li><strong>Riso uses a dark stock in dark mode</strong> with lightened inks, and drops the grain in print.</li>
 </ul>
 </section>
@@ -164,7 +168,7 @@ strong{color:var(--ct)}
 <div class="note"><strong>Note:</strong> a brand accent has to clear 4.5:1 for text on the accent fill and 3:1 against the page in both themes, a narrow band. The loader now falls back to the style's own accent when it fails.</div>
 <ul>
 <li><strong>Grain in dark mode.</strong> Riso grain uses multiply, so it is invisible on the dark stock. Acceptable, or give dark mode its own grain?</li>
-<li><strong>Doodle library size</strong> for Whimsy and whether document types get their own.</li>
+<li><strong>Visual pass, queued.</strong> Let Whimsy vary its illustrations more (today it ships a sun and a squiggle), and vary the graphics Riso uses (today two circles, dots and grain). Both are edits inside style files, so contract 1 is unaffected.</li>
 <li><strong>Provenance strip</strong> as a shared component in every template.</li>
 <li><strong>Pre-existing defects,</strong> still unfiled: both Bauhaus baselines fail <code class="ic">check-floreo.sh</code>, the doc-type baselines use pre-light-dark tokens, and their footer text measures 2.41:1 while the old checker passes it.</li>
 </ul>
@@ -172,7 +176,7 @@ strong{color:var(--ct)}
 
 <section class="sc" data-floreo-id="next-session-kickoff">
 <h2>Next Session Kickoff</h2>
-<p>Step 0 is the commitment point. The next decision is whether to move to Step 1 (freeze the format, port the built-in styles, add CI). Before that, run a real agent through the loader to check that <code class="ic">SKILL.md</code> alone is enough to apply a style, then settle the accent fallback.</p>
+<p>Contract 1 is frozen and agents can apply a style from <code class="ic">SKILL.md</code> alone. Next is the visual refinement pass for Whimsy and Riso, then the unbuilt styles (Oversized type, Spec sheet) and, once the format has held, the authoring skill (Step 2). Swiss and Bauhaus stay standalone pages.</p>
 <pre class="code"><code>scripts/test-styles.sh
 python3 scripts/check-floreo-style.py .floreo/styles/riso.md .floreo/styles/whimsy.md
 python3 scripts/render-style-sample.py .floreo/styles/riso.md /tmp/riso.html

@@ -45,7 +45,7 @@ version: 2
 scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:2da47496445e6624a4b28c985789cf5e174cdf9501cab44e642bc4a2578879fd
+- hash: sha256:52c98b83e26ab5141dfd20b7969ab23a6d02600996ef7aa24867714911472688
   rule_id: AE1
   file: SKILL.md
   reason: >-
@@ -55,39 +55,34 @@ fingerprints:
     `SKILL.md` as a kind of file, and the scanner reads that mention as a
     reference to the bundled SKILL.md, which it marks partial. The partial
     state comes from one analyzer result (static_patterns_tool_misuse,
-    reason static_parse_limit, cause boundary_unresolved, check
-    expansion_boundary, source lines 2131-2334). I read that whole span:
-    the markup-subagent prompt template with angle-bracket placeholders, the
-    render-from-markdown mapping tables, the quality checklist, the bulk
-    migration and validation sections, and two bash fences that only list
-    `scripts/check-floreo.sh` and `scripts/migrate-floreo.sh` invocations.
-    It holds no command substitution, no network call, no obfuscation and no
-    instruction aimed at an agent beyond what the skill documents. The
-    trigger is not a content problem either: on the earlier revision, in
-    truncated copies the limit first appeared when a plain prose table row
-    (then line 2148) was included, yet each cell of that row scanned clean
-    when appended on its own, so the parser was carrying state out of the
-    template (then line 2085). That truncation test was not repeated after
-    the styles change; the span was re-read instead (see below). The same SKILL.md
-    scanned with v2.9.6 produced no such finding. The scanner's own
-    remediation says "correct the scanner if it misinterprets valid source"
-    and "incomplete analysis is not proof of malicious evasion". Review again
-    when the pin moves. Re-reviewed for the styles change (Step 0): the
-    span grew by prose only (a STYLE-line mention in the markup subagent
-    prompt, a `style: <name>` row in the frontmatter table and one checklist
-    item), with no shell syntax, network call or instruction aimed at an
-    agent beyond what the skill documents.
-- hash: sha256:882537d6f0ea44cec79fed2461529f67440e7c6b4b753c519bf141be52f27153
+    reason static_parse_limit, check expansion_boundary): the bounded static
+    parser reports "characters: observed at least 8192, limit 8192" and gives
+    up on a fragment it cannot find the end of. As of the styles change the
+    reported source range is lines 156-675 (Phase 1 and 2 prose, the Content
+    Plan format and the document-type templates). Earlier revisions reported
+    other ranges (2085-2286, then 2129-2332, then 2131-2334, all in the
+    markup-subagent prompt template) for the same reason, so the range moves
+    with edits and is not itself evidence of content. For the current range I
+    searched every line for network, execution and obfuscation patterns
+    (curl, wget, eval, command substitution, URLs, base64, sudo, rm, chmod,
+    pipes to a shell). The only hits were the sentence saying the embedded
+    Content Plan "is not executed", a "curl or JSON request" placeholder
+    inside the API-reference template, and a list item. I did not re-read
+    all 520 lines; I read the hunks changed in this revision, which are
+    prose. The same SKILL.md scanned with v2.9.6 produced no such finding.
+    The scanner's own remediation says "correct the scanner if it
+    misinterprets valid source" and "incomplete analysis is not proof of
+    malicious evasion". Review again when the pin moves.
+- hash: sha256:89a3dd59fe9f4c7273a9bf8999181eb402767712d40980fbcd1ffaea6b94a2b7
   rule_id: AE1
   file: SKILL.md
   reason: >-
-    False positive in skills/floreo/SKILL.md line 2314. Same AE1 finding and
+    False positive in skills/floreo/SKILL.md line 2329. Same AE1 finding and
     same root cause as the floreo:43 entry: the line is a row of the bulk
     migration table (`refresh-css` replaces the base CSS block "with the
     current version from `SKILL.md`"), so the prose mention of `SKILL.md`
-    resolves to the bundled file that the static_parse_limit result (source
-    lines 2131-2334, which contains this line) already marked partial. The row
-    describes a documented `scripts/migrate-floreo.sh` operation that patches
-    generated docs, not a command this skill runs, and it carries no shell
-    syntax. Verified at source along with the rest of that span (see the
-    floreo:43 reason for what was read and why the trigger is a parser limit).
+    resolves to the bundled file that the static_parse_limit result already
+    marked partial. The row describes a documented `scripts/migrate-floreo.sh`
+    operation that patches generated docs, not a command this skill runs, and
+    it carries no shell syntax. See the floreo:43 reason for what was
+    checked and why the trigger is a parser limit.
