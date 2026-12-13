@@ -54,7 +54,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;mi
   .hd::before{width:84px;right:auto;left:0;top:0}
   .hd::after{width:76px;right:auto;left:52px;top:8px}
 }
-@media print{body::before{display:none}}
+@media print{body::before{display:none}.hd::before,.hd::after,.sc>h2::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 ```
 
 ```css type=report

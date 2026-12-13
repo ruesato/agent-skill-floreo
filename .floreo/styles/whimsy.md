@@ -61,7 +61,42 @@ ul li::marker{content:"– ";color:var(--ct)}
 .fig svg{width:100%;height:auto;filter:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03' numOctaves='2' seed='3' result='t'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='t' scale='3'/%3E%3C/filter%3E%3C/svg%3E#w")}
 .fig svg text{font-family:var(--f-b);font-style:italic}
 .stat{justify-content:center}
+@media print{.hd::before,.sc::before,h2::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 :root{--squig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 5Q5 .5 10 5T20 5.5T30 4.5T40 5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");--d1:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40'%3E%3Cg fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 26.3C8 24 14.4 13 18.4 12.6C22.4 12.3 28.3 22.5 30.3 24.5M29.4 24C31.6 21.7 38 10.6 42.6 10C47 10 54 19.6 56.5 21.5'/%3E%3C/g%3E%3Cpath fill='black' stroke='none' d='M32 25L31 27L29 26.6L28 25L29 23.4L31 23.4Z'/%3E%3C/svg%3E");--d2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 48'%3E%3Cg fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M36.5 24.5Q43 23.5 50 23.6M35 28Q40 32.5 45.7 36.7M30.7 30.4Q32 37 34 43.6M27.3 28.7Q24 35.4 20 42M25 26.3Q18.5 29 12 30.6M25 22.4Q18 20 11 16.5M27 18.5Q23.7 13 20.7 7M31.3 18Q32.7 11.4 34 5M35 20.5Q40 16 46 12'/%3E%3C/g%3E%3C/svg%3E");--d3:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 48'%3E%3Cg fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 23.6C32 24 32.5 24.5 32.4 25C32.3 26 31.7 27 31 27.3C30 28 29 28 28 28C27 28 25.6 27.4 25 26.5C24.3 25.6 23.6 24 23.6 22.7C23.6 21.5 24.4 20.7 25 19.7C26 18.6 27 16.6 28.6 16C30 16 32.7 16.7 34.4 17.5C36 18 37.5 19 38.5 20.5C39.4 22 40.4 24 40 26C40 28 38.6 31 37 32C35 33.7 32 34.6 29.4 35C27 35 24.3 35 22 34C20 32.7 18 30 17 27.3C16.3 24.7 16.6 21 17.6 18.4C18.6 15.6 20.7 12.4 23 10.7C25.4 9 28.6 8 31.7 8.5C35 9 39.4 10.5 42 13C44.3 15 46 19 46.5 22.3C47 25.6 46.6 29.7 45 33C43.4 36 40.5 40 37 41.4C33.6 43 28 43.4 24 42.5C20.4 41.7 15.6 37.3 14 36'/%3E%3C/g%3E%3Cpath fill='black' stroke='none' d='M54.5 40L53.3 42L51 42L50 40L51 38L53.3 38ZM10.6 8L9 10L7 10L5.4 8L7 6L9 6Z'/%3E%3C/svg%3E")}
+```
+
+```yaml floreo-art
+art-contract: 1
+medium: loose pen-and-ink line drawing with a deadpan children's-poetry-book feel
+layers: [--ct]
+blend: normal
+background: transparent
+text-in-image: never
+line: {display-px: 3.5, jitter: 1.3, double-stroke: true, caps: round, bow: 0.04}
+fill: {mode: hatch-only, angle: 45-60, gap-px: 7, solid: dots-and-pupils-only}
+slots:
+  header: {var: --sketch, box: 300x240, ratio: 5/4, budget: 6144, per-type: true, regenerate: allowed}
+  doodle: {var: [--d1, --d2, --d3], box: 60x48, budget: 900, per-type: false, regenerate: allowed}
+  divider: {var: --squig, regenerate: fixed}
+subjects:
+  report: a long-legged bird in round glasses standing on a stack of books
+  incident: a worried teapot boiling over with steam curls and drips and a small puddle
+  plan: a winding road over hills to a signpost with a sun drawn in stroke rays
+  retro: a snail with a spiral shell looking back along its trail
+  adr: a stick figure at a fork in the road under a question mark
+  session-close: a crescent moon in a nightcap with stars and a small z
+  brief: a square robot holding a clipboard
+  api-reference: two tin cans joined by a sagging string with sound arcs
+  onboarding: a front door with a welcome mat and a potted plant and a key
+  default: a round tree with a swing and a bird
+mood: gentle, absurd, a little melancholy
+composition: one subject, centred, ground line in the bottom fifth, at least 40 percent empty paper
+avoid: [colour, grey wash, gradients, shading blobs, photorealism, text, letters, numbers, logos, real people, frames, full background scenery]
+prompt: "Black ink pen sketch on pure white, {subject}, for a {doctype}. Wobbly doubled lines, sparse diagonal hatching, lots of white space, centred, {mood}. No text."
+negative: "colour, grey, shading, gradient, text, watermark, signature, border, photo, 3d"
+raster: {width: 450, levels: 4, format: webp}
+exemplars: fences
+alt: decorative
 ```
 
 ```css type=report

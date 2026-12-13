@@ -57,6 +57,39 @@ WOB = ("url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3C
        "%3CfeDisplacementMap in='SourceGraphic' in2='t' scale='3'/%3E%3C/filter%3E%3C/svg%3E#w\")")
 
 
+BRIEF = """art-contract: 1
+medium: loose pen-and-ink line drawing with a deadpan children's-poetry-book feel
+layers: [--ct]
+blend: normal
+background: transparent
+text-in-image: never
+line: {display-px: 3.5, jitter: 1.3, double-stroke: true, caps: round, bow: 0.04}
+fill: {mode: hatch-only, angle: 45-60, gap-px: 7, solid: dots-and-pupils-only}
+slots:
+  header: {var: --sketch, box: 300x240, ratio: 5/4, budget: 6144, per-type: true, regenerate: allowed}
+  doodle: {var: [--d1, --d2, --d3], box: 60x48, budget: 900, per-type: false, regenerate: allowed}
+  divider: {var: --squig, regenerate: fixed}
+subjects:
+  report: a long-legged bird in round glasses standing on a stack of books
+  incident: a worried teapot boiling over with steam curls and drips and a small puddle
+  plan: a winding road over hills to a signpost with a sun drawn in stroke rays
+  retro: a snail with a spiral shell looking back along its trail
+  adr: a stick figure at a fork in the road under a question mark
+  session-close: a crescent moon in a nightcap with stars and a small z
+  brief: a square robot holding a clipboard
+  api-reference: two tin cans joined by a sagging string with sound arcs
+  onboarding: a front door with a welcome mat and a potted plant and a key
+  default: a round tree with a swing and a bird
+mood: gentle, absurd, a little melancholy
+composition: one subject, centred, ground line in the bottom fifth, at least 40 percent empty paper
+avoid: [colour, grey wash, gradients, shading blobs, photorealism, text, letters, numbers, logos, real people, frames, full background scenery]
+prompt: "Black ink pen sketch on pure white, {subject}, for a {doctype}. Wobbly doubled lines, sparse diagonal hatching, lots of white space, centred, {mood}. No text."
+negative: "colour, grey, shading, gradient, text, watermark, signature, border, photo, 3d"
+raster: {width: 450, levels: 4, format: webp}
+exemplars: fences
+alt: decorative"""
+
+
 def mask(var):
     return f"-webkit-mask:var({var}) center/contain no-repeat;mask:var({var}) center/contain no-repeat"
 
@@ -89,11 +122,13 @@ ul li::marker{{content:"– ";color:var(--ct)}}
 .fig svg{{width:100%;height:auto;filter:{WOB}}}
 .fig svg text{{font-family:var(--f-b);font-style:italic}}
 .stat{{justify-content:center}}
+@media print{{.hd::before,.sc::before,h2::after{{-webkit-print-color-adjust:exact;print-color-adjust:exact}}}}
 {defs}"""
 
 
 def render():
-    parts = [FRONT, "```css\n" + TOKENS + "\n```\n", "```css extra\n" + extra() + "\n```\n"]
+    parts = [FRONT, "```css\n" + TOKENS + "\n```\n", "```css extra\n" + extra() + "\n```\n",
+             "```yaml floreo-art\n" + BRIEF + "\n```\n"]
     for name, fn in sk.HEADERS.items():
         parts.append(f"```css type={name}\n:root{{--sketch:{data_uri(fn())}}}\n```\n")
     return "\n".join(parts)

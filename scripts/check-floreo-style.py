@@ -297,6 +297,155 @@ def unsafe_css(css):
     return probs
 
 
+# ---------- art brief (```yaml floreo-art) ----------
+
+BRIEF_KEYS = {"art-contract", "medium", "layers", "blend", "background", "text-in-image", "line", "fill",
+              "slots", "subjects", "mood", "composition", "avoid", "prompt", "negative", "raster",
+              "exemplars", "alt", "effects-by-css", "registration", "focal-scale", "crop"}
+MAX_BRIEF_TEXT = 200
+MAX_SLOT_BUDGET = 8 * 1024
+
+
+def _scalar(s):
+    s = s.strip()
+    if len(s) >= 2 and s[0] == s[-1] and s[0] in "\"'":
+        return s[1:-1]
+    if re.fullmatch(r"-?\d+(\.\d+)?", s):
+        return float(s) if "." in s else int(s)
+    return s
+
+
+def _split_top(s):
+    parts, depth, cur, quote = [], 0, "", ""
+    for ch in s:
+        if quote:
+            cur += ch
+            if ch == quote:
+                quote = ""
+        elif ch in "\"'":
+            quote = ch
+            cur += ch
+        elif ch in "[{":
+            depth += 1
+            cur += ch
+        elif ch in "]}":
+            depth -= 1
+            cur += ch
+        elif ch == "," and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    if cur.strip():
+        parts.append(cur)
+    return parts
+
+
+def _value(s):
+    s = s.strip()
+    if s.startswith("[") and s.endswith("]"):
+        return [_value(x) for x in _split_top(s[1:-1])]
+    if s.startswith("{") and s.endswith("}"):
+        out = {}
+        for part in _split_top(s[1:-1]):
+            k, sep, v = part.partition(":")
+            if not sep:
+                raise ValueError(f"cannot read {part.strip()!r}")
+            out[k.strip()] = _value(v)
+        return out
+    return _scalar(s)
+
+
+def parse_brief(text):
+    """Parse the small YAML subset the art brief uses: a map of scalars, inline
+    lists and inline maps, with one more level of block map under a key."""
+    root, stack = {}, [(-1, None)]
+    stack = [(-1, root)]
+    for n, raw in enumerate(text.splitlines(), 1):
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        indent = len(raw) - len(raw.lstrip(" "))
+        if "\t" in raw[:indent + 1]:
+            raise ValueError(f"line {n}: tabs are not allowed")
+        m = re.match(r"([\w.-]+):(?:\s+(.*))?$", raw.strip())
+        if not m:
+            raise ValueError(f"line {n}: cannot read {raw.strip()!r}")
+        while stack[-1][0] >= indent:
+            stack.pop()
+        parent = stack[-1][1]
+        if len(stack) > 2:
+            raise ValueError(f"line {n}: nesting deeper than two levels")
+        key, val = m.group(1), m.group(2)
+        if val is None or val == "":
+            parent[key] = {}
+            stack.append((indent, parent[key]))
+        else:
+            try:
+                parent[key] = _value(val)
+            except ValueError as e:
+                raise ValueError(f"line {n}: {e}")
+    return root
+
+
+def _brief_text(v, path, errors):
+    if isinstance(v, str):
+        if len(v) > MAX_BRIEF_TEXT:
+            errors.append(f"art brief: {path} is {len(v)} characters, over {MAX_BRIEF_TEXT}")
+        if re.search(r"://|www\.|\bhttps?\b", v, re.I):
+            errors.append(f"art brief: {path} contains a URL")
+    elif isinstance(v, list):
+        for i, x in enumerate(v):
+            _brief_text(x, f"{path}[{i}]", errors)
+    elif isinstance(v, dict):
+        for k, x in v.items():
+            _brief_text(x, f"{path}.{k}", errors)
+
+
+def check_brief(text, css_all, errors, warns):
+    try:
+        b = parse_brief(text)
+    except ValueError as e:
+        errors.append(f"art brief: {e}")
+        return
+    if b.get("art-contract") != 1:
+        errors.append("art brief: art-contract must be 1")
+    for k in b:
+        if k not in BRIEF_KEYS:
+            errors.append(f"art brief: unknown key '{k}'")
+    _brief_text(b, "brief", errors)
+    if b.get("background", "transparent") != "transparent":
+        errors.append("art brief: background must be transparent")
+    if b.get("text-in-image", "never") != "never":
+        errors.append("art brief: text-in-image must be never")
+    defined = set(re.findall(r"(--[\w-]+)\s*:", css_all))
+    layers = b.get("layers", [])
+    if not isinstance(layers, list) or not layers:
+        errors.append("art brief: layers must be a list of custom property names")
+        layers = []
+    for l in layers:
+        if not (isinstance(l, str) and re.fullmatch(r"--[\w-]+", l)):
+            errors.append(f"art brief: layer {l!r} is not a custom property name (colours are never hex here)")
+        elif l not in defined:
+            errors.append(f"art brief: layer {l} is not defined by any fence")
+    used = set(re.findall(r"var\(\s*(--[\w-]+)", css_all))
+    for name, slot in (b.get("slots") or {}).items():
+        if not isinstance(slot, dict):
+            errors.append(f"art brief: slot {name} must be a map")
+            continue
+        if slot.get("budget", 0) > MAX_SLOT_BUDGET:
+            errors.append(f"art brief: slot {name} budget {slot['budget']} is over {MAX_SLOT_BUDGET}")
+        if slot.get("regenerate") not in ("allowed", "fixed"):
+            errors.append(f"art brief: slot {name} needs regenerate: allowed or fixed")
+        v = slot.get("var", [])
+        for var in (v if isinstance(v, list) else [v]):
+            if var and var not in used:
+                errors.append(f"art brief: slot {name} var {var} is never used with var() in a fence")
+    subj = b.get("subjects") or {}
+    for t in subj:
+        if t not in DOC_TYPES:
+            warns.append(f"art brief: subjects.{t} is not a Floreo document type")
+
+
 def check_style(path, accents):
     errors, warns = [], []
     p = Path(path)
@@ -347,6 +496,14 @@ def check_style(path, accents):
     worst = len((tok + ext).encode("utf-8")) + max([len(c.encode("utf-8")) for c in typed.values()] + [0])
     if worst > MAX_FENCE_BYTES:
         errors.append(f"fences in one document total up to {worst} B, over the {MAX_FENCE_BYTES} B cap")
+    briefs = re.findall(r"```yaml floreo-art\n(.*?)\n```", body, re.S)
+    if len(briefs) > 1:
+        errors.append("more than one floreo-art fence")
+    css_all = strip_comments(tok + "\n" + ext + "\n" + "\n".join(typed.values()))
+    if briefs:
+        check_brief(briefs[0], css_all, errors, warns)
+    if re.search(r"mask\s*:", css_all) and "print-color-adjust" not in css_all:
+        warns.append("masked art needs print-color-adjust:exact or it will not print")
     named = [("token fence", tok), ("extra fence", ext)] + [(f"type={t} fence", c) for t, c in typed.items()]
     for name, css in named:
         for prob in unsafe_css(css):
