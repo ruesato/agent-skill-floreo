@@ -67,7 +67,7 @@ line: {display-px: 3.5, jitter: 1.3, double-stroke: true, caps: round, bow: 0.04
 fill: {mode: hatch-only, angle: 45-60, gap-px: 7, solid: dots-and-pupils-only}
 slots:
   header: {var: --sketch, box: 300x240, ratio: 5/4, budget: 6144, per-type: true, regenerate: allowed}
-  doodle: {var: [--d1, --d2, --d3], box: 60x48, budget: 900, per-type: false, regenerate: allowed}
+  doodle: {var: [--d1, --d2, --d3], box: 60x48, budget: 900, per-type: false, regenerate: allowed, subject: three small marks that echo the document theme and are drawn with the same pen}
   divider: {var: --squig, regenerate: fixed}
 subjects:
   report: a long-legged bird in round glasses standing on a stack of books

@@ -28,7 +28,9 @@ A small YAML subset: a map of scalars, inline lists (`[a, b]`) and inline maps (
 | `blend` | `normal` or `multiply`. How layers overlap, applied by the style's CSS |
 | `background` | `transparent` (fixed) |
 | `text-in-image` | `never` (fixed) |
-| `slots.<name>` | `var` (custom property or list of them, each used with `var()` in a fence), `box` (viewBox WxH), `ratio`, `budget` (bytes after encoding, at most 8192), `per-type` (subject follows `floreo:type`), `regenerate` (`allowed` or `fixed`) |
+| `slots.<name>` | `var` (custom property or list of them, each used with `var()` in a fence), `box` (viewBox WxH), `ratio`, `budget` (bytes of the SVG text before percent-encoding, at most 8192), `per-type` (subject follows `floreo:type`), `regenerate` (`allowed` or `fixed`) |
+| `line` and `fill` | Pen rules in display pixels: the stroke width as it appears on the page, so scale it to the slot's `box` (a 300-wide box shown at about 490 px needs a stroke near 2.2 user units for 3.5 display px). `jitter` is in display pixels, `bow` is a fraction of line length |
+| `slots.<name>.subject` | Optional subject for a slot whose picture is not per document type (such as the doodles) |
 | `subjects.<type>` | One line per document type, mirroring the type fences |
 | `mood`, `composition` | A few words each |
 | `avoid` | List of things never drawn |

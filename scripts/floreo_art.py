@@ -139,7 +139,9 @@ def scan_figure_safety(svg_text):
 # ---------- art region ----------
 
 REGION = re.compile(r"/\* floreo:art \*/(.*?)/\* /floreo:art \*/", re.S)
-DECL = re.compile(r"(--[\w-]+)\s*:\s*url\(\s*(\"|')(.*?)\2\s*\)", re.S)
+# a CSS string cannot contain its own quote, so a stray quote inside the SVG
+# leaves text behind that parse_region reports
+DECL = re.compile(r"(--[\w-]+)\s*:\s*url\(\s*(?:\"([^\"]*)\"|'([^']*)')\s*\)", re.S)
 
 
 def parse_region(body):
@@ -147,7 +149,7 @@ def parse_region(body):
     css = re.sub(r"/\*.*?\*/", "", body, flags=re.S)
     probs, vars_ = [], {}
     for m in DECL.finditer(css):
-        var, uri = m.group(1), m.group(3)
+        var, uri = m.group(1), m.group(2) if m.group(2) is not None else m.group(3)
         if not uri.startswith("data:image/svg+xml,"):
             probs.append(f"{var}: art values must be data:image/svg+xml URIs (raster art is not supported yet)")
             continue

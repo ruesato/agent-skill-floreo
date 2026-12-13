@@ -101,6 +101,11 @@ with tempfile.TemporaryDirectory() as t:
     bad("words in a mask", swap_sketch(f"<svg {NSX} {VB}><text x='1' y='5'>hello</text></svg>"))
     bad("style attribute", swap_sketch(f"<svg {NSX} {VB}><path d='M0 0L9 9' style='stroke:red'/></svg>"))
     bad("over budget", swap_sketch(f"<svg {NSX} {VB}><path d='" + "M0 0L9 9" * 1500 + "' stroke='black'/></svg>"))
+    def break_quote(doc):
+        head, rest = doc.split("/* floreo:art */", 1)
+        rest = re.sub(r"(--sketch:url\(\".*?viewBox=)'([^']*)'", lambda m: m.group(1) + '"' + m.group(2) + '"', rest, count=1, flags=re.S)
+        return head + "/* floreo:art */" + rest
+    bad("double quote inside the url string", break_quote)
     bad("rule outside :root", lambda d: d.replace("/* /floreo:art */", ".hd{display:none}\n/* /floreo:art */", 1))
     bad("raster value", lambda d: d.replace("/* /floreo:art */", ":root{--d9:url(\"data:image/png;base64,AAAA\")}\n/* /floreo:art */", 1))
     bad("meta missing", lambda d: re.sub(r'<meta name="floreo:art"[^>]*>', "", d))
