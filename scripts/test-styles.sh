@@ -93,5 +93,17 @@ if [ -n "${last:-}" ]; then
     expect fail "styled document fails: $b" bash scripts/check-floreo.sh "$tmp/bad-$b.html"
   done
 fi
+# The brief example in skills/style/SKILL.md must stay valid.
+python3 -I - "$tmp" <<'PYEOF' || fail=1
+import re, sys
+s = open("skills/style/SKILL.md").read()
+brief = re.search(r"```yaml\n(.*?)```", s, re.S).group(1)
+doc = ("---\nname: probe\ndescription: probe\nfloreo-contract: 1\naccent-policy: brand\n---\n\n"
+       "```css\n:root{--ca:#b84a22;--sketch:none;--ct:light-dark(#222,#eee)}\n```\n\n"
+       "```css extra\n.x{mask:var(--sketch);-webkit-mask:var(--sketch);print-color-adjust:exact}\n```\n\n"
+       "```yaml floreo-art\n" + brief + "```\n")
+open(sys.argv[1] + "/probe.md", "w").write(doc)
+PYEOF
+expect pass "style skill example brief passes the checker" python3 scripts/check-floreo-style.py "$tmp/probe.md"
 python3 -I scripts/test-art.py || fail=1
 exit $fail

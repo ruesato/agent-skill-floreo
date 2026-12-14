@@ -1206,7 +1206,7 @@ A fence for another document type is never copied into the document. A style's `
 
 **Hard rules, which a style may not break:** contrast (4.5:1 for body text, 3:1 for large text and UI, in both themes), self-containment, a `light-dark()` pair for every colour, the print block, and `prefers-reduced-motion`. **Taste rules, which only warn:** the default style's no shadows, no gradients, no side stripes and one accent.
 
-From a clone of the Floreo repository, `scripts/check-floreo-style.py <style-file>` checks a style by hand and `scripts/check-floreo.sh` checks the rendered document. Copies from Anthropic's plugin directory leave `scripts/` out, so check the rules above by reading.
+To write or revise a style, use the `style` skill (`/floreo:style`). From a clone of the Floreo repository, `scripts/check-floreo-style.py <style-file>` checks a style by hand and `scripts/check-floreo.sh` checks the rendered document. Copies from Anthropic's plugin directory leave `scripts/` out, so check the rules above by reading.
 
 ---
 

@@ -92,7 +92,7 @@ Install Floreo as a Gemini CLI extension, then restart Gemini CLI:
 gemini extensions install https://github.com/ruesato/agent-skill-floreo
 ```
 
-Floreo needs a Gemini CLI release that supports Agent Skills. After the restart, `/skills list` shows Floreo's four skills, and Gemini uses them when a request matches, such as "draft a Floreo report on this week's incidents". The `/floreo`, `/floreo:draft`, `/floreo:setup`, and `/floreo:unsetup` commands work as they do in Claude Code. Run `gemini extensions update floreo` to pick up new versions.
+Floreo needs a Gemini CLI release that supports Agent Skills. After the restart, `/skills list` shows Floreo's five skills, and Gemini uses them when a request matches, such as "draft a Floreo report on this week's incidents". The `/floreo`, `/floreo:draft`, `/floreo:style`, `/floreo:setup`, and `/floreo:unsetup` commands work as they do in Claude Code. Run `gemini extensions update floreo` to pick up new versions.
 
 ### OpenAI Codex
 
@@ -288,9 +288,9 @@ Every Floreo document includes:
 
 ## What Floreo runs, writes, and sends
 
-Floreo is four skills, which are written instructions the agent follows. The plugin has no hooks, no MCP servers, and no programs that run when it loads. The `commands/` folder holds four Gemini CLI command files, and each one is a short prompt that tells Gemini to use one of the skills. The copy in Anthropic's plugin directory holds only the skills, this README, the license, and the icon, so it has no `commands/` or `scripts/` folder.
+Floreo is five skills, which are written instructions the agent follows. The plugin has no hooks, no MCP servers, and no programs that run when it loads. The `commands/` folder holds five Gemini CLI command files, and each one is a short prompt that tells Gemini to use one of the skills. The copy in Anthropic's plugin directory holds only the skills, this README, the license, and the icon, so it has no `commands/` or `scripts/` folder.
 
-- **Writes.** Drafts (`.md`) and rendered pages (`.html`) go in the project's `docs/` folder, or the folder the project already uses for documents. Floreo adds a `-v2` suffix instead of overwriting an existing file. `/floreo:setup` appends a `## floreo` section to the project's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`, and creates `CLAUDE.md` or `AGENTS.md` if none exists. `/floreo:unsetup` removes that section and nothing else.
+- **Writes.** Drafts (`.md`) and rendered pages (`.html`) go in the project's `docs/` folder, or the folder the project already uses for documents. Floreo adds a `-v2` suffix instead of overwriting an existing file. `/floreo:style` writes one file, `.floreo/styles/<name>.md`, and asks before changing a style that already exists. `/floreo:setup` appends a `## floreo` section to the project's `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`, and creates `CLAUDE.md` or `AGENTS.md` if none exists. `/floreo:unsetup` removes that section and nothing else.
 - **Runs.** The render step can hand the HTML markup to a subagent on a smaller model, such as Haiku in Claude Code. If the separate `impeccable` skill is installed and the project has a `PRODUCT.md`, Floreo runs `/impeccable polish` on the finished page. Floreo does not run shell commands on its own. The skill mentions three scripts in this repository that you or your agent can run by hand: `scripts/check-floreo.sh` and `scripts/check-floreo-style.py` only read `.html` and style files and report problems, and `scripts/migrate-floreo.sh` updates `.html` files in a folder you name, keeping a `.bak` copy of each, or writes `.md` files beside them.
 - **Sends and fetches.** Nothing. Floreo makes no network requests, and the pages it writes load no fonts, stylesheets, scripts, or images from the web. A page stores one value in the browser, the reader's light or dark choice (`localStorage` key `floreo-theme`), and its copy buttons write to the clipboard only when clicked.
 
