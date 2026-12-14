@@ -101,6 +101,8 @@ The palette is warm stone, not clinical white — chosen to feel like paper, not
 
 This system explicitly rejects four things: the SaaS dashboard aesthetic (dark sidebars, metric cards, gradient accents); AI-generated generic output (uniform padding everywhere, identical card grids, the visual signature of no one making choices); the corporate report PDF (gray on gray, correct but forgettable); and the marketing landing page (hero sections, gradient headlines, energy performing in place of substance).
 
+**Styles.** The rules in this document describe the default style. An optional style (`.floreo/styles/<name>.md`) may depart from its taste rules (no shadows, no gradients, no side stripes, one accent) and only warns when it does. It may not break the hard rules, which are contrast in both themes, self-containment, a `light-dark()` pair for every colour, the print block and reduced motion. The checker enforces the hard rules.
+
 **Key Characteristics:**
 - Warm stone neutrals, never clinical white or reflexively dark
 - Three font stacks with strict roles: serif for display, sans for body, mono for metadata

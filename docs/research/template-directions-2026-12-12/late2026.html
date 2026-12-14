@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Late 2026 directions</title>
+<style>
+:root{--bg:#e9e6e1;--ink:#1c1917;--quiet:#57534e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;padding:32px 16px 56px}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:400 1.9rem/1.2 Charter,Georgia,serif;letter-spacing:-.02em}
+.lede{color:var(--quiet);max-width:64ch;margin:.5rem 0 2.2rem}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,360px)) minmax(240px,1fr);gap:24px;align-items:start;margin-bottom:3rem}
+.cap h2{font:600 1.05rem system-ui;margin-bottom:.35rem}
+.cap p{font-size:.86rem;color:var(--quiet);margin-bottom:.7rem;max-width:44ch}
+.cap ul{list-style:none;font-size:.82rem;color:var(--quiet);max-width:44ch}
+.cap li{padding:.35rem 0;border-top:1px solid #cfcac2}
+.cap li b{color:var(--ink);font-weight:600}
+.tag{display:inline-block;font:600 .66rem ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;border:1px solid #b9b2a5;border-radius:3px;padding:.15rem .4rem;margin-bottom:.6rem;color:var(--quiet)}
+.label{font:500 .7rem ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--quiet);margin-bottom:.5rem}
+.card{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.12)}
+.row>div:not(.cap){container-type:inline-size}
+@media(max-width:1020px){.row{grid-template-columns:1fr 1fr}.cap{grid-column:1/-1}}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+
+/* ===== SPEC SHEET ===== */
+.spec{--paper:#f3efe4;--ink:#25281d;--quiet:#5b5e4c;--hair:#c9c3b0;--clay:#b86a4b;--spike:#22b8b0;--spiketx:#0b6a67;
+  background:var(--paper);color:var(--ink);padding:11% 7% 6%;display:flex;flex-direction:column;font-size:3.3cqw;line-height:1.5}
+.spec .marks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spec .ruler{position:absolute;left:7%;right:7%;top:4.6%;height:2.4cqw;
+  background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 2.5cqw) top/100% 1.2cqw no-repeat,
+             repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 12.5cqw) top/100% 2.4cqw no-repeat;opacity:.7}
+.spec .mono{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;font-size:2.55cqw}
+.spec .hd{display:flex;justify-content:space-between;color:var(--quiet);padding-bottom:2.2cqw;border-bottom:1px solid var(--ink)}
+.spec h2{font:400 8cqw/1.08 Charter,"Iowan Old Style",Georgia,serif;letter-spacing:-.02em;margin:4cqw 0 1.6cqw}
+.spec .sub{color:var(--quiet);max-width:34ch}
+.spec dl{margin-top:3.5cqw}
+.spec .r{display:flex;align-items:baseline;gap:1.6cqw;padding:1.3cqw 0}
+.spec dt{color:var(--quiet)}
+.spec .lead{flex:1;border-bottom:1px dotted #8a8c78;transform:translateY(-.6cqw)}
+.spec dd{font-weight:600}
+.spec .fig{margin-top:auto}
+.spec .fig svg{width:100%;display:block}
+.spec .prov{display:grid;grid-template-columns:repeat(4,1fr);gap:2cqw;border-top:1px solid var(--ink);margin-top:3.5cqw;padding-top:2.2cqw}
+.spec .prov b{display:block;font:500 2.1cqw ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--quiet);margin-bottom:.5cqw}
+.spec .prov span{font-size:2.9cqw;font-weight:600}
+.spec .prov i{display:inline-block;width:1.9cqw;height:1.9cqw;border-radius:50%;background:var(--spike);margin-right:1cqw;vertical-align:.1cqw}
+
+/* spec page */
+.spec.pg{padding:8% 7% 6%}
+.spec .body{display:grid;grid-template-columns:23% 1fr;gap:4cqw;margin-top:4cqw}
+.spec .notes{color:#8f4a2f;font:500 2.4cqw/1.5 ui-monospace,Menlo,monospace}
+.spec .notes p{margin-bottom:11cqw}
+.spec .notes p:first-child{margin-top:11.5cqw}
+.spec h3{font:400 5.4cqw/1.15 Charter,Georgia,serif;letter-spacing:-.01em;margin-bottom:2.4cqw}
+.spec h3 small{font:500 2.5cqw ui-monospace,Menlo,monospace;letter-spacing:.1em;color:var(--spiketx);margin-right:2cqw;vertical-align:.8cqw}
+.spec p.t{margin-bottom:2.6cqw;max-width:48ch}
+.spec .req{list-style:none;margin:2cqw 0 3cqw;border-top:1px solid var(--hair)}
+.spec .req li{display:grid;grid-template-columns:9cqw 1fr;padding:1.6cqw 0;border-bottom:1px solid var(--hair)}
+.spec .req code{font:500 2.5cqw ui-monospace,Menlo,monospace;color:var(--spiketx);letter-spacing:.06em;padding-top:.4cqw}
+.spec table{width:100%;border-collapse:collapse;font-size:3cqw}
+.spec th{font:500 2.2cqw ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;text-align:left;color:var(--quiet);padding:1.2cqw 0;border-bottom:1px solid var(--ink)}
+.spec td{padding:1.6cqw 0;border-bottom:1px solid var(--hair)}
+.spec tr.pick td:first-child{box-shadow:inset .9cqw 0 0 var(--spike);padding-left:2.4cqw;font-weight:600}
+.spec .pgft{margin-top:auto;display:flex;justify-content:space-between;color:var(--quiet);border-top:1px solid var(--ink);padding-top:2cqw}
+
+/* ===== TINTED GLASS ===== */
+.glass{--ink:#12222a;--quiet:#3f545d;--glass:.58;
+  background:#dfe9ea;color:var(--ink);font-size:3.3cqw;line-height:1.5}
+.glass .bd{position:absolute;inset:0;overflow:hidden}
+.glass .bd i{position:absolute;border-radius:50%;filter:blur(9cqw)}
+.glass .bd .a{width:78cqw;height:78cqw;left:-24cqw;top:-18cqw;background:#62cdc4}
+.glass .bd .b{width:70cqw;height:70cqw;right:-26cqw;top:34cqw;background:#9ec0ee}
+.glass .bd .c{width:64cqw;height:64cqw;left:8cqw;bottom:-26cqw;background:#f3cf9f}
+.glass .pn{position:absolute;background:rgba(255,255,255,var(--glass));backdrop-filter:blur(5cqw) saturate(1.35);-webkit-backdrop-filter:blur(5cqw) saturate(1.35);
+  border:1px solid rgba(255,255,255,.78);border-radius:5.5cqw;box-shadow:0 2cqw 6cqw rgba(18,34,42,.12),inset 0 1px 0 rgba(255,255,255,.95)}
+.glass .chip{font:600 2.5cqw system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#0b5b57}
+.glass h2{font:650 7.6cqw/1.1 system-ui,-apple-system,"Helvetica Neue",sans-serif;letter-spacing:-.025em;margin-top:2.4cqw}
+.glass .p1{left:7%;right:7%;top:8%;padding:6cqw}
+.glass .p2{left:7%;right:7%;top:46%;padding:5cqw 6cqw;--glass:.72}
+.glass .p2 p{max-width:40ch}
+.glass .row3{position:absolute;left:7%;right:7%;bottom:7%;display:grid;grid-template-columns:repeat(3,1fr);gap:2.6cqw}
+.glass .row3 .pn{position:static;border-radius:99cqw;padding:2.6cqw 3cqw;text-align:center;font-weight:600;font-size:3cqw;--glass:.66}
+.glass .row3 em{display:block;font:500 2.1cqw system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--quiet);font-style:normal}
+.glass .nav{left:7%;top:5.5%;padding:2cqw 3.6cqw;border-radius:99cqw;display:flex;gap:4cqw;font-weight:600;font-size:2.8cqw;--glass:.62;right:auto}
+.glass .nav span{color:var(--quiet)}
+.glass .nav span.on{color:#0b5b57}
+.glass .main{left:7%;right:7%;top:15%;bottom:14%;padding:6cqw;--glass:.88}
+.glass .main h3{font:650 5.6cqw/1.15 system-ui,sans-serif;letter-spacing:-.02em;margin-bottom:2.4cqw}
+.glass .main p{margin-bottom:2.6cqw;max-width:48ch}
+.glass .call{position:static;margin-top:3cqw;padding:3.4cqw 4cqw;border-radius:3.6cqw;background:rgba(98,205,196,.26);border:1px solid rgba(11,91,87,.28);box-shadow:none;backdrop-filter:none}
+.glass .call b{color:#0b5b57}
+.glass .ft{position:absolute;left:9%;right:9%;bottom:5%;display:flex;justify-content:space-between;font-size:2.5cqw;color:var(--quiet)}
+@media (prefers-reduced-transparency:reduce){.glass .pn{backdrop-filter:none;background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Two late-2026 directions</h1>
+<p class="lede">Original sketches, not third-party images. Each style is shown as a cover and an inner page, because the real test is whether body text stays easy to read. Spike color is inspired by Pantone's Aqua Splash, with the exact hex approximated.</p>
+
+<!-- ============ SPEC SHEET ============ -->
+<section class="row">
+  <div>
+    <div class="label">Cover</div>
+    <div class="card spec">
+      <svg class="marks" viewBox="0 0 100 125" preserveAspectRatio="none" fill="none" stroke="#25281d" stroke-width=".28" aria-hidden="true">
+        <path d="M1 4V1H4M96 1H99V4M1 121V124H4M96 124H99V121"/>
+      </svg>
+      <div class="ruler"></div>
+      <div class="hd mono"><span>Spec 014</span><span>Rev C · 2026-12-04</span></div>
+      <h2>Move billing events to a queue</h2>
+      <p class="sub">Decision record for the platform team.</p>
+      <dl>
+        <div class="r"><dt>Status</dt><span class="lead"></span><dd>Accepted</dd></div>
+        <div class="r"><dt>Supersedes</dt><span class="lead"></span><dd>ADR 009</dd></div>
+                <div class="r"><dt>Latency target</dt><span class="lead"></span><dd>p95 under 400 ms</dd></div>
+      </dl>
+      <div class="fig">
+        <svg viewBox="0 0 200 64" fill="none" stroke="#25281d" stroke-width=".7" font-family="ui-monospace,Menlo,monospace" font-size="5.4" aria-hidden="true">
+          <rect x="4" y="16" width="52" height="26"/><rect x="74" y="16" width="52" height="26"/><rect x="144" y="16" width="52" height="26"/>
+          <path d="M56 29H74M126 29H144"/><path d="M71 26.6L74 29L71 31.4M141 26.6L144 29L141 31.4"/>
+          <g fill="#25281d" stroke="none"><text x="30" y="31.5" text-anchor="middle">BILLING</text><text x="100" y="31.5" text-anchor="middle">QUEUE</text><text x="170" y="31.5" text-anchor="middle">LEDGER</text></g>
+          <g fill="#22b8b0" stroke="#25281d"><circle cx="8" cy="12" r="4.6"/><circle cx="78" cy="12" r="4.6"/><circle cx="148" cy="12" r="4.6"/></g>
+          <g fill="#25281d" stroke="none" text-anchor="middle" font-size="5.2" font-weight="700"><text x="8" y="13.9">1</text><text x="78" y="13.9">2</text><text x="148" y="13.9">3</text></g>
+          <path d="M4 52H196M4 49V55M196 49V55" stroke-width=".6"/>
+          <g fill="#5b5e4c" stroke="none" text-anchor="middle"><text x="100" y="62">P95 UNDER 400 MS END TO END</text></g>
+        </svg>
+        <div class="mono" style="color:var(--quiet);margin-top:1.4cqw">Fig. 01 · Event path</div>
+      </div>
+      <div class="prov">
+        <div><b>Sources</b><span>6 cited</span></div>
+        <div><b>Drafted</b><span>Agent</span></div>
+        <div><b>Reviewed</b><span>Human</span></div>
+        <div><b>Checks</b><span><i></i>4 of 4</span></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="label">Inner page</div>
+    <div class="card spec pg">
+      <svg class="marks" viewBox="0 0 100 125" preserveAspectRatio="none" fill="none" stroke="#25281d" stroke-width=".28" aria-hidden="true">
+        <path d="M1 4V1H4M96 1H99V4M1 121V124H4M96 124H99V121"/>
+      </svg>
+      <div class="hd mono"><span>Spec 014 · Rev C</span><span>p. 2 of 5</span></div>
+      <div class="body">
+        <div class="notes"><p>Note 2.1<br>Source: incident 4471, Nov 12</p><p>Note 2.2<br>Reviewed by Platform, Dec 3</p></div>
+        <div>
+          <h3><small>2</small>Decision</h3>
+          <p class="t">Billing events move from the nightly export to a durable queue. Consumers write to the ledger idempotently, so a retry never double-charges.</p>
+          <ul class="req">
+            <li><code>R-01</code><span>Every event carries a stable key.</span></li>
+            <li><code>R-02</code><span>Failed writes retry three times, then page.</span></li>
+          </ul>
+          <table>
+            <tr><th>Option</th><th>Cost</th><th>Risk</th></tr>
+            <tr class="pick"><td>Queue</td><td>$42k</td><td>Low</td></tr>
+            <tr><td>Batch plus</td><td>$18k</td><td>High</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="pgft mono"><span>Drafted by agent 11:02</span><span>Reviewed 11:40</span></div>
+    </div>
+  </div>
+  <div class="cap">
+    <span class="tag">Direction 1 · my pick</span>
+    <h2>Spec sheet</h2>
+    <p>A document that shows its structure: ticks and crop marks on the cover, dotted-leader fact lists, numbered callouts tied to figures, margin notes, and a proof-of-process strip. Olive-ink on cream with one aqua spike, and a darker clay for margin notes (5.7:1).</p>
+    <ul>
+      <li><b>Best for:</b> ADRs, API references, incident reports, onboarding guides.</li>
+      <li><b>New component worth keeping:</b> the provenance strip (sources, who drafted, who reviewed, checks passed). It could ship in every template.</li>
+      <li><b>Contrast:</b> ink on cream is about 13:1. Aqua is fill-only; teal text (#0B6A67) is about 5.6:1.</li>
+      <li><b>Risk:</b> crop marks and ticks are decoration, which PRODUCT.md discourages. Keep them on the cover only; leaders, callouts and notes do real work.</li>
+      <li><b>Cost:</b> pure CSS and inline SVG. No images or fonts.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TINTED GLASS ============ -->
+<section class="row">
+  <div>
+    <div class="label">Cover</div>
+    <div class="card glass">
+      <div class="bd"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+      <div class="pn p1">
+        <div class="chip">Proposal · Dec 2026</div>
+        <h2>Three ways to speed up checkout</h2>
+      </div>
+      <div class="pn p2">
+        <p>We compared three options on cost, risk and time to ship. One is reversible and fits this quarter.</p>
+      </div>
+      <div class="row3">
+        <div class="pn"><em>Options</em>3</div>
+        <div class="pn"><em>Risk</em>Low</div>
+        <div class="pn"><em>Decide by</em>Fri</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="label">Inner page</div>
+    <div class="card glass">
+      <div class="bd"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+      <div class="pn nav"><span class="on">Summary</span><span>Options</span><span>Risks</span></div>
+      <div class="pn main">
+        <h3>Recommendation</h3>
+        <p>Ship the cached cart first. It cuts median checkout time by a third, needs no schema change, and can be switched off in one deploy if it misbehaves.</p>
+        <p>The other two options are larger bets. They stay on the table for next quarter once we have real numbers.</p>
+        <div class="pn call"><b>Why now.</b> Peak season starts in six weeks, and this is the only option that lands before it.</div>
+      </div>
+      <div class="ft"><span>Checkout proposal</span><span>p. 2 of 4</span></div>
+    </div>
+  </div>
+  <div class="cap">
+    <span class="tag">Direction 3 · opt-in</span>
+    <h2>Tinted glass, kept legible</h2>
+    <p>Frosted panels over a quiet blurred backdrop, with a hairline highlight and soft shadow. The rule that keeps it honest: body text always sits on a panel that is at least 85 percent opaque, and only titles and chips ride on lighter glass.</p>
+    <ul>
+      <li><b>Best for:</b> proposals and stakeholder summaries, short documents. Not dense reference material.</li>
+      <li><b>Contrast:</b> ink on the body panel is above 14:1 even over the aqua blob, the worst case in this backdrop.</li>
+      <li><b>Controls:</b> one token (<code>--glass</code>) sets panel opacity, so a clear-to-tinted slider is cheap. It needs a solid fallback when <code>backdrop-filter</code> is unavailable, a print override that flattens panels, and a reduced-transparency rule (browser support for that media query is limited as far as I know, so pair it with a manual toggle).</li>
+      <li><b>Risk:</b> it fights the anti-gradient and anti-SaaS principles, it dates quickly, and blur on long scrolling pages can be heavy.</li>
+      <li><b>Suggestion:</b> ship it as a variant of Spec sheet or Minimalism (panel tokens only), not as its own template.</li>
+    </ul>
+  </div>
+</section>
+</div>
+</body>
+</html>

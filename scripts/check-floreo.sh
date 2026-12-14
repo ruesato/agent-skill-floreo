@@ -55,6 +55,8 @@ if [ ${#FILES[@]} -eq 0 ]; then
   exit 2
 fi
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # count_matches PATTERN STRING — number of regex matches, 0 if none.
 # No pipefail so `grep | wc` returns wc's status (0) even when grep finds nothing.
 count_matches() { grep -oE "$1" <<<"$2" 2>/dev/null | wc -l | tr -d ' '; }
@@ -184,8 +186,8 @@ check_file() {
 
   # --- data-floreo-id on <section> elements (ERROR if any section lacks it) ---
   local sec_total sec_with_id
-  sec_total=$(count_matches '<section' "$content")
-  sec_with_id=$(count_matches '<section[^>]*data-floreo-id=' "$content")
+  sec_total=$(count_matches '<section[[:space:]>]' "$content")
+  sec_with_id=$(count_matches '<section[[:space:]][^>]*data-floreo-id=' "$content")
   if [ "$sec_total" -gt 0 ] && [ "$sec_with_id" -ne "$sec_total" ]; then
     echo "  ERROR  $((sec_total - sec_with_id))/$sec_total <section> missing data-floreo-id"; ferr=1
   fi
@@ -218,7 +220,9 @@ check_file() {
   local dark_block
   dark_block=$(sed -n '/prefers-color-scheme:dark/,$p' <<<"$content")
   for var in --cab --cw-bg --cg-bg; do
-    if grep -qE -- "${var}:light-dark\(" <<<"$content" 2>/dev/null; then
+    if ! grep -qE -- "${var}[:)]|var\(${var}" <<<"$content" 2>/dev/null; then
+      : # layout pages with their own tokens neither define nor use this one
+    elif grep -qE -- "${var}:light-dark\(" <<<"$content" 2>/dev/null; then
       : # paired through light-dark()
     elif grep -qE -- "${var}:" <<<"$dark_block" 2>/dev/null; then
       : # overridden in a dark-mode block
@@ -252,8 +256,50 @@ check_file() {
   fi
 
   # --- max-width on .pg (ERROR if missing — mobile responsive) ---
-  if ! grep -qE '\.pg\{[^}]*max-width' <<<"$content" 2>/dev/null; then
+  if ! tr '\n' ' ' <<<"$content" | grep -qE '\.pg\{[^}]*max-width' 2>/dev/null; then
     echo "  ERROR  .pg missing max-width (mobile responsive)"; ferr=1
+  fi
+
+  # --- Styled documents (ERROR on hard-rule breaks; taste rules never reach here) ---
+  # A document is styled when it carries the floreo:style meta. Plain documents
+  # are not run through the contrast pass, so older baselines are unaffected.
+  local mstyle
+  mstyle=$(first_match 'name="floreo:style"[^>]*content="[^"]*"' "$content")
+  if [ -n "$mstyle" ]; then
+    local nopen nclose
+    nopen=$(count_matches '/\* floreo:style \*/' "$content")
+    nclose=$(count_matches '/\* /floreo:style \*/' "$content")
+    if [ "$nopen" -ne 1 ] || [ "$nclose" -ne 1 ]; then
+      echo "  ERROR  floreo:style meta present but style region markers are missing or duplicated ($nopen open, $nclose close)"; ferr=1
+    fi
+    if ! grep -qE '@media[[:space:]]*print' <<<"$content" 2>/dev/null; then
+      echo "  ERROR  styled document has no @media print block"; ferr=1
+    fi
+    if grep -qE '(animation|transition)[[:space:]]*:' <<<"$content" 2>/dev/null && ! grep -qE 'prefers-reduced-motion' <<<"$content" 2>/dev/null; then
+      echo "  ERROR  styled document animates but has no prefers-reduced-motion rule"; ferr=1
+    fi
+    if command -v python3 >/dev/null 2>&1; then
+      local cres
+      cres=$(python3 -I "$SCRIPT_DIR/check-floreo-style.py" --doc "$file" 2>&1 | grep -E '^  (ERROR|WARN)')
+      if [ -n "$cres" ]; then
+        echo "$cres"
+        grep -q '^  ERROR' <<<"$cres" && ferr=1
+        grep -q '^  WARN' <<<"$cres" && fwarn=1
+      fi
+    else
+      echo "  WARN   python3 not found; skipped the contrast pass for this styled document"; fwarn=1
+    fi
+  fi
+
+  # --- Inline SVG safety and generated art (any document) ---
+  if command -v python3 >/dev/null 2>&1; then
+    local ares
+    ares=$(python3 -I "$SCRIPT_DIR/floreo_art.py" scan-doc "$file" 2>&1 | grep -E '^  (ERROR|WARN)')
+    if [ -n "$ares" ]; then
+      echo "$ares"
+      grep -q '^  ERROR' <<<"$ares" && ferr=1
+      grep -q '^  WARN' <<<"$ares" && fwarn=1
+    fi
   fi
 
   # --- Content advisories (WARN — presentation rules from the Quality Checklist) ---

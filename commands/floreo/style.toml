@@ -1,0 +1,6 @@
+description = "Write or revise a Floreo style file (.floreo/styles/<name>.md) and check how it looks."
+prompt = """
+Activate the `style` skill from the Floreo extension and follow its instructions for this request:
+
+{{args}}
+"""
