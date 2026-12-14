@@ -80,6 +80,15 @@ A style whose brief has a `raster: {width, levels, format}` setting also accepts
 
 `scripts/floreo_art.py` checks a raster value with the standard library: PNG or WebP only, a valid container (PNG chunk checksums, WebP size field), only image chunks (any PNG chunk except IHDR, PLTE, tRNS, IDAT and IEND, and any WebP chunk except VP8X, VP8L, VP8 and ALPH, is refused, so EXIF, XMP, text, colour profiles and animation cannot ride along), an alpha channel, at most 600 px on a side, at most the brief's `raster.width` and format, and the slot `budget` in bytes of the file before base64. It cannot decode WebP, so it does not verify that the image is a clean mask; the helper guarantees that by construction.
 
+## Decisions
+
+Settled by the owner on 2026-12-14.
+
+- **Shipped art stays as the fallback.** The shipped `type=` sketch stays in the style region (`/* floreo:style */`) when a generated `/* floreo:art */` value overrides `--sketch`. The generated art wins by coming later, and the style still copies verbatim.
+- **The wobble filter stays.** Whimsy keeps its `feTurbulence` wobble filter on all `.fig svg`s, data charts included.
+- **No artist names.** Shipped `floreo-art` briefs describe medium, mood, line and fill rules and never name artists.
+- **Pen rules are described, not bundled.** The brief and the loader skill describe the jitter, double-stroke and hatch rules (the `line`, `fill` and `registration` keys), so an agent drawing SVG writes a short one-off script of its own. `scripts/sketches/rough.py` is a maintainer tool and is never shipped in the plugin directory copy (which leaves out `scripts/` and `.py` files).
+
 ## Not done yet
 
-A second fresh-agent run of the authoring skill (`skills/style/SKILL.md`, which covers writing a brief and promoting art into a style), and real image-model tests of multi-layer styles like Riso.
+Real image-model tests of multi-layer styles like Riso. A second fresh-agent run of the authoring skill is done (2026-12-14, two runs).
