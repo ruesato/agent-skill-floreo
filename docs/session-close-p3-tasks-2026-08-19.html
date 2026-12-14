@@ -79,7 +79,7 @@ if(!list)return;
 document.querySelectorAll('main h2').forEach(function(h,i){
 if(!h.id)h.id='s'+i;
 var li=document.createElement('li');
-li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';
+{const ta=document.createElement('a');ta.href='#'+h.id;ta.textContent=h.textContent;li.appendChild(ta)}
 list.appendChild(li);
 });
 var obs=new IntersectionObserver(function(entries){

@@ -45,7 +45,7 @@ version: 2
 scanner_version: 2.13.9
 rules: []
 fingerprints:
-- hash: sha256:70bc6910ea993b6f7135c03ff00da6f8d7d3ad2ae5ae3adec293e4f06d5c155d
+- hash: sha256:4d51b6701e388c56c67ed3d7665ce2a1322063054248fdad337a498ffcda6326
   rule_id: AE1
   file: SKILL.md
   reason: >-
@@ -73,7 +73,7 @@ fingerprints:
     The scanner's own remediation says "correct the scanner if it
     misinterprets valid source" and "incomplete analysis is not proof of
     malicious evasion". Review again when the pin moves.
-- hash: sha256:19a296d573a51b4863e333e6d9fb67e07eedd47b46564cb0eb54977471306153
+- hash: sha256:f8a7b13bf16ea0fa11b1d256bd48bdc99aa76a7bff25af573fcb038921729162
   rule_id: AE1
   file: SKILL.md
   reason: >-

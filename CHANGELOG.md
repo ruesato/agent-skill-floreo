@@ -33,6 +33,7 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ### Fixed
 
+- **Table of contents script no longer uses `innerHTML`** — the script that builds the contents list used a heading's text as HTML, so a heading containing literal tag text could run script. It now builds each link with `createElement` and `textContent`, in the skill's two table-of-contents scripts and in the older documents that embedded the pattern. This also clears the CodeQL alert on this pull request.
 - **Table of contents width follows `--w-pg`** — a table of contents widens the page by its own 220px column instead of forcing `.pg` to 1080px, so a narrow-column style such as Whimsy keeps its reading column. The default page is still 1080px wide.
 - **Doc-type baselines re-rendered** — the ADR, agent brief, API reference, incident report and onboarding guide baselines in `docs/baseline/` now use the current base CSS and class names (`ey`, `sub`, `tw`), keep their accents as a resolved `:root{--ca}` line, and show two-column data as `.kv` lists. They pass `check-floreo.sh` with no warnings.
 - **Footer contrast in older documents** — three early session-close summaries used `--cq:#a8a29e` (2.41:1 in light mode, 3.65:1 in dark); they now use the current values.

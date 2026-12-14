@@ -136,7 +136,7 @@ if(!list)return;
 document.querySelectorAll('main h2').forEach((h,i)=>{
 if(!h.id)h.id='s'+i;
 const li=document.createElement('li');
-li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';
+{const ta=document.createElement('a');ta.href='#'+h.id;ta.textContent=h.textContent;li.appendChild(ta)}
 list.appendChild(li);
 });
 const obs=new IntersectionObserver(entries=>{

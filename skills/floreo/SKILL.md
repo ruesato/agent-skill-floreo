@@ -1532,7 +1532,7 @@ JS (add to the `<script>` block):
   document.querySelectorAll('main h2').forEach((h,i)=>{
     if(!h.id)h.id='s'+i;
     const li=document.createElement('li');
-    li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';
+    {const ta=document.createElement('a');ta.href='#'+h.id;ta.textContent=h.textContent;li.appendChild(ta)}
     list.appendChild(li);
   });
   const first=list.querySelector('a');if(first){first.classList.add('active');first.setAttribute('aria-current','true')}
@@ -1925,7 +1925,7 @@ mark.ri-hl.ri-hl-cur{outline:2px solid var(--ct);outline-offset:1px}
     headings.forEach((h,i)=>{
       if(!h.id)h.id='s'+i;
       const li=document.createElement('li');
-      li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';
+      {const ta=document.createElement('a');ta.href='#'+h.id;ta.textContent=h.textContent;li.appendChild(ta)}
       tocList.appendChild(li);
     });
     const first=tocList.querySelector('a');if(first){first.classList.add('active');first.setAttribute('aria-current','true')}
