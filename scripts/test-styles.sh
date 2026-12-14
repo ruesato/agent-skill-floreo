@@ -53,7 +53,12 @@ for f in .floreo/styles/*.md; do
   render "$f" "$tmp/$n.html"
   expect pass "styled sample passes: $n" bash scripts/check-floreo.sh "$tmp/$n.html"
   expect pass "styled sample passes with a brand accent: $n" bash -c "python3 -I scripts/render-style-sample.py $f $tmp/$n-brand.html --accent '#0f766e' >/dev/null && bash scripts/check-floreo.sh $tmp/$n-brand.html"
-  expect pass "failing brand accent falls back to the style's accent: $n" bash -c "python3 -I scripts/render-style-sample.py $f $tmp/$n-fallback.html --accent '#7c2d12' | grep -q 'using the style' && bash scripts/check-floreo.sh $tmp/$n-fallback.html"
+  if grep -q '^accent-policy: fixed' "$f"; then
+    fixed_ca=$(sed -n 's/^  --ca:\(#[0-9a-fA-F]*\);.*/\1/p' "$f" | head -1)
+    expect pass "fixed style keeps its own accent under a brand colour: $n" bash -c "python3 -I scripts/render-style-sample.py $f $tmp/$n-fixed.html --accent '#0f766e' >/dev/null && grep -q ':root{--ca:$fixed_ca}' $tmp/$n-fixed.html && ! grep -q ':root{--ca:#0f766e}' $tmp/$n-fixed.html"
+  else
+    expect pass "failing brand accent falls back to the style's accent: $n" bash -c "python3 -I scripts/render-style-sample.py $f $tmp/$n-fallback.html --accent '#7c2d12' | grep -q 'using the style' && bash scripts/check-floreo.sh $tmp/$n-fallback.html"
+  fi
   last="$n"
 done
 # Type fences: render each document type a style has a fence for (and one it
