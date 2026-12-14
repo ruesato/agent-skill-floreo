@@ -40,6 +40,8 @@ PAIRS = [
     ("--cq", "--cb", 4.5, "quiet ink on page"),
     ("--cat", "--cb", 4.5, "accent text on page"),
     ("--cat", "--cab", 4.5, "accent text on tint"),
+    ("--cat", "--cs", 4.5, "link text on card and table"),
+    ("--cat", "--cs2", 4.5, "link text on table head and inline code"),
     ("--ct", "--cab", 4.5, "ink on note tint"),
     ("--ct", "--cw-bg", 4.5, "ink on warn tint"),
     ("--ct", "--cg-bg", 4.5, "ink on tip tint"),
@@ -483,8 +485,6 @@ def check_style(path, accents):
     for t in typed:
         if t not in DOC_TYPES:
             warns.append(f"type={t} is not a Floreo document type and will never be used")
-    if typed and "default" not in typed:
-        warns.append("type fences without a type=default fence: documents of other types get no per-type rules")
     if not token:
         errors.append("no token fence (a ```css block)")
         return errors, warns
