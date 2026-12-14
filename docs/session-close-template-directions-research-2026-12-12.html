@@ -211,7 +211,8 @@ CALLOUTS:
   document.querySelectorAll('main h2').forEach((h,i)=>{
     if(!h.id)h.id='s'+i;
     const li=document.createElement('li');
-    li.innerHTML='<a href="#'+h.id+'">'+h.textContent+'</a>';
+    const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;
+    li.appendChild(a);
     list.appendChild(li);
   });
   const first=list.querySelector('a');if(first){first.classList.add('active');first.setAttribute('aria-current','true')}

@@ -44,7 +44,7 @@ Three behaviours to know. `--cat` (accent as text) is derived from `--ca` and `-
 
 Do the contrast arithmetic as you pick colours, in both themes. Body text needs 4.5:1 and large text and UI 3:1. Check these pairs: `--ct`, `--cm` and `--cq` on `--cb` and `--cs`; `--cq` and `--cm` on `--cs2`; `--ct` on `--cab`, `--cw-bg`, `--cg-bg` and `--cr-bg`; `--cat` on `--cb`, `--cs`, `--cs2` and `--cab`; `--cct` on `--cc`; `--con` on `--ca`; and `--ca` against `--cb` and `--cs` (3:1). Work out `--cat` as the mix `--cat-mix` (65% light, 45% dark by default) of `--ca` over `--ct`. Check the colour of any rule or border you add against `--cb`. Change a colour that falls short and do not argue with the ratio. The checker covers most of these pairs but not all, so do the rest by hand.
 
-Keep the page width in `--w-pg`. A table of contents widens the page to 1080px on wide screens, so a narrow-column style cannot rely on its width there.
+Keep the page width in `--w-pg`. A table of contents widens the page by its own 220px column (`.pg` becomes `--w-pg` plus 220px at 1100px and above), so a style's `--w-pg` still sets the reading column.
 
 ### 3. Add ornament (optional)
 
