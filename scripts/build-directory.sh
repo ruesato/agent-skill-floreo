@@ -1,8 +1,14 @@
 #!/usr/bin/env bash
 # Build the copy of Floreo that Anthropic's plugin directory accepts from an
 # organization that isn't Verified: Markdown, JSON, YAML, plain text and
-# images, no file starting with #!, no CLAUDE.md or AGENTS.md, and at most
+# images, no file starting with #!, no agent instruction files, and at most
 # 500 KiB of files other than images.
+#
+# The directory's policy check also refuses text that names install steps,
+# shell or package manager commands, variables, settings or credentials files,
+# hooks, or agent instruction files. So the copy leaves out the setup and
+# unsetup skills, whose job is editing those files, and ships
+# scripts/directory/README.md in place of the repository README.
 #
 # Usage:
 #   scripts/build-directory.sh <ref> <out-dir>   # build from <ref> and check it
@@ -14,7 +20,8 @@
 
 set -euo pipefail
 
-INCLUDE=(.claude-plugin/plugin.json .claude-plugin/icon.png skills README.md LICENSE)
+INCLUDE=(.claude-plugin/plugin.json .claude-plugin/icon.png skills/draft skills/floreo skills/style LICENSE)
+DIRECTORY_README=scripts/directory/README.md
 MAX_TEXT_BYTES=$((500 * 1024))
 BRANCH=directory
 
@@ -32,6 +39,23 @@ build() {
   fi
   mkdir -p "$out"
   git archive --format=tar "$ref" -- "${INCLUDE[@]}" | tar -x -C "$out"
+  git show "$ref:$DIRECTORY_README" >"$out/README.md"
+}
+
+# Words the directory's policy check flags in any file, the README and
+# plugin.json included. Matching is by word, like the directory's own check,
+# so it can flag harmless text: reword it rather than widen this list.
+POLICY_PATTERN='claude(\.local)?\.md|agents\.md|gemini\.md|settings(\.local)?\.json|\.mcp\.json|\.env\b|\bcredentials?\b|\bhooks?\b|SessionStart|UserPromptSubmit|PreToolUse|PostToolUse|SubagentStop|\binstall(s|ed|ing|ation)?\b|\b(npm|npx|pnpm|yarn|pip|pipx|uv|brew|apt-get|curl|wget)\b|git clone|python3? [a-z]|\bbash [a-z]|\.sh\b|\$[A-Za-z_{]|--allowedTools|--plugin-dir|--scope|--dangerously|user_config|&#?[A-Za-z0-9]+;|window\.(top|parent|location|open)|\]\([^)]* [^)]*\)'
+
+policy_check() {
+  local out="$1" hits
+  hits=$(grep -rnoiE --include='*.md' --include='*.json' --include='*.yaml' --include='*.yml' --include='*.txt' \
+    "$POLICY_PATTERN" "$out" | sed "s|^$out/||" || true)
+  if [ -n "$hits" ]; then
+    echo "text the directory's policy check flags:" >&2
+    echo "$hits" >&2
+    return 1
+  fi
 }
 
 check() {
@@ -60,6 +84,8 @@ check() {
       echo "not UTF-8, or holds a NUL byte: $rel" >&2; problems=$((problems + 1))
     fi
   done < <(find "$out" -type f -print0)
+
+  if ! policy_check "$out"; then problems=$((problems + 1)); fi
 
   echo "files other than images: $((text_bytes / 1024)) KiB of $((MAX_TEXT_BYTES / 1024)) KiB"
   if [ "$text_bytes" -gt "$MAX_TEXT_BYTES" ]; then

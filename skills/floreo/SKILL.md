@@ -8,8 +8,8 @@ description: >
   file. INVOKE for: reports, summaries, analyses, research briefs, plans,
   proposals, retrospectives, incident reports, session-close summaries, and
   agent briefs (when the receiver is human). Do NOT invoke for: README.md,
-  CLAUDE.md, SKILL.md, steering files, config files, or any content a
-  downstream agent or tool will parse as plain text.
+  agent instruction files, SKILL.md, steering files, config files, or any
+  content a downstream agent or tool will parse as plain text.
 ---
 
 # Floreo
@@ -39,7 +39,7 @@ Use Floreo for **documents that exist to be read** — reports, analyses, and an
 - An audience beyond the immediate user (shared docs, stakeholder reports)
 
 **Do NOT Floreo any of these:**
-- `.md` files the project expects: `README.md`, `CLAUDE.md`, `AGENTS.md`, `ONBOARDING.md`, `CONTRIBUTING.md`, ADRs saved as Markdown, or any file whose format is dictated by the project or a tool
+- `.md` files the project expects: `README.md`, the project's agent instruction files, `ONBOARDING.md`, `CONTRIBUTING.md`, ADRs saved as Markdown, or any file whose format is dictated by the project or a tool
 - Skill and command definition files (`SKILL.md`, files in `skills/`, `commands/`, `agents/`)
 - Steering and config files for agents or tools (`.cursor/rules`, `.github/copilot-instructions.md`, `system-prompt.txt`, etc.)
 - Content a downstream agent or tool will parse as plain text or Markdown
@@ -451,7 +451,7 @@ SECTIONS:
    [High-level architecture or domain model; link to deeper docs if available]
 
 3. Setup — list (numbered procedure)
-   [Step-by-step environment setup: repo, credentials, local run, first test]
+   [Step-by-step environment setup: repo, access, local run, first test]
 
 4. Key Concepts — list
    [Glossary of team-specific terms, acronyms, and mental models]
@@ -497,7 +497,7 @@ SECTIONS:
    ROW: POST | /[resource] | [what it creates] | yes/no
 
 4. Request / Response — code
-   [Minimal working example: curl or JSON request + annotated response]
+   [Minimal working example: HTTP or JSON request + annotated response]
 
 5. Error Codes — table
    COLUMNS: Code | Meaning | Common Cause
@@ -546,7 +546,7 @@ SECTIONS:
 5. Resources Required — table
    COLUMNS: Resource | Amount | Source
    ROW: Engineering | [N weeks] | [team]
-   ROW: Infrastructure | [$N/mo] | [budget]
+   ROW: Infrastructure | [N per month] | [budget]
 
 6. Risks — table
    COLUMNS: Risk | Likelihood | Impact | Mitigation
@@ -993,11 +993,11 @@ System fonts — no external dependencies, instant load:
 }
 ```
 
-Every stack is installed-fonts only, so documents stay self-contained. `--f-h` prefers Charter, a sturdy book serif with lining figures, and falls back to Georgia where Charter is missing. `--f-m` prefers the platform's own code face (SF Mono via `ui-monospace`, Menlo, Consolas) over Courier New, which is too thin to read at label sizes.
+Every stack uses only fonts already on the reader's device, so documents stay self-contained. `--f-h` prefers Charter, a sturdy book serif with lining figures, and falls back to Georgia where Charter is missing. `--f-m` prefers the platform's own code face (SF Mono via `ui-monospace`, Menlo, Consolas) over Courier New, which is too thin to read at label sizes.
 
 **Serif Authority Rule:** `h1` and `h2` use `--f-h` (the serif) — section-level authority. `h3` and below use `--f-b` (system-ui) — they are within a section, not starting a new chapter. Never apply `--f-h` to `h3` or below. Use `--f-m` for code, metadata, labels, eyebrows.
 
-**Lead Capitalization Rule:** a lead paragraph opens with a capitalized word. Lead paragraphs are the header's `.sub` or deck, the first paragraph of every section, and the first line of any component that carries a sentence (callout, finding, `.kv` value). Never open one with a date, number, ID or symbol: put those in the eyebrow, `.meta` or footer, so "2026-12-01 · Sources: three Figma frames" becomes a sentence that starts with a word. Never lowercase a lead for style, `swiss-baseline` included: its lowercase labels come from CSS `text-transform` on the page, not from the source text. If the first token is a code identifier or brand that is lowercase by nature (`npm`, `iOS`), reword so an ordinary word comes first.
+**Lead Capitalization Rule:** a lead paragraph opens with a capitalized word. Lead paragraphs are the header's `.sub` or deck, the first paragraph of every section, and the first line of any component that carries a sentence (callout, finding, `.kv` value). Never open one with a date, number, ID or symbol: put those in the eyebrow, `.meta` or footer, so "2026-12-01 · Sources: three Figma frames" becomes a sentence that starts with a word. Never lowercase a lead for style, `swiss-baseline` included: its lowercase labels come from CSS `text-transform` on the page, not from the source text. If the first token is a code identifier or brand that is lowercase by nature (`macOS`, `iOS`), reword so an ordinary word comes first.
 
 Type scale (rem): `--t-xs:.75` `--t-sm:.875` `--t-md:1` `--t-lg:1.125` `--t-xl:1.25` `--t-2xl:1.5` `--t-3xl:2` `--t-4xl:3`
 
@@ -1050,7 +1050,7 @@ Common accent values by document type — pick a shade to create visual variety 
 
 ### Project-level brand color
 
-If a project defines a brand color (via `floreo:brand-color: #hex` in `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, a project config, or explicit user instruction), use it as `--ca` for all documents in that project. This creates visual cohesion across a project's document library without per-document color decisions.
+If a project defines a brand color (via `floreo:brand-color: #hex` in the project's agent instruction file, a project config, or explicit user instruction), use it as `--ca` for all documents in that project. This creates visual cohesion across a project's document library without per-document color decisions.
 
 When using a brand color, verify contrast against `--cb` (background) and `--cs` (surface). Minimum contrast ratio: 3:1 for large text (headings, badges), 4.5:1 for body text.
 
@@ -1180,7 +1180,7 @@ accent-policy: brand
 
 Frontmatter keys: `name` (matches the file name), `description`, `floreo-contract` (`1`, the token set and class names the style targets) and `accent-policy` (`brand`, the default, or `fixed`). The first `css` fence overrides tokens from the Base CSS Block: colours, fonts, `--cat-mix`, `--body-lh`, and the shape and layout tokens `--r` (radius), `--w-pg` (page width), `--t-h1`, `--t-h2` and `--w-h` (heading weight).
 
-**When to apply.** Only when the user names the style, a draft sets `style: <name>`, or an instruction file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) sets `floreo:style: <name>`. A style file that merely exists is never applied. Tell the user which file you used.
+**When to apply.** Only when the user names the style, a draft sets `style: <name>`, or the project's agent instruction file sets `floreo:style: <name>`. A style file that merely exists is never applied. Tell the user which file you used.
 
 **How to apply.**
 
@@ -1206,7 +1206,7 @@ A fence for another document type is never copied into the document. A table of 
 
 **Hard rules, which a style may not break:** contrast (4.5:1 for body text, 3:1 for large text and UI, in both themes), self-containment, a `light-dark()` pair for every colour, the print block, and `prefers-reduced-motion`. **Taste rules, which only warn:** the default style's no shadows, no gradients, no side stripes and one accent.
 
-To write or revise a style, use the `style` skill (`/floreo:style`). From a clone of the Floreo repository, `scripts/check-floreo-style.py <style-file>` checks a style by hand and `scripts/check-floreo.sh` checks the rendered document. Copies from Anthropic's plugin directory leave `scripts/` out, so check the rules above by reading.
+To write or revise a style, use the `style` skill (`/floreo:style`). A clone of the Floreo repository has checkers for a style file and for the rendered document, described in its `reference/scripts.md`. Copies from Anthropic's plugin directory leave them out, so check the rules above by reading.
 
 ---
 
@@ -1276,7 +1276,7 @@ The attribute is zero-cost in source and invisible to readers. Add it to every `
 Use the `.ic` class for inline code snippets within prose or table cells. Do not repeat inline `style` attributes:
 
 ```html
-Run <code class="ic">/floreo install</code> to begin.
+Open <code class="ic">docs/index.html</code> to begin.
 ```
 
 ### Table
@@ -1966,7 +1966,7 @@ mark.ri-hl.ri-hl-cur{outline:2px solid var(--ct);outline-offset:1px}
     inp.addEventListener('input',()=>{
       clearMarks();
       const q=inp.value.trim();if(q.length<2)return;
-      const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+      const re=new RegExp(q.replace(/[.*+?^{}()|[\]\\$]/g,c=>'\\'+c),'gi');
       const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);
       const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
       nodes.forEach(n=>{
@@ -2037,7 +2037,7 @@ Place this in `<head>`, directly after the `<style>` block — not with the Read
 (function(){
   const root=document.documentElement;
   const KEY='floreo-theme';
-  const mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+  const mq=typeof matchMedia==='function'?matchMedia('(prefers-color-scheme: dark)'):null;
   let chosen=null;
   try{chosen=localStorage.getItem(KEY)}catch(e){}
   if(chosen!=='light'&&chosen!=='dark')chosen=null;
@@ -2300,15 +2300,9 @@ Before writing the final file:
 
 ### Automated validation
 
-`scripts/check-floreo.sh` lives in the [Floreo repository](https://github.com/ruesato/agent-skill-floreo), and copies of Floreo from Anthropic's plugin directory leave `scripts/` out. When the script isn't available, check the items above by reading the file. From a clone of the repository, the script enforces the machine-checkable items above (meta tags, self-containment, embedded Content Plan, `data-floreo-id` on sections, SVG accessibility, dark-mode callout overrides, file-size budget, mobile-responsive `max-width`, hardcoded-hex warnings). It also warns (never fails) on a lowercase or non-word lead paragraph, a two-column `<table>`, and a table of more than 8 rows with no `<svg>` figure in the same section. Run it before writing or in CI:
+A clone of the [Floreo repository](https://github.com/ruesato/agent-skill-floreo) has a checker for the machine-checkable items above (meta tags, self-containment, embedded Content Plan, `data-floreo-id` on sections, SVG accessibility, dark-mode callout overrides, file-size budget, mobile-responsive `max-width`, hardcoded-hex warnings). It also warns, never fails, on a lowercase or non-word lead paragraph, a two-column `<table>`, and a table of more than 8 rows with no `<svg>` figure in the same section. `reference/scripts.md` in that repository says how to run it. Copies of Floreo from Anthropic's plugin directory leave the checker out, so without a clone, check the items above by reading the file.
 
-```bash
-scripts/check-floreo.sh docs/              # check a directory (recursive)
-scripts/check-floreo.sh docs/foo.html      # check one file
-scripts/check-floreo.sh --strict docs/     # treat warnings as failures too
-```
-
-Exit `0` = pass, `1` = error(s) found, `2` = usage / no files. Gate CI on exit `0`. Items not machine-checkable (visual hierarchy, accent fit, whether an overview figure suits the data, header indent) still require human or Phase 1 review.
+Items not machine-checkable (visual hierarchy, accent fit, whether an overview figure suits the data, header indent) still require human or Phase 1 review.
 
 ---
 
@@ -2325,32 +2319,17 @@ Do not surgically edit compressed HTML markup by hand. The cost of a full regene
 
 ## Bulk Migration
 
-When the base CSS or component patterns change (e.g. a token rename, a new dark-mode override, a print-rule addition), a whole `docs/` directory of Floreo documents drifts out of sync. `scripts/migrate-floreo.sh` scales the single-doc update story above to an entire directory. Like `check-floreo.sh`, it comes from a clone of the [Floreo repository](https://github.com/ruesato/agent-skill-floreo). When it isn't available, update each document with the single-doc steps above.
-
-```bash
-scripts/migrate-floreo.sh report docs/              # inventory every Floreo doc
-scripts/migrate-floreo.sh extract docs/             # pull Content Plans → .md for re-render
-scripts/migrate-floreo.sh refresh-css docs/          # mechanically patch the base CSS block
-scripts/migrate-floreo.sh refresh-css docs/ --dry-run   # preview without writing
-```
+When the base CSS or component patterns change (e.g. a token rename, a new dark-mode override, a print-rule addition), a whole `docs/` directory of Floreo documents drifts out of sync. A clone of the [Floreo repository](https://github.com/ruesato/agent-skill-floreo) has a migration tool that scales the single-doc update story above to an entire directory, and `reference/scripts.md` there says how to run it. Without a clone, update each document with the single-doc steps above.
 
 **Three operations, two strategies:**
 
-| Command | Strategy | When to use |
+| Operation | Strategy | When to use |
 |---|---|---|
-| `report` | Inspection | See type, version, Content Plan presence, and size for every doc before deciding. |
-| `extract` | **Regenerate** (recommended) | Pull each doc's embedded Content Plan to a `.md` file, then re-render with `/floreo render docs/<slug>.md`. Produces a clean, fully-current doc. Use when more than the CSS changed. |
-| `refresh-css` | **Patch** (mechanical) | Replace just the base CSS block with the current version from `SKILL.md`. Fast, deterministic, no re-render. Use when only the base CSS changed. Keeps a `.bak` backup; flags docs whose block boundaries can't be located for manual re-render. |
+| Report | Inspection | See type, version, Content Plan presence, and size for every doc before deciding. |
+| Extract | **Regenerate** (recommended) | Pull each doc's embedded Content Plan to a `.md` file, then re-render it with the Floreo Markdown path. Produces a clean, fully-current doc. Use when more than the CSS changed. |
+| Refresh CSS | **Patch** (mechanical) | Replace just the base CSS block with the current version from `SKILL.md`. Fast, deterministic, no re-render. Use when only the base CSS changed. Keeps a `.bak` backup; flags docs whose block boundaries can't be located for manual re-render. |
 
-**Recommended workflow after a skill update:**
-
-1. `report docs/` — see what's there and what's stale.
-2. `refresh-css docs/ --dry-run` — preview the mechanical patch.
-3. `refresh-css docs/` — apply it (backups written to `*.bak`).
-4. `check-floreo.sh docs/` — verify the patched docs pass the Quality Checklist.
-5. For docs that still fail (e.g. older SVG accessibility drift), `extract docs/` and re-render those individually.
-
-`extract` is the safe path for any doc with drift beyond the base CSS; `refresh-css` is the fast path for CSS-only updates. Both leave the originals recoverable (`extract` writes new `.md` files; `refresh-css` keeps `.bak` backups).
+**Recommended workflow after a skill update:** report on the folder to see what's stale, preview the CSS refresh, apply it, run the checker on the patched docs, then extract and re-render any doc that still fails. Extract is the safe path for any doc with drift beyond the base CSS; Refresh CSS is the fast path for CSS-only updates. Both leave the originals recoverable (Extract writes new `.md` files; Refresh CSS keeps `.bak` backups).
 
 ---
 

@@ -83,11 +83,11 @@ Rules for the brief: every `var` is used with `var()` in a fence, every layer is
 
 ### 5. Check it
 
-From a clone of the Floreo repository, run `python3 scripts/check-floreo-style.py .floreo/styles/<name>.md` and fix every error. Copies from Anthropic's plugin directory leave `scripts/` out, so then check by reading: the frontmatter keys, the contrast pairs, the forbidden syntax and the size caps above. Say which way you checked.
+From a clone of the Floreo repository, run its style checker on `.floreo/styles/<name>.md` (`reference/scripts.md` there says how) and fix every error. Copies from Anthropic's plugin directory leave the checker out, so then check by reading: the frontmatter keys, the contrast pairs, the forbidden syntax and the size caps above. Say which way you checked.
 
 ### 6. Look at it
 
-Render the kitchen-sink sample the way the loader would, then screenshot it. From a clone: `python3 scripts/render-style-sample.py .floreo/styles/<name>.md <tmp>/sample.html` (add `--type incident` to try a type fence) and `node scripts/style-screenshots.mjs <tmp>/sample.html <tmp>/shots` (needs Playwright, which it resolves from the current folder, so run it from a folder where `require('playwright')` works, and use absolute paths). Without the scripts, build the sample yourself in a temporary folder: one HTML page holding the Base CSS Block, then the style region (`/* floreo:style */` and the fences, `/* /floreo:style */`), then `:root{--ca:#hex}`, then a few sample blocks (header, heading, paragraph, callout, table, code block, card), and screenshot that. Without a browser either, tell the user you could not look and say what is unverified.
+Render the kitchen-sink sample the way the loader would, then screenshot it. A clone of the Floreo repository has a sample renderer and a screenshot tool, described in its `reference/scripts.md`. Without the scripts, build the sample yourself in a temporary folder: one HTML page holding the Base CSS Block, then the style region (`/* floreo:style */` and the fences, `/* /floreo:style */`), then `:root{--ca:#hex}`, then a few sample blocks (header, heading, paragraph, callout, table, code block, card), and screenshot that. Without a browser either, tell the user you could not look and say what is unverified.
 
 Review light, dark, phone and print, and look at the actual images. Fix and re-render until these hold:
 
@@ -101,7 +101,7 @@ Stop after three review rounds and hand the remaining judgement calls to the use
 
 ### 7. Make exemplars (art styles only)
 
-If the style has an art brief and the user wants to see it, follow the **Generated art** steps in the `floreo` skill to draw art for one or two sample documents of different types. This yields per-document art. It does not change the style file. Show the result and ask whether the look is right. If it is not, change the brief (`medium`, `composition`, `avoid`, `subjects`) and draw again. Do not tune the picture by hand-editing path coordinates. From a clone, `scripts/sketches/rough.py` is the pen Whimsy uses and `scripts/floreo_art.py` has `svg_data_uri` to encode a finished SVG. Without them, write a short script of your own.
+If the style has an art brief and the user wants to see it, follow the **Generated art** steps in the `floreo` skill to draw art for one or two sample documents of different types. This yields per-document art. It does not change the style file. Show the result and ask whether the look is right. If it is not, change the brief (`medium`, `composition`, `avoid`, `subjects`) and draw again. Do not tune the picture by hand-editing path coordinates. A clone of the Floreo repository has the pen Whimsy uses and a helper that encodes a finished SVG as a data URI (see its `reference/scripts.md`). Without them, write a short script of your own.
 
 ### 8. Promote art into a style (only when the user asks)
 
@@ -110,7 +110,7 @@ Generated art lives in one document. Moving it into a style makes it ship with t
 - Promote a picture for one document type into that type's ` ```css type=<name> ` fence, as a `--var:url("data:image/svg+xml,...")` in the same form the art region uses.
 - In the brief, keep the slot `regenerate: allowed` if the user still wants fresh art per document (the shipped art then stays as the fallback), or set `fixed` if the shipped art is the final look.
 - Keep the SVG under the slot's `budget` and the fences under 12,288 bytes together. If it does not fit, simplify the picture and do not raise the caps.
-- If the repository has a generator for the style (Whimsy's is `scripts/sketches/whimsy_sketches.py` and `scripts/sketches/build_whimsy.py --write`), add the shape to the generator source and rerun it. Do not paste data URIs into a generated style by hand, because the next regeneration erases them.
+- If the repository has a generator for the style (Whimsy has one, listed in `reference/scripts.md`), add the shape to the generator source and rerun it. Do not paste data URIs into a generated style by hand, because the next regeneration erases them.
 - For a hand-maintained style, edit the type or extra fence directly, then run step 5 and step 6 again.
 
 ## Finish
