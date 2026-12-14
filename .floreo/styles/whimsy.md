@@ -84,7 +84,7 @@ subjects:
   plan: a winding road over hills to a signpost with a sun drawn in stroke rays
   retro: a snail with a spiral shell looking back along its trail
   adr: a stick figure at a fork in the road under a question mark
-  session-close: a crescent moon in a nightcap with stars and a small z
+  session-close: a sleeping crescent moon in a nightcap with small stars
   brief: a square robot holding a clipboard
   api-reference: two tin cans joined by a sagging string with sound arcs
   onboarding: a front door with a welcome mat and a potted plant and a key

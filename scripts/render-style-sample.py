@@ -95,19 +95,24 @@ def main(argv):
             v = slot.get("var", [])
             for var in (v if isinstance(v, list) else [v]):
                 slot_of[var] = sname
-        decls, filled = [], []
+        decls, filled, slot_kind = [], [], {}
         for f in sorted(p for p in art_dir.iterdir() if p.suffix in (".svg", ".webp", ".png")):
             var = "--" + f.stem
             if f.suffix == ".svg":
                 decls.append(f"{var}:{fa.svg_data_uri(f.read_text(encoding='utf-8'))}")
+                kind = "svg"
             else:
                 b64 = base64.b64encode(f.read_bytes()).decode("ascii")
                 decls.append(f'{var}:url("data:image/{f.suffix[1:]};base64,{b64}")')
-            if var in slot_of and slot_of[var] not in filled:
-                filled.append(slot_of[var])
+                kind = "raster"
+            if var in slot_of:
+                sname = slot_of[var]
+                if sname not in filled:
+                    filled.append(sname)
+                slot_kind[sname] = kind
         region += "\n/* floreo:art */\n:root{" + ";".join(decls) + "}\n/* /floreo:art */"
         meta += f'\n<meta name="floreo:art" content="{" ".join(filled)}">'
-        plan += "\nART: " + "; ".join(f"{x}=svg" for x in filled)
+        plan += "\nART: " + "; ".join(f"{x}={slot_kind.get(x, 'svg')}" for x in filled)
     tpl = tpl.replace('<meta name="floreo:type" content="report">', f'<meta name="floreo:type" content="{doc_type}">', 1)
     out = (tpl.replace("<!--STYLE_META-->", meta).replace("/*BASE_CSS*/", base)
               .replace("/*STYLE_REGION*/", region).replace("/*ACCENT*/", acc)

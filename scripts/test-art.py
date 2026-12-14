@@ -159,10 +159,18 @@ with tempfile.TemporaryDirectory() as t:
     def png_build(chunks):
         return b"\x89PNG\r\n\x1a\n" + b"".join(struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d)) for t, d in chunks)
 
-    # good: a WebP header over the svg doodles, and a two-layer WebP Riso header
+    # good: a WebP header over the svg doodles, a compact session-close raster header, and a two-layer WebP Riso header
     wgood = tmp / "good-w-raster.html"
     wgood.write_text(set_art("--sketch", b64uri(webp, "webp"))(base))
     expect("pass", "whimsy document with a WebP header mask passes", check(wgood))
+    wsc_dir = tmp / "w-art-sc"; wsc_dir.mkdir()
+    (wsc_dir / "sketch.webp").write_bytes(webp)
+    wsc = tmp / "good-w-session-close-raster.html"
+    r = run("python3", "-I", str(HERE / "render-style-sample.py"), str(tmp / ".floreo" / "styles" / "whimsy.md"),
+            str(wsc), "--type", "session-close", "--art", str(wsc_dir))
+    assert r.returncode == 0, r.stderr + r.stdout
+    expect("pass", "whimsy session-close with a WebP header mask passes compact region budget", check(wsc))
+    expect("pass", "render-style-sample records ART: header=raster for raster slots", 0 if "ART: header=raster" in wsc.read_text() else 1)
     rdir2 = tmp / "r-art-raster"; rdir2.mkdir()
     webp400 = (FIX / "mask-400-2.webp").read_bytes()
     (rdir2 / "riso-a1.webp").write_bytes(webp400); (rdir2 / "riso-a2.webp").write_bytes(webp400)

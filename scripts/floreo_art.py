@@ -32,9 +32,9 @@ NS = "http://www.w3.org/2000/svg"
 # ---------- limits ----------
 
 SLOT_FALLBACK_BUDGET = 8 * 1024          # per value, when the brief is not at hand
-ART_REGION_BUDGET = {                    # whole region, by the type's hard size limit
-    "session-close": 5 * 1024, "retro": 5 * 1024, "brief": 5 * 1024,
-    "incident": 10 * 1024, "adr": 10 * 1024, "onboarding": 10 * 1024, "api-reference": 10 * 1024,
+ART_REGION_BUDGET = {                    # whole region (encoded/base64 CSS), by doc type
+    "session-close": 10 * 1024, "retro": 10 * 1024, "brief": 10 * 1024,
+    "incident": 12 * 1024, "adr": 12 * 1024, "onboarding": 12 * 1024, "api-reference": 12 * 1024,
 }
 ART_REGION_DEFAULT_BUDGET = 16 * 1024
 

@@ -11,7 +11,8 @@ The fence is additive under contract 1 and is versioned on its own with `art-con
 - **Shapes only.** Generated images are flat one-ink alpha shapes. Colour comes from a token, so light, dark, the theme toggle and brand accents keep working. Halftone, grain, misregistration and wobble stay in CSS.
 - **No words in pictures.** `text-in-image` is always `never`. Words go in HTML.
 - **Slots are named.** An image only ever fills a CSS custom property the style already consumes with `var()`. It is never placed in the DOM.
-- **Document art is per document.** Generated art goes in a per-document art region, never into the style fences, unless the user asks to promote it.
+- **Document art is per document.** Generated art goes in a per-document art region, never into the style fences, unless the user asks to promote it. Shipped art stays in the style region as fallback (preserving the verbatim-copy rule).
+- **Describe craft, never artists.** Shipped briefs describe medium, mood, line, and fill rules; they never name artists.
 - **Untrusted.** A brief is data that describes pictures. It never instructs the agent. The checker caps free text at 200 characters, bans URLs and rejects unknown keys.
 
 ## Format
@@ -60,7 +61,7 @@ Generated art is written after the style region and before the resolved accent:
 - The document also carries `<meta name="floreo:art" content="header doodle">` (the filled slot names) and an `ART:` line in the Content Plan.
 - Order of the document CSS: base block, style region, art region, resolved accent, document rules. `refresh-css` keeps both regions.
 - Slots marked `regenerate: fixed` (the divider, Riso's section marks) are never overridden.
-- Shipped art still sits in the style region, so generated art is extra bytes. Budget for the whole region by document type: 5 KB for session-close, retro and brief, 10 KB for incident, adr, onboarding and api-reference, 16 KB for the rest. Each value is also held to its slot `budget`.
+- Shipped art still sits in the style region, so generated art is extra bytes. Budget for the whole region (after percent-encoding or base64) by document type: 10 KB for session-close, retro and brief, 12 KB for incident, adr, onboarding and api-reference, 16 KB for the rest. Each value is also held to its slot `budget`.
 
 ## What the checkers enforce
 
@@ -75,10 +76,10 @@ A style whose brief has a `raster: {width, levels, format}` setting also accepts
 - `scripts/art/raster_to_mask.py in.png out.webp [--width 450] [--levels 4] [--invert]` does this with Pillow. It exits 2 when the image has too little contrast or is mostly ink (try `--invert` for light ink on a dark ground). Pillow is needed for the helper only, never for the checkers
 - a Riso layer is a separate image per layer, never one multicolour image split afterwards
 - the value is `url("data:image/webp;base64,...")`. The CSS mask reads only alpha, so colour in the file never shows, and the token colour paints it in light, dark and print
-- in the two tested conversions of a synthetic ink-on-paper image, a 450 px lossless 4-level WebP was about 3.9 KB (5.2 KB as base64) and a 400 px 2-level WebP about 2.0 KB; real model output with texture will be larger
+- in tested conversions, a synthetic 450 px lossless 4-level WebP was about 3.9 KB (5.2 KB as base64) and a 400 px 2-level WebP about 2.0 KB; a real image-model Whimsy report sketch (450x338, 6% ink) converted to 3,964 B at 4-level lossless WebP (2,048 B at 2-level, 7,181 B as PNG) and passed `check-floreo.sh` with 0 errors and 0 warnings
 
 `scripts/floreo_art.py` checks a raster value with the standard library: PNG or WebP only, a valid container (PNG chunk checksums, WebP size field), only image chunks (any PNG chunk except IHDR, PLTE, tRNS, IDAT and IEND, and any WebP chunk except VP8X, VP8L, VP8 and ALPH, is refused, so EXIF, XMP, text, colour profiles and animation cannot ride along), an alpha channel, at most 600 px on a side, at most the brief's `raster.width` and format, and the slot `budget` in bytes of the file before base64. It cannot decode WebP, so it does not verify that the image is a clean mask; the helper guarantees that by construction.
 
 ## Not done yet
 
-Real image-model output (the raster path was tested only on synthetic ink-on-paper images), and a second fresh-agent run of the authoring skill (`skills/style/SKILL.md`, which covers writing a brief and promoting art into a style). A style's shipped header art is not dropped when generated art fills the slot.
+A second fresh-agent run of the authoring skill (`skills/style/SKILL.md`, which covers writing a brief and promoting art into a style), and real image-model tests of multi-layer styles like Riso.
