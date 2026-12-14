@@ -6,7 +6,7 @@ description: >
   being shaped or will go through multiple revision rounds. Humans and agents
   can edit the .md file freely; render to polished HTML any time with /floreo.
   Do NOT use for files that tools or agents parse as plain text (README.md,
-  CLAUDE.md, SKILL.md, steering files, config files, etc.).
+  agent instruction files, SKILL.md, steering files, config files, etc.).
 ---
 
 # Floreo Draft
@@ -177,7 +177,7 @@ recommendation: Option A
 
 ```
 ```steps
-Install the CLI
+Create an account
 Authenticate with your account
 Initialize the project
 Run the dev server
