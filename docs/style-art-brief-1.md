@@ -71,7 +71,7 @@ Generated art is written after the style region and before the resolved accent:
 
 A style whose brief has a `raster: {width, levels, format}` setting also accepts raster art for a slot. The agent asks an image model for one black ink layer on pure white (the brief's `prompt` and `negative` are written for this), then converts it, because a model's own file is never embedded:
 
-- composite onto white, grayscale, drop the paper tone, quantise the ink to `levels` alpha levels, resize to at most `width` px (never over 600), and write a fresh image of black pixels whose only varying channel is alpha, in `format` (`webp` lossless or `png`), with no metadata
+- composite onto white, grayscale, resize to at most `width` px (never over 600), take paper as about the 90th percentile tone and ink as about the 2nd, coverage `(paper - gray) / (paper - ink)` with anything under about 0.12 treated as none, round to the nearest of `levels` evenly spaced alpha values that include 0 and 255, and write a fresh image of black pixels whose only varying channel is alpha, in `format` (`webp` lossless or `png`), with no metadata
 - `scripts/art/raster_to_mask.py in.png out.webp [--width 450] [--levels 4] [--invert]` does this with Pillow. It exits 2 when the image has too little contrast or is mostly ink (try `--invert` for light ink on a dark ground). Pillow is needed for the helper only, never for the checkers
 - a Riso layer is a separate image per layer, never one multicolour image split afterwards
 - the value is `url("data:image/webp;base64,...")`. The CSS mask reads only alpha, so colour in the file never shows, and the token colour paints it in light, dark and print
