@@ -6,14 +6,15 @@
   scripts/render-style-sample.py style.md out.html --type incident
   scripts/render-style-sample.py style.md out.html --art dir
 
---art takes a folder of one-ink SVG files named after the style's slot variables
-without the leading dashes (sketch.svg for --sketch, d1.svg for --d1). They go in
+--art takes a folder of one-ink SVG files (or WebP or PNG masks) named after the style's slot variables
+without the leading dashes (sketch.svg or sketch.webp for --sketch, d1.svg for --d1). They go in
 an art region after the style region, with a floreo:art meta and an ART: line.
 
 Applies the same steps as the Styles section of skills/floreo/SKILL.md:
 base block, style region, resolved accent, floreo:style meta and STYLE line.
 It exists to test styles and the checker, not to replace the loader.
 """
+import base64
 import importlib.util
 import re
 import sys
@@ -95,9 +96,13 @@ def main(argv):
             for var in (v if isinstance(v, list) else [v]):
                 slot_of[var] = sname
         decls, filled = [], []
-        for f in sorted(art_dir.glob("*.svg")):
+        for f in sorted(p for p in art_dir.iterdir() if p.suffix in (".svg", ".webp", ".png")):
             var = "--" + f.stem
-            decls.append(f"{var}:{fa.svg_data_uri(f.read_text(encoding='utf-8'))}")
+            if f.suffix == ".svg":
+                decls.append(f"{var}:{fa.svg_data_uri(f.read_text(encoding='utf-8'))}")
+            else:
+                b64 = base64.b64encode(f.read_bytes()).decode("ascii")
+                decls.append(f'{var}:url("data:image/{f.suffix[1:]};base64,{b64}")')
             if var in slot_of and slot_of[var] not in filled:
                 filled.append(slot_of[var])
         region += "\n/* floreo:art */\n:root{" + ";".join(decls) + "}\n/* /floreo:art */"

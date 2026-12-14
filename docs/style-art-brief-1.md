@@ -1,6 +1,6 @@
 # Floreo style art brief 1
 
-Status: draft, SVG path implemented 2026-12-13. The loader in `skills/floreo/SKILL.md` has an optional Generated art step that reads this fence. Raster art is not supported yet.
+Status: draft. The SVG path (2026-12-13) and the raster path (2026-12-14) are implemented. The loader in `skills/floreo/SKILL.md` has an optional Generated art step that reads this fence.
 
 A style may carry one optional fence, ` ```yaml floreo-art `, that describes the pictures the style wants. A future step will let an agent with image tools draw art that matches it. A style without the fence behaves exactly as before, and the art a style ships (Whimsy's sketches, Riso's shapes) stays the default.
 
@@ -65,8 +65,20 @@ Generated art is written after the style region and before the resolved accent:
 ## What the checkers enforce
 
 - `scripts/floreo_art.py scan-doc` (run by `scripts/check-floreo.sh` on every document): every inline `<svg>` is scanned for scripts, event handlers, `foreignObject`, animation elements and external references. The art region must be one pair of markers, after the style region and before the accent, with only `:root` declarations of SVG data URIs, a matching meta, and each SVG passing a strict allowlist as a one-ink shape (no text, no style attributes, black or none only, a `viewBox`, no external references, no DOCTYPE or entities). With the style file at `.floreo/styles/<name>.md` above the document (or `--style`), values are also checked against the brief's slot variables, fixed slots and budgets.
-- `scripts/test-art.py` (run by `scripts/test-styles.sh`) builds good Whimsy and Riso art documents and about twenty hostile or broken variants.
+- `scripts/test-art.py` (run by `scripts/test-styles.sh`) builds good Whimsy and Riso art documents (SVG and raster) and about forty hostile or broken variants, plus the conversion helper's tests when Pillow is installed.
+
+## Raster masks
+
+A style whose brief has a `raster: {width, levels, format}` setting also accepts raster art for a slot. The agent asks an image model for one black ink layer on pure white (the brief's `prompt` and `negative` are written for this), then converts it, because a model's own file is never embedded:
+
+- composite onto white, grayscale, drop the paper tone, quantise the ink to `levels` alpha levels, resize to at most `width` px (never over 600), and write a fresh image of black pixels whose only varying channel is alpha, in `format` (`webp` lossless or `png`), with no metadata
+- `scripts/art/raster_to_mask.py in.png out.webp [--width 450] [--levels 4] [--invert]` does this with Pillow. It exits 2 when the image has too little contrast or is mostly ink (try `--invert` for light ink on a dark ground). Pillow is needed for the helper only, never for the checkers
+- a Riso layer is a separate image per layer, never one multicolour image split afterwards
+- the value is `url("data:image/webp;base64,...")`. The CSS mask reads only alpha, so colour in the file never shows, and the token colour paints it in light, dark and print
+- in the two tested conversions of a synthetic ink-on-paper image, a 450 px lossless 4-level WebP was about 3.9 KB (5.2 KB as base64) and a 400 px 2-level WebP about 2.0 KB; real model output with texture will be larger
+
+`scripts/floreo_art.py` checks a raster value with the standard library: PNG or WebP only, a valid container (PNG chunk checksums, WebP size field), only image chunks (any PNG chunk except IHDR, PLTE, tRNS, IDAT and IEND, and any WebP chunk except VP8X, VP8L, VP8 and ALPH, is refused, so EXIF, XMP, text, colour profiles and animation cannot ride along), an alpha channel, at most 600 px on a side, at most the brief's `raster.width` and format, and the slot `budget` in bytes of the file before base64. It cannot decode WebP, so it does not verify that the image is a clean mask; the helper guarantees that by construction.
 
 ## Not done yet
 
-Raster art (a one-colour alpha mask from a model's image) and the helper that converts it, the authoring skill that writes a brief for a new style, and promoting generated art into a style. A style's shipped header art is not dropped when generated art fills the slot.
+Real image-model output (the raster path was tested only on synthetic ink-on-paper images), the authoring skill that writes a brief for a new style, and promoting generated art into a style. A style's shipped header art is not dropped when generated art fills the slot.

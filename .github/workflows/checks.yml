@@ -63,5 +63,10 @@ jobs:
       # style in .floreo/styles/ run through check-floreo.sh. Broken copies of
       # a styled document must fail, so a checker that stops catching things
       # fails here too.
+      # Pillow is only for the optional raster helper's tests; the checkers
+      # themselves use the standard library.
+      - name: Install Pillow
+        run: python3 -m pip install --user pillow==13.0.0
+
       - name: Test styles
         run: bash scripts/test-styles.sh
