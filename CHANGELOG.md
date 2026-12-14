@@ -6,6 +6,8 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.8.0] — 2026-12-14
+
 ### Added
 
 - **Larger art region budgets** — the generated-art region may now be 10 KB for session-close, retro and brief documents and 12 KB for incident, adr, onboarding and api-reference (was 5 KB and 10 KB), so a real 6 KB raster header fits. The Whimsy session-close subject no longer asks for a letter in the picture, and the sample renderer records `ART: header=raster` for raster slots. A real image-model Whimsy sketch converted to a 3,964 B lossless WebP and passed the checks.
