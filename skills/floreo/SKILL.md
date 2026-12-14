@@ -1178,7 +1178,7 @@ accent-policy: brand
 ```
 ````
 
-Frontmatter keys: `name` (matches the file name), `description`, `floreo-contract` (`1`, the token set and class names the style targets) and `accent-policy` (`brand`, the default, or `fixed`). The first `css` fence overrides tokens from the Base CSS Block: colours, fonts, `--cat-mix`, `--body-lh`, the spacing and type scales, and the shape and layout tokens `--r` (radius), `--w-pg` (page width), `--t-h1`, `--t-h2` and `--w-h` (heading weight).
+Frontmatter keys: `name` (matches the file name), `description`, `floreo-contract` (`1`, the token set and class names the style targets) and `accent-policy` (`brand`, the default, or `fixed`). The first `css` fence overrides tokens from the Base CSS Block: colours, fonts, `--cat-mix`, `--body-lh`, and the shape and layout tokens `--r` (radius), `--w-pg` (page width), `--t-h1`, `--t-h2` and `--w-h` (heading weight).
 
 **When to apply.** Only when the user names the style, a draft sets `style: <name>`, or an instruction file (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) sets `floreo:style: <name>`. A style file that merely exists is never applied. Tell the user which file you used.
 
