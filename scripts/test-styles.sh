@@ -99,7 +99,7 @@ import re, sys
 s = open("skills/style/SKILL.md").read()
 brief = re.search(r"```yaml\n(.*?)```", s, re.S).group(1)
 doc = ("---\nname: probe\ndescription: probe\nfloreo-contract: 1\naccent-policy: brand\n---\n\n"
-       "```css\n:root{--ca:#b84a22;--sketch:none;--ct:light-dark(#222,#eee)}\n```\n\n"
+       "```css\n:root{--ca:#b84a22;--sketch:none}\n```\n\n"
        "```css extra\n.x{mask:var(--sketch);-webkit-mask:var(--sketch);print-color-adjust:exact}\n```\n\n"
        "```yaml floreo-art\n" + brief + "```\n")
 open(sys.argv[1] + "/probe.md", "w").write(doc)

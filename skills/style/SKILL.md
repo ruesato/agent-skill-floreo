@@ -25,7 +25,7 @@ Write a Floreo style file for the current project, check it, look at it, and fix
 
 ### 1. Pin down the look
 
-Ask only what you cannot infer, at most five short questions in one message. Offer a default for each.
+Ask only what you cannot infer, at most five short questions in one message. Offer a default for each. If the user says not to ask, take the defaults, say what you chose, and carry on.
 
 - Name (lowercase letters, digits, hyphens; becomes the file name and `name:`).
 - Mood in a few words, and one reference (a style already in `.floreo/styles/`, a brand, a printed thing). A reference describes a feel, so never copy its art or wording.
@@ -38,9 +38,9 @@ If the user wants art, ask which medium (pen sketch, print blocks, collage) and 
 
 ### 2. Write the token fence
 
-Start from the Base CSS Block and override only what the look needs. Every colour is a `light-dark()` pair. A style may set colours, fonts, `--cat-mix`, `--body-lh`, the spacing and type scales, `--r`, `--w-pg`, `--t-h1`, `--t-h2` and `--w-h`. Do not invent token names: a name the base block does not use does nothing.
+Start from the Base CSS Block and override only what the look needs. Every colour is a `light-dark()` pair. A style may set colours, fonts, `--cat-mix`, `--body-lh`, the spacing and type scales, `--r`, `--w-pg`, `--t-h1`, `--t-h2` and `--w-h`. A base token name the base block does not use does nothing, so do not invent substitutes for them. Custom properties of your own for ornament and art (a `--sketch` mask, a `--sk-w` size) are fine.
 
-Do the contrast arithmetic as you pick colours. Body text needs 4.5:1 on its background, large text and UI 3:1, in both themes. Check `--ct`, `--cm`, `--cq` on `--cb` and `--cs`, `--con` on `--ca`, and `--ca` against `--cb`. Change a colour that falls short and do not argue with the ratio.
+Do the contrast arithmetic as you pick colours. Body text needs 4.5:1 on its background, large text and UI 3:1, in both themes. Check `--ct`, `--cm`, `--cq` on `--cb` and `--cs`, `--con` on `--ca`, and `--ca` against `--cb`. Change a colour that falls short and do not argue with the ratio. The checker does not cover every pair (for example `--cq` on `--cs`, `--cs2` and `--cab`, `--cm` on `--cab`), so do those by hand.
 
 Keep the page width in `--w-pg`. A table of contents widens the page to 1080px on wide screens, so a narrow-column style cannot rely on its width there.
 
@@ -48,7 +48,9 @@ Keep the page width in `--w-pg`. A table of contents widens the page to 1080px o
 
 Put rules that need selectors in a ` ```css extra ` fence: borders, rules, ornament, a print block. Hard limits: no `<`, no `@import`, no `url(` unless it is a `data:` URI, no font files, nothing that loads from the network. Keep the `prefers-reduced-motion` and print behaviour of the base block. A mask used for art needs `print-color-adjust:exact` so it prints.
 
-Type fences, ` ```css type=<floreo:type> `, change one thing by document type, usually the header shape or drawing. One fence per type (`report`, `plan`, `adr`, `retro`, `session-close`, `brief`, `incident`, `onboarding`, `api-reference`) plus an optional `type=default`. A document gets only its own fence. The token fence, the extra fence and the largest type fence together must stay under 12,288 bytes.
+**Gate every art mask.** If the mask variable is undefined, the whole `mask` declaration is invalid and the element paints as a solid block of ink. So never write `mask:var(--sketch)` on a rule that applies to every document. Either put the rule only in the type fences that define `--sketch`, or gate it on the art itself, as the Riso style does: `:root:has(meta[name="floreo:art"][content~="header"]) .hd::before{...}` for generated art, plus the shipped art in the type fences. A rule gated only by a variable the type fence sets would hide art generated for a type with no fence.
+
+Type fences, ` ```css type=<floreo:type> `, change one thing by document type, usually the header shape or drawing. One fence per type (`report`, `plan`, `adr`, `retro`, `session-close`, `brief`, `incident`, `onboarding`, `api-reference`) plus an optional `type=default`. A document gets only its own fence. If a style has any type fences, add a `type=default` fence too (a comment-only one is enough), so other types get a defined result and the checker stops warning. The token fence, the extra fence and the largest type fence together must stay under 12,288 bytes.
 
 ### 4. Write an art brief (optional)
 
@@ -75,7 +77,7 @@ alt: decorative
 
 The brief takes no `#` comments. Colours come from `layers` (here `--ct`, the text colour token, which a one-ink style uses as its ink; `blend: multiply` is for overprinted layers). A slot is an inline map. `budget` is bytes of SVG text before encoding, at most 8192. `per-type: true` makes the subject follow the document type. `regenerate: fixed` keeps the shipped art. The format is a small YAML subset: maps, inline lists and inline maps, and one block level under `slots` or `subjects`. No anchors, tabs or multi-line values.
 
-Rules for the brief: every `var` is used with `var()` in a fence, every layer is a custom property the style defines, art is flat one-ink shapes that a CSS `mask` colours from a token, and pictures never contain words. Optional keys: `prompt` and `negative` (for text-to-image models), `raster` (`width` up to 600, `levels`, `format`), `exemplars`, `registration`, `focal-scale`, `crop`, `effects-by-css`, `fill`.
+Rules for the brief: every `var` is used with `var()` in a fence, every layer is a custom property that exists (a base token such as `--ct` counts), art is flat one-ink shapes that a CSS `mask` colours from a token, and pictures never contain words. Optional keys: `prompt` and `negative` (for text-to-image models), `raster` (`width` up to 600, `levels`, `format`), `exemplars`, `registration`, `focal-scale`, `crop`, `effects-by-css`, `fill`.
 
 ### 5. Check it
 
@@ -83,7 +85,7 @@ From a clone of the Floreo repository, run `python3 scripts/check-floreo-style.p
 
 ### 6. Look at it
 
-Render the kitchen-sink sample the way the loader would, then screenshot it. From a clone: `python3 scripts/render-style-sample.py .floreo/styles/<name>.md <tmp>/sample.html` (add `--type incident` to try a type fence) and `node scripts/style-screenshots.mjs <tmp>/sample.html <tmp>/shots` (needs Playwright). Without scripts or a browser, tell the user you could not look and say what is unverified.
+Render the kitchen-sink sample the way the loader would, then screenshot it. From a clone: `python3 scripts/render-style-sample.py .floreo/styles/<name>.md <tmp>/sample.html` (add `--type incident` to try a type fence) and `node scripts/style-screenshots.mjs <tmp>/sample.html <tmp>/shots` (needs Playwright, which it resolves from the current folder, so run it from a folder where `require('playwright')` works, and use absolute paths). Without scripts or a browser, tell the user you could not look and say what is unverified.
 
 Review light, dark, phone and print, and look at the actual images. Fix and re-render until these hold:
 
@@ -97,13 +99,14 @@ Stop after three review rounds and hand the remaining judgement calls to the use
 
 ### 7. Make exemplars (art styles only)
 
-If the style has an art brief and the user wants to see it, follow the **Generated art** steps in the `floreo` skill to draw art for one or two sample documents of different types. This yields per-document art. It does not change the style file. Show the result and ask whether the look is right. If it is not, change the brief (`medium`, `composition`, `avoid`, `subjects`) and draw again. Do not tune the picture by hand-editing path coordinates.
+If the style has an art brief and the user wants to see it, follow the **Generated art** steps in the `floreo` skill to draw art for one or two sample documents of different types. This yields per-document art. It does not change the style file. Show the result and ask whether the look is right. If it is not, change the brief (`medium`, `composition`, `avoid`, `subjects`) and draw again. Do not tune the picture by hand-editing path coordinates. From a clone, `scripts/sketches/rough.py` is the pen Whimsy uses and `scripts/floreo_art.py` has `svg_data_uri` to encode a finished SVG. Without them, write a short script of your own.
 
 ### 8. Promote art into a style (only when the user asks)
 
 Generated art lives in one document. Moving it into a style makes it ship with the style, so it needs a clear request and a size check.
 
 - Promote a picture for one document type into that type's ` ```css type=<name> ` fence, as a `--var:url("data:image/svg+xml,...")` in the same form the art region uses.
+- In the brief, keep the slot `regenerate: allowed` if the user still wants fresh art per document (the shipped art then stays as the fallback), or set `fixed` if the shipped art is the final look.
 - Keep the SVG under the slot's `budget` and the fences under 12,288 bytes together. If it does not fit, simplify the picture and do not raise the caps.
 - If the repository has a generator for the style (Whimsy's is `scripts/sketches/whimsy_sketches.py` and `scripts/sketches/build_whimsy.py --write`), add the shape to the generator source and rerun it. Do not paste data URIs into a generated style by hand, because the next regeneration erases them.
 - For a hand-maintained style, edit the type or extra fence directly, then run step 5 and step 6 again.

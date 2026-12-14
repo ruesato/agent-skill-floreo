@@ -417,7 +417,7 @@ def check_brief(text, css_all, errors, warns):
         errors.append("art brief: background must be transparent")
     if b.get("text-in-image", "never") != "never":
         errors.append("art brief: text-in-image must be never")
-    defined = set(re.findall(r"(--[\w-]+)\s*:", css_all))
+    defined = set(re.findall(r"(--[\w-]+)\s*:", css_all + "\n" + base_css()))
     layers = b.get("layers", [])
     if not isinstance(layers, list) or not layers:
         errors.append("art brief: layers must be a list of custom property names")

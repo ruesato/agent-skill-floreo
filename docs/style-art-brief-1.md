@@ -81,4 +81,4 @@ A style whose brief has a `raster: {width, levels, format}` setting also accepts
 
 ## Not done yet
 
-Real image-model output (the raster path was tested only on synthetic ink-on-paper images), the authoring skill that writes a brief for a new style, and promoting generated art into a style. A style's shipped header art is not dropped when generated art fills the slot.
+Real image-model output (the raster path was tested only on synthetic ink-on-paper images), and a second fresh-agent run of the authoring skill (`skills/style/SKILL.md`, which covers writing a brief and promoting art into a style). A style's shipped header art is not dropped when generated art fills the slot.

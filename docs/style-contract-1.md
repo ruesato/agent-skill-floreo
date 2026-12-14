@@ -21,6 +21,10 @@ Within contract 1 the following are only ever added to. They are never renamed, 
 - Hard rules, enforced by `scripts/check-floreo-style.py` and `scripts/check-floreo.sh`: contrast (4.5:1 for body text, 3:1 for large text and UI, in both themes), self-containment (no `<`, `@import` or non-`data:` `url(`, 12 KB cap on the fences that go into one document together: the token fence, the extra fence and the one type fence, and a style file may not exceed 64 KB), a `light-dark()` pair for every colour, the print block and `prefers-reduced-motion`.
 - Taste rules, warnings only: shadows, gradients, side stripes, more than one accent.
 
+## Writing a style
+
+`/floreo:style` (`skills/style/SKILL.md`) is the authoring workflow: interview, token fence, optional ornament and type fences, optional art brief, check, screenshot review, and promotion of art only when asked. It writes only `.floreo/styles/<name>.md`.
+
 ## How the freeze is enforced
 
 `scripts/test-styles.sh` fails if any name in `scripts/fixtures/contract-1.txt` is missing from the Base CSS Block. CI runs it on every push and pull request. New names are added to the fixture by hand when the base block gains them.
