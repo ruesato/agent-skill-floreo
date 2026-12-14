@@ -110,5 +110,9 @@ doc = ("---\nname: probe\ndescription: probe\nfloreo-contract: 1\naccent-policy:
 open(sys.argv[1] + "/probe.md", "w").write(doc)
 PYEOF
 expect pass "style skill example brief passes the checker" python3 scripts/check-floreo-style.py "$tmp/probe.md"
+# Layout pages with their own tokens pass the document checker.
+for f in docs/baseline/bauhaus-baseline.html docs/baseline/bauhaus-legacy.html docs/baseline/swiss-baseline.html; do
+  expect pass "layout page passes the document checker: $(basename "$f")" bash scripts/check-floreo.sh "$f"
+done
 python3 -I scripts/test-art.py || fail=1
 exit $fail

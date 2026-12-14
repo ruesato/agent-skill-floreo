@@ -33,6 +33,9 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ### Fixed
 
+- **Table of contents width follows `--w-pg`** — a table of contents widens the page by its own 220px column instead of forcing `.pg` to 1080px, so a narrow-column style such as Whimsy keeps its reading column. The default page is still 1080px wide.
+- **Footer contrast in older documents** — the doc-type baselines and three early session-close summaries used `--cq:#a8a29e` (2.41:1 in light mode, 3.65:1 in dark); they now use the current values.
+- **Document checker** — a layout page that defines and uses none of `--cab`, `--cw-bg` and `--cg-bg` is no longer reported as missing theme-aware callout tokens, and the `.pg` max-width check reads CSS written over several lines. `bauhaus-baseline.html` and `bauhaus-legacy.html` now pass, and the Bauhaus diagram has a title and description for screen readers.
 - **Whimsy and Riso art did not print** — with default browser print settings the masked header art, doodles, squiggles and Riso's shapes and section marks were dropped, and Whimsy left an empty box above the title. Both styles now set `print-color-adjust:exact` on those elements, and the checker warns when a style uses `mask:` without it. Verified in a Chromium PDF. A faint grey hairline around the printed Whimsy header is a known cosmetic leftover.
 - **Style overrides in OS dark mode** — the base dark-mode rule (`:root:not([data-theme="light"])`) was more specific than a style's `:root`, so a style's `--body-lh` and `--cat-mix` applied in light mode but were silently ignored when the OS was dark. The rule now uses `:where()`, so a later style region wins in both themes. Unstyled documents render the same. Run `refresh-css` to update older documents.
 - **`check-floreo.sh` section count** — `<section` also matched `i<sections.length` in compressed inline JavaScript and reported a section missing `data-floreo-id`. It now matches only the tag.

@@ -220,7 +220,9 @@ check_file() {
   local dark_block
   dark_block=$(sed -n '/prefers-color-scheme:dark/,$p' <<<"$content")
   for var in --cab --cw-bg --cg-bg; do
-    if grep -qE -- "${var}:light-dark\(" <<<"$content" 2>/dev/null; then
+    if ! grep -qE -- "${var}[:)]|var\(${var}" <<<"$content" 2>/dev/null; then
+      : # layout pages with their own tokens neither define nor use this one
+    elif grep -qE -- "${var}:light-dark\(" <<<"$content" 2>/dev/null; then
       : # paired through light-dark()
     elif grep -qE -- "${var}:" <<<"$dark_block" 2>/dev/null; then
       : # overridden in a dark-mode block
@@ -254,7 +256,7 @@ check_file() {
   fi
 
   # --- max-width on .pg (ERROR if missing — mobile responsive) ---
-  if ! grep -qE '\.pg\{[^}]*max-width' <<<"$content" 2>/dev/null; then
+  if ! tr '\n' ' ' <<<"$content" | grep -qE '\.pg\{[^}]*max-width' 2>/dev/null; then
     echo "  ERROR  .pg missing max-width (mobile responsive)"; ferr=1
   fi
 

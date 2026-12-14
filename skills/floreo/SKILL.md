@@ -1200,7 +1200,7 @@ Frontmatter keys: `name` (matches the file name), `description`, `floreo-contrac
 5. Write an art region after the style region and before the accent: `/* floreo:art */` then `:root{--name:url("data:image/svg+xml,...")}` then `/* /floreo:art */`. A raster value is `url("data:image/webp;base64,...")` (or `png`). Wrap the value in double quotes, percent-encode `%`, `<`, `>` and `#` in the SVG, use single quotes inside it and leave spaces as they are. It holds only the custom properties named as slot `var`s in the brief. Add `<meta name="floreo:art" content="header doodle">` listing the filled slot names, and an `ART:` Content Plan line such as `ART: header=svg; doodle=svg`, or `header=raster` for a raster slot (each slot once, however many vars it has). Leave the style region as it is: the shipped art stays in it and your art overrides it by coming later.
 6. Keep the art in this document only. Never write it into the style file unless the user asks.
 
-A fence for another document type is never copied into the document. A style's `--w-pg` does not apply when a table of contents widens the page (the Reading Interface sets `.pg` to 1080px at 1100px and above).
+A fence for another document type is never copied into the document. A table of contents widens the page by its own 220px column (`.pg` becomes `--w-pg` plus 220px at 1100px and above), so a style's `--w-pg` still sets the reading column and the default page stays 1080px.
 
 **Contract 1 is frozen.** Within contract 1, every custom property and class name in the Base CSS Block, the four frontmatter keys and the fence kinds are only ever added to, never renamed, removed or given a different meaning. A change that would break an existing style needs contract 2.
 
@@ -1519,7 +1519,7 @@ Additional CSS:
 .tocl li{margin-bottom:.2rem}
 .tocl a{color:var(--cm);font-size:.9rem;text-decoration:none;display:block;padding:.15rem .25rem;border-radius:3px}
 .tocl a:hover,.tocl a.active{color:var(--cat);background:var(--cab)}
-@media(min-width:1100px){.pg{max-width:1080px}main{display:grid;grid-template-columns:1fr 220px;gap:0 3rem;align-items:start}.toc{grid-column:2;grid-row:1/999;position:sticky;top:2rem;margin:0;display:block}.sc{grid-column:1}}
+@media(min-width:1100px){.pg{max-width:calc(var(--w-pg) + 220px)}main{display:grid;grid-template-columns:1fr 220px;gap:0 3rem;align-items:start}.toc{grid-column:2;grid-row:1/999;position:sticky;top:2rem;margin:0;display:block}.sc{grid-column:1}}
 @media print{main{display:block}.toc{display:none}}
 ```
 
