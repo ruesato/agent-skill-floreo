@@ -39,7 +39,7 @@
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
   --gut:24px;        /* gutter */
   --base:24px;       /* baseline */
-  --indent:40px;     /* the hanging indent — section number, deck, body */
+  --indent:40px;     /* the hanging slot — the section number sits in the left margin, outside the column */
 }
 /* an explicit reader choice pins the scheme; without one the OS decides */
 :root[data-theme="light"]{color-scheme:light}
@@ -59,7 +59,7 @@ body{
 /* twelve columns of 76px, 24px gutters, 48px between blocks.
    the cover and footer span all twelve; the content runs in columns 1–8;
    the table of contents sits in columns 10–12 as a rail. */
-.pg{position:relative;max-width:1240px;margin:0 auto;padding:0 var(--s6) var(--s8);display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto repeat(10,auto);gap:var(--s7) var(--gut)}
+.pg{position:relative;max-width:1240px;margin:0 auto;padding:0 var(--s8) var(--s8);display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto repeat(10,auto);gap:var(--s7) var(--gut)}
 main{display:contents}
 
 /* === COVER — spans all twelve columns, flush with the grid's left edge (no hanging indent) === */
@@ -68,7 +68,7 @@ main{display:contents}
 .hd .ey{font-size:var(--t-xs);line-height:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--ca);font-weight:700}
 .hd .bar{flex:none;width:276px;height:6px;background:var(--ca)}
 .hd h1{font-size:var(--t-4xl);font-weight:700;line-height:77px;letter-spacing:-.035em;color:var(--ct);max-width:600px}
-.hd .deck{margin-left:0;font-size:var(--t-lg);line-height:27px;color:var(--cm);width:534px}
+.hd .deck{font-size:var(--t-lg);line-height:27px;color:var(--cm);width:534px}
 .hd .meta{font-size:var(--t-xs);line-height:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--cq);width:276px;text-align:left}
 .hd .rule{height:3px;background:var(--ct)}
 
@@ -86,14 +86,15 @@ main{display:contents}
 .toc a:hover{color:var(--ca)}
 .toc a.active{color:var(--ca)}
 
-/* === SECTION — columns 1–8. the number hangs in a 40px slot beside the heading === */
+/* === SECTION — columns 1–8. the number hangs in a 40px slot in the left margin, so the heading,
+   deck and body share the cover's left edge. the page padding (64px) is wider than the slot. === */
 .sc{grid-column:1/span 8;display:flex;flex-direction:column;gap:var(--s5)}
 .shead{display:flex;flex-direction:column;gap:var(--s3);padding-top:var(--s7)}
 .shead-top{display:flex;align-items:center}
-.snum{flex:none;width:var(--indent);font-size:var(--t-xs);line-height:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--ca);font-weight:700}
+.snum{flex:none;width:var(--indent);margin-left:calc(-1 * var(--indent));font-size:var(--t-xs);line-height:24px;letter-spacing:.18em;text-transform:uppercase;color:var(--ca);font-weight:700}
 .shead h2{flex:1;font-size:var(--t-3xl);font-weight:700;line-height:41px;letter-spacing:-.03em;color:var(--ct);text-wrap:balance}
-.deck{margin-left:var(--indent);font-size:var(--t-sm);line-height:24px;color:var(--cq)}
-.sbody{margin-left:var(--indent);display:flex;flex-direction:column;gap:var(--s5)}
+.deck{font-size:var(--t-sm);line-height:24px;color:var(--cq)}
+.sbody{display:flex;flex-direction:column;gap:var(--s5)}
 
 /* === PROSE === */
 /* every vertical rhythm in this template comes from a flex gap, never a margin */
@@ -182,8 +183,7 @@ figcaption{font-size:var(--t-xs);line-height:24px;letter-spacing:.12em;text-tran
   .hd .meta{width:auto;margin-top:var(--s3)}
   .hd .row{flex-direction:column;align-items:flex-start;gap:var(--s3)}
   .hd .bar{width:80px}
-  .deck,.sbody{margin-left:0}
-  .snum{width:auto;padding-right:var(--s3)}
+  .snum{width:auto;margin-left:0;padding-right:var(--s3)}
 }
 @media(max-width:600px){
   .stats{grid-template-columns:1fr;gap:var(--s4)}
@@ -197,6 +197,7 @@ figcaption{font-size:var(--t-xs);line-height:24px;letter-spacing:.12em;text-tran
   .toc,.ri-theme{display:none}
   .sc{page-break-inside:avoid}
   .shead h2{page-break-after:avoid}
+  .snum{width:auto;margin-left:0;padding-right:var(--s3)}
   a{color:inherit;border-bottom:none}
 }
 </style>
