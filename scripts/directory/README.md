@@ -88,7 +88,7 @@ Supported blocks: `chart:bar`, `chart:bar-h`, `chart:line`, `chart:donut`, `char
 This copy of Floreo is three skills: `floreo`, `draft` and `style`. They are written instructions the agent follows. There are no programs, and nothing runs when the plugin loads.
 
 - **Writes.** Drafts (`.md`) and rendered pages (`.html`) go in the project's `docs/` folder, or the folder the project already uses for documents. Floreo adds a `-v2` suffix instead of overwriting an existing file. `/floreo:style` writes one file, `.floreo/styles/<name>.md`, and asks before changing a style that already exists.
-- **Runs.** The render step can hand the HTML markup to a smaller, cheaper model. If the separate `impeccable` skill is available and the project has a `PRODUCT.md`, Floreo asks it to polish the finished page. Floreo does not run commands on its own.
+- **Runs.** The render step can hand the HTML markup to a smaller, cheaper model. Floreo does not run commands on its own.
 - **Sends and fetches.** Nothing. Floreo makes no network requests, and the pages it writes load no fonts, stylesheets, scripts, or images from the web. A page stores one value in the browser, the reader's light or dark choice, and its copy buttons write to the clipboard only when clicked.
 
 The full Floreo project, with checking tools, example styles, and versions for other agents, is at [github.com/ruesato/agent-skill-floreo](https://github.com/ruesato/agent-skill-floreo).
