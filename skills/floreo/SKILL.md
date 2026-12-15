@@ -153,12 +153,8 @@ Provide: the full Content Plan as input.
 After Phase 2 writes the `.html` file to disk:
 
 1. **Check availability**: Scan the available skills list for `impeccable`. If it is not present, skip this phase silently.
-2. **Check project context**: Look for `PRODUCT.md` in the project root (or wherever impeccable resolves it — `.agents/context/`, `docs/`). If impeccable is available but `PRODUCT.md` is missing, skip Phase 3 and tell the user: *"Run `/impeccable teach` to enable automatic visual polish on future Floreo documents."*
-3. **Invoke impeccable**: With both conditions met, run:
-   ```
-   /impeccable polish [path-to-generated-html-file]
-   ```
-   Impeccable will load its project context, apply its design system, and perform a full visual quality pass — typography hierarchy, spacing rhythm, color contrast, and document-appropriate polish.
+2. **Check project context**: Look for `PRODUCT.md` in the project root (or wherever impeccable resolves it — `.agents/context/`, `docs/`). If impeccable is available but `PRODUCT.md` is missing, skip Phase 3 and tell the user: *"Use the impeccable skill's teach step to enable automatic visual polish on future Floreo documents."*
+3. **Invoke impeccable**: With both conditions met, ask the impeccable skill to polish the generated HTML file. Impeccable will load its project context, apply its design system, and perform a full visual quality pass — typography hierarchy, spacing rhythm, color contrast, and document-appropriate polish.
 4. **Verify self-containment**: After impeccable finishes, confirm the file still has no external dependencies (no `<link rel="stylesheet">`, no CDN `<script src=...>`, no remote `@import`). If impeccable introduced any, remove them and inline the styles.
 
 **What impeccable improves over Floreo's base output**: typography scale and weight contrast, spacing rhythm (impeccable enforces deliberate variation vs. uniform padding), color strategy (OKLCH tinted neutrals, chroma-aware palette), and any design drift from Floreo's component patterns. Floreo provides structure; impeccable provides craft.
@@ -1061,7 +1057,7 @@ Beyond color, vary document layout to prevent monotony at scale:
 - **Cover header** — a quiet accent-tinted band for high-stakes documents (proposals, major incident reports): `.hd{background:color-mix(in srgb,var(--ca) 8%,var(--cb));padding:2.5rem 2rem;border-radius:8px;border-bottom:none}`. The tint derives from the document's own accent and adapts to dark mode on its own. Keep heading and subtitle in their normal ink colors; never a solid accent fill with white text, which reads as a marketing hero
 - **Dense data** — reduce padding for information-heavy reference docs: `.sc{margin-bottom:1.5rem}` and `.tbl td{padding:.4rem .75rem}`
 - **Two-column body** — for comparison docs, `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">` wrapping parallel `<section>` elements
-- **Header alignment** — at desktop widths the header (eyebrow, `h1`, subtitle or deck, meta, rule) sits flush with the page's left edge. Do not indent it. A template with a hanging section indent, such as `swiss-baseline`, indents the section heading and body, never the cover, and its header deck cancels the section deck's margin
+- **Header alignment** — at desktop widths the header (eyebrow, `h1`, subtitle or deck, meta, rule) sits flush with the page's left edge. Do not indent it. A template with hanging section numbers, such as `swiss-baseline`, hangs each number in the left margin so the section heading, deck and body share the cover's left edge; below 1000px the number moves inline beside the heading
 
 ### Spacing
 
@@ -1491,7 +1487,7 @@ Additional CSS:
 :is(.da,.dr,.dc) td{color:var(--ct)}
 :is(.da,.dr,.dc) td:first-child::before{display:inline-block;width:1.25em;font-family:var(--f-m);font-weight:600;color:var(--ct)}
 .da td:first-child::before{content:'+';content:'+'/'Added: '}
-.dr td:first-child::before{content:'\2212';content:'\2212'/'Removed: '}
+.dr td:first-child::before{content:'−';content:'−'/'Removed: '}
 .dc td:first-child::before{content:'~';content:'~'/'Changed: '}
 ```
 
