@@ -6,6 +6,8 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.9.0] — 2026-12-15
+
 ### Removed
 
 - **Phase 3 (impeccable polish)** — Floreo no longer calls the separate impeccable skill. Its rules conflict with Floreo's design (it rejects the eyebrow label above every title and flags section numbers), it restyles documents to the host product's `PRODUCT.md`, and it needs a second skill, a downloaded program and a browser. See `docs/assessment-impeccable-2026-12-15.md`.
