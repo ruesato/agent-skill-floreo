@@ -128,7 +128,7 @@ The current model does the thinking work:
 
     Where the data are records rather than numbers, derive the numbers for the figure (counts per severity, items per status) and say in the caption how they were derived. Place the figure directly above its table in the same section, with a caption that says what the table below adds.
 
-4. Write all prose, headings, and data in structured form
+4. Write all prose, headings, and data in structured form. Say what each thing does. Avoid the patterns that mark generated copy: a dash in every other sentence, buzzwords (streamline, empower, supercharge, seamless, world-class, cutting-edge, game-changing), the same short "Not X. Y." line repeated across sections, and calling a process "theater".
 5. Produce a **Content Plan** (see format below)
 
 ### Phase 2 — Markup (efficient subagent preferred)
@@ -145,19 +145,6 @@ Provide: the full Content Plan as input.
 ```
 
 **If a subagent tool is unavailable**, compose the markup in the current model using the same guidelines.
-
-### Phase 3 — Visual Polish (optional, requires impeccable)
-
-**Skip this phase for styled documents** (see Styles). Polish enforces the default design language and would undo the style.
-
-After Phase 2 writes the `.html` file to disk:
-
-1. **Check availability**: Scan the available skills list for `impeccable`. If it is not present, skip this phase silently.
-2. **Check project context**: Look for `PRODUCT.md` in the project root (or wherever impeccable resolves it — `.agents/context/`, `docs/`). If impeccable is available but `PRODUCT.md` is missing, skip Phase 3 and tell the user: *"Use the impeccable skill's teach step to enable automatic visual polish on future Floreo documents."*
-3. **Invoke impeccable**: With both conditions met, ask the impeccable skill to polish the generated HTML file. Impeccable will load its project context, apply its design system, and perform a full visual quality pass — typography hierarchy, spacing rhythm, color contrast, and document-appropriate polish.
-4. **Verify self-containment**: After impeccable finishes, confirm the file still has no external dependencies (no `<link rel="stylesheet">`, no CDN `<script src=...>`, no remote `@import`). If impeccable introduced any, remove them and inline the styles.
-
-**What impeccable improves over Floreo's base output**: typography scale and weight contrast, spacing rhythm (impeccable enforces deliberate variation vs. uniform padding), color strategy (OKLCH tinted neutrals, chroma-aware palette), and any design drift from Floreo's component patterns. Floreo provides structure; impeccable provides craft.
 
 ### Content Plan format
 
@@ -997,6 +984,10 @@ Every stack uses only fonts already on the reader's device, so documents stay se
 
 Type scale (rem): `--t-xs:.75` `--t-sm:.875` `--t-md:1` `--t-lg:1.125` `--t-xl:1.25` `--t-2xl:1.5` `--t-3xl:2` `--t-4xl:3`
 
+**Type Step Rule:** in an unstyled document, each heading level is at least 1.25× the size of the level below it, and `h3` is at least 1.25× body text. Document-specific CSS that resizes a heading keeps these steps. A style sets its own type scale.
+
+**Text Floor Rule:** no text renders smaller than 11px, labels, captions and chart text included.
+
 ### Color tokens
 
 Adapt `--ca` (accent) to the document's purpose or brand. Every other token is a `light-dark()` pair — the first value is the light theme, the second the dark one — so the palette is written once and both themes resolve from it:
@@ -1063,6 +1054,10 @@ Beyond color, vary document layout to prevent monotony at scale:
 
 `--s1:4px` `--s2:8px` `--s3:12px` `--s4:16px` `--s5:24px` `--s6:32px` `--s7:48px` `--s8:64px`
 
+**Heading Rhythm Rule:** a heading has more space above it than below it, so it binds to the content it introduces. Document-specific CSS must not reverse this.
+
+**Alignment:** body text is left-aligned. Never use `text-align:justify`; it opens uneven gaps between words.
+
 ---
 
 ## Base CSS Block
@@ -1104,7 +1099,7 @@ Include this compressed block in every Floreo document. Extend as needed:
 :root:where([data-theme="light"]){color-scheme:light}
 :root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
 :root{--t-xs:.75rem;--t-sm:.875rem;--t-md:1rem;--t-lg:1.125rem;--t-xl:1.25rem;--t-2xl:1.5rem;--t-3xl:2rem;--t-4xl:3rem}
-:root{--r:8px;--w-pg:860px;--t-h1:clamp(2rem,1.5rem + 2vw,2.75rem);--t-h2:1.625rem;--w-h:400}
+:root{--r:8px;--w-pg:860px;--t-h1:clamp(2.0625rem,1.5rem + 2vw,2.75rem);--t-h2:1.625rem;--w-h:400}
 body{font-family:var(--f-b);background:var(--cb);color:var(--ct);line-height:var(--body-lh);padding:0 1rem}
 .pg{max-width:var(--w-pg);margin:0 auto;padding:4rem 0 8rem}
 h1,h2{font-family:var(--f-h);line-height:1.2;color:var(--ct);text-wrap:balance}
@@ -1185,7 +1180,6 @@ Frontmatter keys: `name` (matches the file name), `description`, `floreo-contrac
 3. Build the style region: the token fence, then the extra fence, then the one `css type=<name>` fence whose name equals the document's `floreo:type` (the `type=default` fence when none matches, and nothing when the style has no such fence), wrapped in `/* floreo:style */` and `/* /floreo:style */`. Write the document CSS in this order: base block, style region, resolved accent, then document-specific rules. The orchestrator builds the region and passes it to the markup subagent, which copies it verbatim, comments and indentation included.
 4. Resolve the accent. With `accent-policy: brand`, `floreo:brand-color` replaces the style's `--ca`; with no brand color, the style's `--ca` stands if it defines one, otherwise the document type's accent applies. With `accent-policy: fixed`, the style's `--ca` always stands. A draft's frontmatter `accent:` is the document's own accent, not a brand color, so it does not replace the style's `--ca`. **Check a brand color before using it.** It must give at least 4.5:1 for `--con` text on the accent fill and 3:1 for the accent against the page background (`--cb`), in both themes, and `--cat` must still clear 4.5:1 on `--cb`. If it does not, use the style's own `--ca` instead (the document type's accent when the style has none) and tell the user the brand color was not used and why. Always write the result as `:root{--ca:#hex}` after the style region, even when it equals the style's own `--ca`, and put the same hex in the Content Plan's `ACCENT:` line.
 5. Add `<meta name="floreo:style" content="<name>">` to the document and a `STYLE: <name>` line to the embedded Content Plan, so a re-render reproduces it.
-6. Skip Phase 3 (Visual Polish). It enforces the default design language and rewrites colours in a syntax the checker cannot read, so it would undo the style.
 
 **Generated art (optional).** Only when the user asks for generated art or a draft sets `art: generate`, and the style has a ` ```yaml floreo-art ` fence. Otherwise use the style's shipped art and skip this. An agent that cannot make images skips it, tells the user, and uses the shipped art.
 
@@ -1555,6 +1549,7 @@ Use inline SVG for all charts, diagrams, and illustrations. Never embed raster i
 - Use `fill="var(--ca)"` and other CSS variables inside SVG
 - Include `<title>` and `<desc>` for accessibility — set `role="img"` on the `<svg>` and `aria-labelledby="TITLE-ID DESC-ID"` pointing to both. Use unique IDs per figure (e.g. `bar1-title`, `bar2-title`) when a document has multiple charts, the same convention as arrowhead marker IDs.
 - Keep coordinates clean (integer pixels, consistent scale)
+- **Label size:** chart text is at least `font-size="11"`, and at least `12` in a chart wider than 400 units. A chart shrinks to fit a phone (a 560-unit chart is drawn at about 60% on a 360px screen), so keep charts 400 units wide or less when the data fits.
 - **Fill contrast (WCAG AA):** every data-bearing fill must clear 3:1 against the page background (`--cb`) **and against any adjacent segment** (WCAG 1.4.11 — donut/stacked segments touch, so each pair needs 3:1). Do **not** differentiate segments with `opacity` — a 0.5 opacity fill drops to ~2:1 and fails. Because the accent (`--ca`) is mid-luminance, pair it with `--ct` (darkest in light mode / lightest in dark mode) for the secondary segment — that clears 3:1 against both `--cb` and `--ca` in both modes. Adjacent bars with a background gap between them only need 3:1 against `--cb`. The area-fill `<polygon>` in a line chart is decorative (the line + points + labels carry the data) and is exempt.
 
 ### Bar chart pattern
@@ -1651,7 +1646,7 @@ Use for parts of a whole. Technique: stroke-dasharray on a circle (simpler than 
 <!-- Center hole + label -->
 <circle cx="100" cy="100" r="28" fill="var(--cb)"/>
 <text x="100" y="96" text-anchor="middle" font-size="20" font-family="var(--f-h)" fill="var(--ca)">60%</text>
-<text x="100" y="112" text-anchor="middle" font-size="9" font-family="var(--f-m)" fill="var(--cq)" letter-spacing="2">PRIMARY</text>
+<text x="100" y="114" text-anchor="middle" font-size="11" font-family="var(--f-m)" fill="var(--cq)" letter-spacing=".5">PRIMARY</text>
 </svg>
 <figcaption>Caption describing what the proportions represent</figcaption>
 </figure>
@@ -1663,29 +1658,29 @@ Use for project timelines, release schedules, and roadmaps. Filled circles = com
 
 ```html
 <figure class="fig">
-<svg viewBox="0 0 560 100" width="560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ms1-title ms1-desc">
+<svg viewBox="0 0 400 104" width="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ms1-title ms1-desc">
 <title id="ms1-title">Project milestones</title>
 <desc id="ms1-desc">List the phases with dates and note which are complete versus planned.</desc>
-<line x1="60" y1="38" x2="500" y2="38" stroke="var(--cbr)" stroke-width="2"/>
+<line x1="30" y1="40" x2="370" y2="40" stroke="var(--cbr)" stroke-width="2"/>
 <!-- Completed milestone -->
-<circle cx="120" cy="38" r="8" fill="var(--cg)"/>
-<text x="120" y="60" text-anchor="middle" font-size="11" fill="var(--cm)">Phase 1</text>
-<text x="120" y="74" text-anchor="middle" font-size="10" font-family="var(--f-m)" fill="var(--cq)">May 1</text>
+<circle cx="60" cy="40" r="8" fill="var(--cg)"/>
+<text x="60" y="64" text-anchor="middle" font-size="12" fill="var(--cm)">Phase 1</text>
+<text x="60" y="80" text-anchor="middle" font-size="11" font-family="var(--f-m)" fill="var(--cq)">May 1</text>
 <!-- Completed milestone -->
-<circle cx="250" cy="38" r="8" fill="var(--cg)"/>
-<text x="250" y="60" text-anchor="middle" font-size="11" fill="var(--cm)">Phase 2</text>
-<text x="250" y="74" text-anchor="middle" font-size="10" font-family="var(--f-m)" fill="var(--cq)">Jun 15</text>
+<circle cx="150" cy="40" r="8" fill="var(--cg)"/>
+<text x="150" y="64" text-anchor="middle" font-size="12" fill="var(--cm)">Phase 2</text>
+<text x="150" y="80" text-anchor="middle" font-size="11" font-family="var(--f-m)" fill="var(--cq)">Jun 15</text>
 <!-- TODAY marker -->
-<line x1="320" y1="20" x2="320" y2="56" stroke="var(--ca)" stroke-width="1.5" stroke-dasharray="3 2"/>
-<text x="320" y="15" text-anchor="middle" font-size="9" font-family="var(--f-m)" fill="var(--ca)">TODAY</text>
+<line x1="200" y1="22" x2="200" y2="58" stroke="var(--ca)" stroke-width="1.5" stroke-dasharray="3 2"/>
+<text x="200" y="15" text-anchor="middle" font-size="11" font-family="var(--f-m)" fill="var(--cat)">TODAY</text>
 <!-- Upcoming milestone (open circle) -->
-<circle cx="380" cy="38" r="8" fill="var(--cb)" stroke="var(--cbr)" stroke-width="2"/>
-<text x="380" y="60" text-anchor="middle" font-size="11" fill="var(--cm)">Phase 3</text>
-<text x="380" y="74" text-anchor="middle" font-size="10" font-family="var(--f-m)" fill="var(--cq)">Aug 1</text>
+<circle cx="250" cy="40" r="8" fill="var(--cb)" stroke="var(--cbr)" stroke-width="2"/>
+<text x="250" y="64" text-anchor="middle" font-size="12" fill="var(--cm)">Phase 3</text>
+<text x="250" y="80" text-anchor="middle" font-size="11" font-family="var(--f-m)" fill="var(--cq)">Aug 1</text>
 <!-- Upcoming milestone -->
-<circle cx="470" cy="38" r="8" fill="var(--cb)" stroke="var(--cbr)" stroke-width="2"/>
-<text x="470" y="60" text-anchor="middle" font-size="11" fill="var(--cm)">Launch</text>
-<text x="470" y="74" text-anchor="middle" font-size="10" font-family="var(--f-m)" fill="var(--cq)">Sep 30</text>
+<circle cx="340" cy="40" r="8" fill="var(--cb)" stroke="var(--cbr)" stroke-width="2"/>
+<text x="340" y="64" text-anchor="middle" font-size="12" fill="var(--cm)">Launch</text>
+<text x="340" y="80" text-anchor="middle" font-size="11" font-family="var(--f-m)" fill="var(--cq)">Sep 30</text>
 </svg>
 <figcaption>Project milestones — filled circles complete, open circles planned</figcaption>
 </figure>
@@ -1717,9 +1712,9 @@ Use for comparing 2–4 series across categories. Grouped places series side-by-
 <text x="290" y="208" text-anchor="middle" font-size="12" fill="var(--cm)">Q3</text>
 <!-- Legend -->
 <rect x="350" y="14" width="12" height="12" fill="var(--ca)" rx="2"/>
-<text x="368" y="24" font-size="11" fill="var(--cm)">Series A</text>
+<text x="368" y="24" font-size="12" fill="var(--cm)">Series A</text>
 <rect x="350" y="32" width="12" height="12" fill="var(--ct)" rx="2"/>
-<text x="368" y="42" font-size="11" fill="var(--cm)">Series B</text>
+<text x="368" y="42" font-size="12" fill="var(--cm)">Series B</text>
 </svg>
 <figcaption>Grouped bar — two series per category; pair --ca with --ct for 3:1 contrast</figcaption>
 </figure>
@@ -1829,8 +1824,8 @@ Use for magnitude across two categorical axes (e.g. activity by day×hour, error
 <rect x="84" y="210" width="24" height="12" fill="var(--cab)"/>
 <rect x="108" y="210" width="24" height="12" fill="var(--ca)"/>
 <rect x="132" y="210" width="24" height="12" fill="var(--ct)"/>
-<text x="60" y="238" font-size="10" fill="var(--cq)">low</text>
-<text x="156" y="238" text-anchor="end" font-size="10" fill="var(--cq)">high</text>
+<text x="60" y="238" font-size="11" fill="var(--cq)">low</text>
+<text x="156" y="238" text-anchor="end" font-size="11" fill="var(--cq)">high</text>
 </svg>
 <figcaption>Heatmap — magnitude across two axes; 4-step discrete scale (--cs2 → --cab → --ca → --ct)</figcaption>
 </figure>
@@ -2279,6 +2274,10 @@ Before writing the final file:
 - [ ] Visual hierarchy is clear: h1 > h2 (serif, `--f-h`) → h3 (system-ui), spacing creates sections
 - [ ] `h3`/`h4` use `--f-b` (system-ui), NOT `--f-h` (serif) — Serif Authority Rule
 - [ ] No side-stripe accents anywhere (callouts, diff rows, cards) — tints and markers only
+- [ ] Heading levels never skip: `h1`, then `h2`, then `h3`. A card title inside a section is `h3`, not `h4`
+- [ ] Each heading level has more space above it than below it, and in an unstyled document is at least 1.25× the one below it (Heading Rhythm and Type Step Rules)
+- [ ] No text smaller than 11px, chart labels included; no `text-align:justify`
+- [ ] Contrast holds on every document, styled or not: 4.5:1 for body text, 3:1 for large text, UI and chart fills, in both themes
 - [ ] Every theme-aware token carries both values — `--cab`, `--cw-bg`, `--cg-bg` resolve through `light-dark()` or a dark-mode override
 - [ ] Tables used for comparative data (not prose lists), and only with 3+ columns — two-column data is a stacked `.kv` list, label above value
 - [ ] Lead paragraphs (subtitle, first paragraph of each section, first line of a callout) open with a capitalized word, not a date, number or ID
@@ -2292,11 +2291,11 @@ Before writing the final file:
 - [ ] Mobile-responsive (`<meta viewport>` present, `max-width` on `.pg`)
 - [ ] JS (if any) degrades gracefully without it
 - [ ] Content Plan embedded in `<script type="application/floreo" id="content-plan">` before `</body>`
-- [ ] If styled: `floreo:style` meta and `STYLE:` line present, style region wrapped in its two markers, accent resolved by the style's `accent-policy`, Phase 3 skipped
+- [ ] If styled: `floreo:style` meta and `STYLE:` line present, style region wrapped in its two markers, accent resolved by the style's `accent-policy`
 
 ### Automated validation
 
-A clone of the [Floreo repository](https://github.com/ruesato/agent-skill-floreo) has a checker for the machine-checkable items above (meta tags, self-containment, embedded Content Plan, `data-floreo-id` on sections, SVG accessibility, dark-mode callout overrides, file-size budget, mobile-responsive `max-width`, hardcoded-hex warnings). It also warns, never fails, on a lowercase or non-word lead paragraph, a two-column `<table>`, and a table of more than 8 rows with no `<svg>` figure in the same section. `reference/scripts.md` in that repository says how to run it. Copies of Floreo from Anthropic's plugin directory leave the checker out, so without a clone, check the items above by reading the file.
+A clone of the [Floreo repository](https://github.com/ruesato/agent-skill-floreo) has a checker for the machine-checkable items above (meta tags, self-containment, embedded Content Plan, `data-floreo-id` on sections, SVG accessibility, dark-mode callout overrides, file-size budget, mobile-responsive `max-width`, hardcoded-hex warnings). It also warns, never fails, on a lowercase or non-word lead paragraph, a two-column `<table>`, a table of more than 8 rows with no `<svg>` figure in the same section, skipped heading levels, text under 11px, justified text, heavy dash use and buzzwords, and low contrast in unstyled documents. `reference/scripts.md` in that repository says how to run it. Copies of Floreo from Anthropic's plugin directory leave the checker out, so without a clone, check the items above by reading the file.
 
 Items not machine-checkable (visual hierarchy, accent fit, whether an overview figure suits the data, header indent) still require human or Phase 1 review.
 
