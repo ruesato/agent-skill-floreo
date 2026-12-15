@@ -12,8 +12,10 @@
 #   2 — usage error / no Floreo files found
 #
 # Advisory checks (WARN, never ERROR): lead paragraphs that do not open with a
-# capitalized word, two-column <table>s (stack them as a .kv list), and tables of
-# more than 8 rows with no <svg> overview figure in the same section.
+# capitalized word, two-column <table>s (stack them as a .kv list), tables of
+# more than 8 rows with no <svg> overview figure in the same section, skipped
+# heading levels, text under 11px (SVG and CSS), justified text, heavy em-dash
+# use and buzzwords, and contrast in unstyled documents.
 #
 # CI integration: gate on exit 0.
 #   run: scripts/check-floreo.sh docs/ && echo "Floreo docs OK"
@@ -26,7 +28,7 @@ for arg in "$@"; do
   case "$arg" in
     --strict) STRICT=1 ;;
     -h|--help)
-      sed -n '2,14p' "$0"
+      sed -n '2,17p' "$0"
       exit 0
       ;;
     *) TARGETS+=("$arg") ;;
@@ -123,7 +125,25 @@ for my $i (0 .. $#chunks) {
     $big++ if $i > 0 && ($rows - 1) > 8 && !$has_svg;
   }
 }
+# Heading levels in document order: flag a jump of more than one level down.
+my ($skip, $prev) = (0, 0);
+while ($h =~ /<h([1-6])\b/gi) { my $l = $1; $skip++ if $prev && $l > $prev + 1; $prev = $l; }
+# SVG text below the 11px floor (attribute or inline style).
+my $tiny = 0;
+while ($h =~ m{<svg\b(.*?)</svg>}gis) {
+  my $svg = $1;
+  while ($svg =~ /font-size(?:="|\s*:\s*)(\d+(?:\.\d+)?)(?:px)?/g) { $tiny++ if $1 < 11; }
+}
+# Generated-copy tells in the visible text.
+(my $txt = $h) =~ s/<[^>]*>/ /g;
+my $dash = () = $txt =~ /\x{2014}/g;
+my $len = length($txt) || 1;
+my $buzz = () = $txt =~ /\b(?:streamline[sd]?|empower(?:s|ed|ing)?|supercharge[sd]?|seamless(?:ly)?|world-class|cutting-edge|game-?changing)\b/gi;
 print "lead|$lead_n|$lead_first\n" if $lead_n;
+print "hskip|$skip\n" if $skip;
+print "svgtiny|$tiny\n" if $tiny;
+print "dash|$dash\n" if $dash >= 8 && $dash * 500 >= $len;
+print "buzz|$buzz\n" if $buzz;
 print "table2|$t2\n" if $t2;
 print "bigtable|$big\n" if $big;
 PERL
@@ -302,6 +322,24 @@ check_file() {
     fi
   fi
 
+  # --- Type and alignment rules in the document's CSS (WARN) ---
+  if grep -qiE 'text-align[[:space:]]*:[[:space:]]*justify' <<<"$content" 2>/dev/null; then
+    echo "  WARN   text-align:justify found (body text is left-aligned)"; fwarn=1
+  fi
+  local small_css
+  small_css=$(grep -oiE 'font-size[[:space:]]*:[[:space:]]*(0?\.[0-9]+rem|[0-9]+(\.[0-9]+)?px)' <<<"$content" 2>/dev/null \
+    | awk -F: '{v=$2; gsub(/[[:space:]]/,"",v); n=v+0; if ((v ~ /rem$/ && n < .69) || (v ~ /px$/ && n < 11)) c++} END{print c+0}')
+  if [ "${small_css:-0}" -gt 0 ]; then
+    echo "  WARN   $small_css CSS font-size value(s) under 11px (Text Floor Rule)"; fwarn=1
+  fi
+
+  # --- Contrast for unstyled documents (WARN; styled documents are checked above) ---
+  if [ -z "$mstyle" ] && grep -qE -- '--cb[[:space:]]*:' <<<"$content" 2>/dev/null && command -v python3 >/dev/null 2>&1; then
+    local ucres
+    ucres=$(python3 -I "$SCRIPT_DIR/check-floreo-style.py" --doc "$file" 2>&1 | grep -E '^  (ERROR|WARN)' | sed 's/^  ERROR /  WARN  /')
+    if [ -n "$ucres" ]; then echo "$ucres"; fwarn=1; fi
+  fi
+
   # --- Content advisories (WARN — presentation rules from the Quality Checklist) ---
   if command -v perl >/dev/null 2>&1; then
     local adv kind n extra
@@ -311,6 +349,10 @@ check_file() {
         lead)     echo "  WARN   $n lead paragraph(s) open with a lowercase letter or digit (start with a capitalized word; first: \"$extra\")"; fwarn=1 ;;
         table2)   echo "  WARN   $n two-column <table>(s) — stack as a .kv list (label above value); tables need 3+ columns"; fwarn=1 ;;
         bigtable) echo "  WARN   $n table(s) of more than 8 rows with no <svg> overview figure in the section (lead with an infographic, keep the table as detail)"; fwarn=1 ;;
+        hskip)    echo "  WARN   $n skipped heading level(s) (h1, then h2, then h3; a card title in a section is h3)"; fwarn=1 ;;
+        svgtiny)  echo "  WARN   $n SVG text size(s) under 11 (Text Floor Rule; use 12 in charts wider than 400 units)"; fwarn=1 ;;
+        dash)     echo "  WARN   $n em dashes in the body text (about one per 500 characters or more; rewrite most as sentences)"; fwarn=1 ;;
+        buzz)     echo "  WARN   $n buzzword(s) such as streamline, empower or seamless (say what the thing does)"; fwarn=1 ;;
       esac
     done <<<"$adv"
   fi

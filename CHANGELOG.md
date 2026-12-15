@@ -6,6 +6,21 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.9.0] — 2026-12-15
+
+### Removed
+
+- **Phase 3 (impeccable polish)** — Floreo no longer calls the separate impeccable skill. Its rules conflict with Floreo's design (it rejects the eyebrow label above every title and flags section numbers), it restyles documents to the host product's `PRODUCT.md`, and it needs a second skill, a downloaded program and a browser. See `docs/assessment-impeccable-2026-12-15.md`.
+
+### Added
+
+- **Design rules taken from impeccable** — the Type Step Rule (in an unstyled document, each heading level at least 1.25× the next; the base `h1` minimum rises from 2rem to 2.0625rem to meet it), the Heading Rhythm Rule (more space above a heading than below), the Text Floor Rule (nothing under 11px), no justified text, no skipped heading levels, contrast on every document, and a short list of generated-copy patterns to avoid in Phase 1 prose.
+- **New checker warnings** — `scripts/check-floreo.sh` warns on skipped heading levels, SVG and CSS text under 11px, `text-align:justify`, heavy em-dash use, buzzwords, and low contrast in unstyled documents that use Floreo's tokens. All are warnings, never errors.
+
+### Changed
+
+- **Larger chart labels** — every chart pattern uses at least `font-size="11"`, and 12 in charts wider than 400 units. The milestone chart is 400 units wide instead of 560, so on a 360px phone its labels render at about 9 to 10px instead of 5 to 6px. The TODAY label uses `--cat`, the accent-as-text token.
+
 ## [1.8.1] — 2026-12-15
 
 ### Changed
