@@ -153,12 +153,8 @@ Provide: the full Content Plan as input.
 After Phase 2 writes the `.html` file to disk:
 
 1. **Check availability**: Scan the available skills list for `impeccable`. If it is not present, skip this phase silently.
-2. **Check project context**: Look for `PRODUCT.md` in the project root (or wherever impeccable resolves it — `.agents/context/`, `docs/`). If impeccable is available but `PRODUCT.md` is missing, skip Phase 3 and tell the user: *"Run `/impeccable teach` to enable automatic visual polish on future Floreo documents."*
-3. **Invoke impeccable**: With both conditions met, run:
-   ```
-   /impeccable polish [path-to-generated-html-file]
-   ```
-   Impeccable will load its project context, apply its design system, and perform a full visual quality pass — typography hierarchy, spacing rhythm, color contrast, and document-appropriate polish.
+2. **Check project context**: Look for `PRODUCT.md` in the project root (or wherever impeccable resolves it — `.agents/context/`, `docs/`). If impeccable is available but `PRODUCT.md` is missing, skip Phase 3 and tell the user: *"Use the impeccable skill's teach step to enable automatic visual polish on future Floreo documents."*
+3. **Invoke impeccable**: With both conditions met, ask the impeccable skill to polish the generated HTML file. Impeccable will load its project context, apply its design system, and perform a full visual quality pass — typography hierarchy, spacing rhythm, color contrast, and document-appropriate polish.
 4. **Verify self-containment**: After impeccable finishes, confirm the file still has no external dependencies (no `<link rel="stylesheet">`, no CDN `<script src=...>`, no remote `@import`). If impeccable introduced any, remove them and inline the styles.
 
 **What impeccable improves over Floreo's base output**: typography scale and weight contrast, spacing rhythm (impeccable enforces deliberate variation vs. uniform padding), color strategy (OKLCH tinted neutrals, chroma-aware palette), and any design drift from Floreo's component patterns. Floreo provides structure; impeccable provides craft.
@@ -1491,7 +1487,7 @@ Additional CSS:
 :is(.da,.dr,.dc) td{color:var(--ct)}
 :is(.da,.dr,.dc) td:first-child::before{display:inline-block;width:1.25em;font-family:var(--f-m);font-weight:600;color:var(--ct)}
 .da td:first-child::before{content:'+';content:'+'/'Added: '}
-.dr td:first-child::before{content:'\2212';content:'\2212'/'Removed: '}
+.dr td:first-child::before{content:'−';content:'−'/'Removed: '}
 .dc td:first-child::before{content:'~';content:'~'/'Changed: '}
 ```
 
