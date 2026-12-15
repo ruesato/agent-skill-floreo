@@ -6,8 +6,11 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.8.1] — 2026-12-15
+
 ### Changed
 
+- **Plugin directory copy, second pass** — the directory refused 1.8.0 for "shell command, variable, or character code" in the `floreo` and `style` skills. The diff table's removed-row marker uses the minus character itself instead of the CSS code `\2212`, so pages look the same. Phase 3 asks the impeccable skill to polish the file in a sentence instead of a slash command in a code block, with no change in behaviour. `scripts/build-directory.sh` now also flags CSS character codes and slash commands at the start of a line.
 - **`swiss-baseline` section numbers hang in the margin** — at desktop widths each section number sits in a 40px slot left of the content column, so the section heading, deck and body share the cover's left edge instead of a 40px indent. One left edge runs from the title down through every section, and the numbers stand alone in the margin where they are easy to scan. The page's side padding grows from 32px to 64px so the hung number never clips. Below 1000px, and in print, the number stays inline beside the heading.
 
 ## [1.8.0] — 2026-12-14
