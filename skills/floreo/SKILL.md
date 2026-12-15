@@ -1061,7 +1061,7 @@ Beyond color, vary document layout to prevent monotony at scale:
 - **Cover header** — a quiet accent-tinted band for high-stakes documents (proposals, major incident reports): `.hd{background:color-mix(in srgb,var(--ca) 8%,var(--cb));padding:2.5rem 2rem;border-radius:8px;border-bottom:none}`. The tint derives from the document's own accent and adapts to dark mode on its own. Keep heading and subtitle in their normal ink colors; never a solid accent fill with white text, which reads as a marketing hero
 - **Dense data** — reduce padding for information-heavy reference docs: `.sc{margin-bottom:1.5rem}` and `.tbl td{padding:.4rem .75rem}`
 - **Two-column body** — for comparison docs, `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">` wrapping parallel `<section>` elements
-- **Header alignment** — at desktop widths the header (eyebrow, `h1`, subtitle or deck, meta, rule) sits flush with the page's left edge. Do not indent it. A template with a hanging section indent, such as `swiss-baseline`, indents the section heading and body, never the cover, and its header deck cancels the section deck's margin
+- **Header alignment** — at desktop widths the header (eyebrow, `h1`, subtitle or deck, meta, rule) sits flush with the page's left edge. Do not indent it. A template with hanging section numbers, such as `swiss-baseline`, hangs each number in the left margin so the section heading, deck and body share the cover's left edge; below 1000px the number moves inline beside the heading
 
 ### Spacing
 
