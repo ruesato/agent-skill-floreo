@@ -132,7 +132,7 @@ while ($h =~ /<h([1-6])\b/gi) { my $l = $1; $skip++ if $prev && $l > $prev + 1; 
 my $tiny = 0;
 while ($h =~ m{<svg\b(.*?)</svg>}gis) {
   my $svg = $1;
-  $tiny++ while $svg =~ /font-size(?:="|\s*:\s*)(\d+(?:\.\d+)?)(?:px)?/g && $1 < 11;
+  while ($svg =~ /font-size(?:="|\s*:\s*)(\d+(?:\.\d+)?)(?:px)?/g) { $tiny++ if $1 < 11; }
 }
 # Generated-copy tells in the visible text.
 (my $txt = $h) =~ s/<[^>]*>/ /g;

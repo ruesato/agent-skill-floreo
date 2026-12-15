@@ -984,7 +984,7 @@ Every stack uses only fonts already on the reader's device, so documents stay se
 
 Type scale (rem): `--t-xs:.75` `--t-sm:.875` `--t-md:1` `--t-lg:1.125` `--t-xl:1.25` `--t-2xl:1.5` `--t-3xl:2` `--t-4xl:3`
 
-**Type Step Rule:** each heading level is at least 1.25× the size of the level below it, and `h3` is at least 1.25× body text. Document-specific CSS that resizes a heading keeps these steps.
+**Type Step Rule:** in an unstyled document, each heading level is at least 1.25× the size of the level below it, and `h3` is at least 1.25× body text. Document-specific CSS that resizes a heading keeps these steps. A style sets its own type scale.
 
 **Text Floor Rule:** no text renders smaller than 11px, labels, captions and chart text included.
 
@@ -1099,7 +1099,7 @@ Include this compressed block in every Floreo document. Extend as needed:
 :root:where([data-theme="light"]){color-scheme:light}
 :root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px}
 :root{--t-xs:.75rem;--t-sm:.875rem;--t-md:1rem;--t-lg:1.125rem;--t-xl:1.25rem;--t-2xl:1.5rem;--t-3xl:2rem;--t-4xl:3rem}
-:root{--r:8px;--w-pg:860px;--t-h1:clamp(2rem,1.5rem + 2vw,2.75rem);--t-h2:1.625rem;--w-h:400}
+:root{--r:8px;--w-pg:860px;--t-h1:clamp(2.0625rem,1.5rem + 2vw,2.75rem);--t-h2:1.625rem;--w-h:400}
 body{font-family:var(--f-b);background:var(--cb);color:var(--ct);line-height:var(--body-lh);padding:0 1rem}
 .pg{max-width:var(--w-pg);margin:0 auto;padding:4rem 0 8rem}
 h1,h2{font-family:var(--f-h);line-height:1.2;color:var(--ct);text-wrap:balance}
@@ -2275,7 +2275,7 @@ Before writing the final file:
 - [ ] `h3`/`h4` use `--f-b` (system-ui), NOT `--f-h` (serif) — Serif Authority Rule
 - [ ] No side-stripe accents anywhere (callouts, diff rows, cards) — tints and markers only
 - [ ] Heading levels never skip: `h1`, then `h2`, then `h3`. A card title inside a section is `h3`, not `h4`
-- [ ] Each heading level is at least 1.25× the one below it, and has more space above it than below it (Type Step and Heading Rhythm Rules)
+- [ ] Each heading level has more space above it than below it, and in an unstyled document is at least 1.25× the one below it (Heading Rhythm and Type Step Rules)
 - [ ] No text smaller than 11px, chart labels included; no `text-align:justify`
 - [ ] Contrast holds on every document, styled or not: 4.5:1 for body text, 3:1 for large text, UI and chart fills, in both themes
 - [ ] Every theme-aware token carries both values — `--cab`, `--cw-bg`, `--cg-bg` resolve through `light-dark()` or a dark-mode override

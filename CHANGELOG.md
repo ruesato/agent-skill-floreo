@@ -12,7 +12,7 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ### Added
 
-- **Design rules taken from impeccable** — the Type Step Rule (each heading level at least 1.25× the next), the Heading Rhythm Rule (more space above a heading than below), the Text Floor Rule (nothing under 11px), no justified text, no skipped heading levels, contrast on every document, and a short list of generated-copy patterns to avoid in Phase 1 prose.
+- **Design rules taken from impeccable** — the Type Step Rule (in an unstyled document, each heading level at least 1.25× the next; the base `h1` minimum rises from 2rem to 2.0625rem to meet it), the Heading Rhythm Rule (more space above a heading than below), the Text Floor Rule (nothing under 11px), no justified text, no skipped heading levels, contrast on every document, and a short list of generated-copy patterns to avoid in Phase 1 prose.
 - **New checker warnings** — `scripts/check-floreo.sh` warns on skipped heading levels, SVG and CSS text under 11px, `text-align:justify`, heavy em-dash use, buzzwords, and low contrast in unstyled documents that use Floreo's tokens. All are warnings, never errors.
 
 ### Changed
