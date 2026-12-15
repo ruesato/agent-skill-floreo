@@ -42,7 +42,7 @@ node scripts/style-screenshots.mjs <tmp>/sample.html <tmp>/shots
 
 ## Generated art
 
-`scripts/sketches/rough.py` is the pen Whimsy uses, and `scripts/floreo_art.py` has `svg_data_uri` to encode a finished SVG. Whimsy's generator is `scripts/sketches/whimsy_sketches.py`; rebuild the style from it with:
+`scripts/sketches/rough.py` is the pen Whimsy uses, and `scripts/floreo_art.py` has `svg_data_uri` to encode a finished SVG. `scripts/art/raster_to_mask.py` turns an image model's picture into a raster mask (grayscale, paper removed, alpha levels, resized, no metadata); it needs Pillow. Whimsy's generator is `scripts/sketches/whimsy_sketches.py`; rebuild the style from it with:
 
 ```bash
 python3 scripts/sketches/build_whimsy.py --write

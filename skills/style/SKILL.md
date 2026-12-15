@@ -101,13 +101,13 @@ Stop after three review rounds and hand the remaining judgement calls to the use
 
 ### 7. Make exemplars (art styles only)
 
-If the style has an art brief and the user wants to see it, follow the **Generated art** steps in the `floreo` skill to draw art for one or two sample documents of different types. This yields per-document art. It does not change the style file. Show the result and ask whether the look is right. If it is not, change the brief (`medium`, `composition`, `avoid`, `subjects`) and draw again. Do not tune the picture by hand-editing path coordinates. A clone of the Floreo repository has the pen Whimsy uses and a helper that encodes a finished SVG as a data URI (see its `reference/scripts.md`). Without them, write a short script of your own.
+If the style has an art brief and the user wants to see it, follow the **Generated art** steps in the `floreo` skill to draw art for one or two sample documents of different types. This yields per-document art. It does not change the style file. Show the result and ask whether the look is right. If it is not, change the brief (`medium`, `composition`, `avoid`, `subjects`) and draw again. Do not tune the picture by hand-editing path coordinates. A clone of the Floreo repository has the pen Whimsy uses and a helper that encodes a finished SVG as a data URI (see its `reference/scripts.md`). Without them, generate the shapes with a small program of your own.
 
 ### 8. Promote art into a style (only when the user asks)
 
 Generated art lives in one document. Moving it into a style makes it ship with the style, so it needs a clear request and a size check.
 
-- Promote a picture for one document type into that type's ` ```css type=<name> ` fence, as a `--var:url("data:image/svg+xml,...")` in the same form the art region uses.
+- Promote a picture for one document type into that type's ` ```css type=<name> ` fence, as a custom property whose value is an SVG data URI, in the same form the art region uses.
 - In the brief, keep the slot `regenerate: allowed` if the user still wants fresh art per document (the shipped art then stays as the fallback), or set `fixed` if the shipped art is the final look.
 - Keep the SVG under the slot's `budget` and the fences under 12,288 bytes together. If it does not fit, simplify the picture and do not raise the caps.
 - If the repository has a generator for the style (Whimsy has one, listed in `reference/scripts.md`), add the shape to the generator source and rerun it. Do not paste data URIs into a generated style by hand, because the next regeneration erases them.

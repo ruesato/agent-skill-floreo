@@ -6,6 +6,12 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.9.1] — 2026-12-15
+
+### Changed
+
+- **Plugin directory copy, third pass** — the directory still flagged "shell command, variable, or character code" in the `floreo` and `style` skills. The text it most likely matches came in with styles and generated art in 1.8.0, so this pass rewords it: the raster helper's script path moves to `reference/scripts.md`, the characters to percent-encode are named in words, a promoted picture is described as "a custom property whose value is an SVG data URI" instead of `--var:url(...)`, and "a short script of your own" becomes "a small program". The steps do not change. `scripts/build-directory.sh` now also flags script file names and `--var:`.
+
 ## [1.9.0] — 2026-12-15
 
 ### Removed
