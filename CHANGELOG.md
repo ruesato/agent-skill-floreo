@@ -6,6 +6,18 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+### Changed
+
+- **Charts fit phones** — the flow diagram pattern is now 400 units wide (was 500), with three 100-unit boxes and 40-unit arrows, and the grouped bar pattern is 400 wide (was 460), with the legend moved in. Every chart pattern is now 400 units or less. The Label size rule says to wrap or stack a chart before making it wider.
+
+### Removed
+
+- **`.impeccable/design.json`** — left over from the impeccable phase that 1.9.0 removed.
+
+### Added
+
+- **`docs/RELEASING.md`** — the release and plugin directory process, including what the directory policy check flags.
+
 ## [1.9.2] — 2026-12-16
 
 ### Changed

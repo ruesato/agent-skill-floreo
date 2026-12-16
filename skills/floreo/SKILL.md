@@ -1549,7 +1549,7 @@ Use inline SVG for all charts, diagrams, and illustrations. Never embed raster i
 - Use `fill="var(--ca)"` and other CSS variables inside SVG
 - Include `<title>` and `<desc>` for accessibility — set `role="img"` on the `<svg>` and `aria-labelledby="TITLE-ID DESC-ID"` pointing to both. Use unique IDs per figure (e.g. `bar1-title`, `bar2-title`) when a document has multiple charts, the same convention as arrowhead marker IDs.
 - Keep coordinates clean (integer pixels, consistent scale)
-- **Label size:** chart text is at least `font-size="11"`, and at least `12` in a chart wider than 400 units. A chart shrinks to fit a phone (a 560-unit chart is drawn at about 60% on a 360px screen), so keep charts 400 units wide or less when the data fits.
+- **Label size:** chart text is at least `font-size="11"`, and at least `12` in a chart wider than 400 units. A chart shrinks to fit a phone (a 560-unit chart is drawn at about 60% on a 360px screen), so keep charts 400 units wide or less when the data fits. All chart patterns below are 400 units wide or less. For more than three steps or groups, wrap to a second row or stack the chart vertically before you make it wider.
 - **Fill contrast (WCAG AA):** every data-bearing fill must clear 3:1 against the page background (`--cb`) **and against any adjacent segment** (WCAG 1.4.11 — donut/stacked segments touch, so each pair needs 3:1). Do **not** differentiate segments with `opacity` — a 0.5 opacity fill drops to ~2:1 and fails. Because the accent (`--ca`) is mid-luminance, pair it with `--ct` (darkest in light mode / lightest in dark mode) for the secondary segment — that clears 3:1 against both `--cb` and `--ca` in both modes. Adjacent bars with a background gap between them only need 3:1 against `--cb`. The area-fill `<polygon>` in a line chart is decorative (the line + points + labels carry the data) and is exempt.
 
 ### Bar chart pattern
@@ -1576,14 +1576,14 @@ Use inline SVG for all charts, diagrams, and illustrations. Never embed raster i
 
 ```html
 <figure class="fig">
-<svg viewBox="0 0 500 120" width="500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flow1-title flow1-desc">
+<svg viewBox="0 0 400 120" width="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flow1-title flow1-desc">
   <title id="flow1-title">Flow diagram</title>
   <desc id="flow1-desc">Describe the steps and the direction of flow.</desc>
-  <!-- Box -->
-  <rect x="10" y="40" width="120" height="40" rx="6" fill="var(--cab)" stroke="var(--ca)" stroke-width="1.5"/>
-  <text x="70" y="65" text-anchor="middle" font-size="13" fill="var(--ct)">Step One</text>
+  <!-- Box. Three 100-unit boxes with 40-unit arrows fit in 400 units (boxes at x=10, 150, 290) -->
+  <rect x="10" y="40" width="100" height="40" rx="6" fill="var(--cab)" stroke="var(--ca)" stroke-width="1.5"/>
+  <text x="60" y="65" text-anchor="middle" font-size="13" fill="var(--ct)">Step One</text>
   <!-- Arrow -->
-  <path d="M130 60 L180 60" stroke="var(--cq)" stroke-width="1.5" fill="none" marker-end="url(#arr-1)"/>
+  <path d="M110 60 L146 60" stroke="var(--cq)" stroke-width="1.5" fill="none" marker-end="url(#arr-1)"/>
   <!-- Arrowhead marker — use a unique ID per figure (arr-1, arr-2, …) to avoid ID collisions when a document has multiple flow diagrams -->
   <defs><marker id="arr-1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
     <path d="M0,0 L0,6 L8,3 z" fill="var(--cq)"/>
@@ -1692,11 +1692,11 @@ Use for comparing 2–4 series across categories. Grouped places series side-by-
 
 ```html
 <figure class="fig">
-<svg viewBox="0 0 460 240" width="460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gbar1-title gbar1-desc">
+<svg viewBox="0 0 400 240" width="400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gbar1-title gbar1-desc">
 <title id="gbar1-title">Grouped bar chart title</title>
 <desc id="gbar1-desc">Compare two series across categories; name the series and state which category leads.</desc>
 <line x1="40" y1="10" x2="40" y2="190" stroke="var(--cbr)" stroke-width="1"/>
-<line x1="40" y1="190" x2="440" y2="190" stroke="var(--cbr)" stroke-width="1"/>
+<line x1="40" y1="190" x2="380" y2="190" stroke="var(--cbr)" stroke-width="1"/>
 <!-- Group 1: series A (--ca) + series B (--ct). A 4px gap separates the two bars in a group; groups are 100px apart. -->
 <rect x="60" y="120" width="28" height="70" fill="var(--ca)" rx="3"/>
 <rect x="92" y="90" width="28" height="100" fill="var(--ct)" rx="3"/>
@@ -1711,10 +1711,10 @@ Use for comparing 2–4 series across categories. Grouped places series side-by-
 <text x="190" y="208" text-anchor="middle" font-size="12" fill="var(--cm)">Q2</text>
 <text x="290" y="208" text-anchor="middle" font-size="12" fill="var(--cm)">Q3</text>
 <!-- Legend -->
-<rect x="350" y="14" width="12" height="12" fill="var(--ca)" rx="2"/>
-<text x="368" y="24" font-size="12" fill="var(--cm)">Series A</text>
-<rect x="350" y="32" width="12" height="12" fill="var(--ct)" rx="2"/>
-<text x="368" y="42" font-size="12" fill="var(--cm)">Series B</text>
+<rect x="300" y="14" width="12" height="12" fill="var(--ca)" rx="2"/>
+<text x="318" y="24" font-size="12" fill="var(--cm)">Series A</text>
+<rect x="300" y="32" width="12" height="12" fill="var(--ct)" rx="2"/>
+<text x="318" y="42" font-size="12" fill="var(--cm)">Series B</text>
 </svg>
 <figcaption>Grouped bar — two series per category; pair --ca with --ct for 3:1 contrast</figcaption>
 </figure>
