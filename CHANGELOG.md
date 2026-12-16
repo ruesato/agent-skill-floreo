@@ -6,6 +6,12 @@ All notable changes to Floreo are documented here. Follows [Keep a Changelog](ht
 
 ## [Unreleased]
 
+## [1.9.2] — 2026-12-16
+
+### Changed
+
+- **Plugin directory copy, fourth pass** — 1.9.1 cleared the `style` skill, whose last change removed a `url("data:...")` example. The `floreo` skill still had two such examples in its art region step, so that step now describes the `:root` rule and its data URIs in words. The CSS it produces does not change. `scripts/build-directory.sh` also flags `url("data:`.
+
 ## [1.9.1] — 2026-12-15
 
 ### Changed

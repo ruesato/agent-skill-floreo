@@ -45,7 +45,7 @@ build() {
 # Words the directory's policy check flags in any file, the README and
 # plugin.json included. Matching is by word, like the directory's own check,
 # so it can flag harmless text: reword it rather than widen this list.
-POLICY_PATTERN='claude(\.local)?\.md|agents\.md|gemini\.md|settings(\.local)?\.json|\.mcp\.json|\.env\b|\bcredentials?\b|\bhooks?\b|SessionStart|UserPromptSubmit|PreToolUse|PostToolUse|SubagentStop|\binstall(s|ed|ing|ation)?\b|\b(npm|npx|pnpm|yarn|pip|pipx|uv|brew|apt-get|curl|wget)\b|git clone|python3? [a-z]|\bbash [a-z]|\.sh\b|\$[A-Za-z_{]|--allowedTools|--plugin-dir|--scope|--dangerously|user_config|&#?[A-Za-z0-9]+;|window\.(top|parent|location|open)|\]\([^)]* [^)]*\)|\\[0-9A-Fa-f]{4,6}|\.(py|mjs|rb|pl)\b|--var:|^[[:space:]]*/[a-z]+(:[a-z]+)? [a-z[<]'
+POLICY_PATTERN='claude(\.local)?\.md|agents\.md|gemini\.md|settings(\.local)?\.json|\.mcp\.json|\.env\b|\bcredentials?\b|\bhooks?\b|SessionStart|UserPromptSubmit|PreToolUse|PostToolUse|SubagentStop|\binstall(s|ed|ing|ation)?\b|\b(npm|npx|pnpm|yarn|pip|pipx|uv|brew|apt-get|curl|wget)\b|git clone|python3? [a-z]|\bbash [a-z]|\.sh\b|\$[A-Za-z_{]|--allowedTools|--plugin-dir|--scope|--dangerously|user_config|&#?[A-Za-z0-9]+;|window\.(top|parent|location|open)|\]\([^)]* [^)]*\)|\\[0-9A-Fa-f]{4,6}|\.(py|mjs|rb|pl)\b|--var:|url\("data:|^[[:space:]]*/[a-z]+(:[a-z]+)? [a-z[<]'
 
 policy_check() {
   local out="$1" hits
