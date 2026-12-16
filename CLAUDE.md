@@ -52,13 +52,17 @@ bd close <id>         # Complete work
 
 ## Build & Test
 
-_Add your build and test commands here_
-
 ```bash
-# Example:
-# npm install
-# npm test
+bash scripts/test-styles.sh
+python3 scripts/test-art.py
+shellcheck scripts/*.sh
+SKILLSPECTOR_LLM=0 bash scripts/scan-skills.sh
+bash scripts/build-directory.sh <commit> <outdir>   # directory copy + policy check
 ```
+
+## Releasing
+
+Follow `docs/RELEASING.md` for every release: version bump in four manifests, CHANGELOG, PR and merge, the `directory` branch build, the GitHub release (the owner makes it by hand; cloud sessions get 403), and the plugin directory submission.
 
 ## Architecture Overview
 
